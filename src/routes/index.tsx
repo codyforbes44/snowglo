@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { NewsletterForm } from "@/components/NewsletterForm";
+
 import heroImg from "@/assets/hero.jpg";
 import colBodysuits from "@/assets/col-bodysuits.jpg";
 import colClubwear from "@/assets/col-clubwear.jpg";
