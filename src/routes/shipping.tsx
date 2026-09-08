@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Container, PageHeading } from "@/components/Container";
+import { Container } from "@/components/Container";
+import { PageHero } from "@/components/PageHero";
+import heroImage from "@/assets/hero-help.jpg";
 import { Bullets, Prose, Section } from "@/components/Prose";
 
 const DESCRIPTION =
@@ -24,12 +26,14 @@ export const Route = createFileRoute("/shipping")({
 
 function ShippingPage() {
   return (
-    <Container className="py-12 sm:py-16">
-      <PageHeading
-        eyebrow="Delivery"
-        title="Discreet delivery, every order"
-        intro="Nothing on the outside of your parcel says what's inside. No branding, no product names, no hints."
+    <>
+      <PageHero
+        image={heroImage}
+      eyebrow="Delivery"
+      title="Discreet delivery, every order"
+      intro="Nothing on the outside of your parcel says what's inside. No branding, no product names, no hints."
       />
+      <Container className="py-12 sm:py-16">
 
       <Prose>
         <Section title="How your parcel arrives">
@@ -101,6 +105,7 @@ function ShippingPage() {
           </p>
         </Section>
       </Prose>
-    </Container>
+      </Container>
+    </>
   );
 }
