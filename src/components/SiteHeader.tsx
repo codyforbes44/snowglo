@@ -1,17 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, ShoppingBag, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Menu, ShoppingBag } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 
+import { MobileNav } from "@/components/MobileNav";
 import { COLLECTIONS } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
 const linkBase =
   "font-mono text-[11px] uppercase tracking-[0.25em] text-silver/75 transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
-
-const mobileLink =
-  "border-b border-bone/5 py-4 font-mono text-[12px] uppercase tracking-[0.25em] text-silver hover:text-accent-gold";
-
 
 export function SiteHeader() {
   const items = useCartStore((s) => s.items);
@@ -20,16 +17,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => setMounted(true), []);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const count = mounted ? items.reduce((n, i) => n + i.quantity, 0) : 0;
 

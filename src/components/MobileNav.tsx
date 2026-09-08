@@ -1,0 +1,153 @@
+import { Link } from "@tanstack/react-router";
+import { X } from "lucide-react";
+import { useEffect, useRef } from "react";
+
+import { COLLECTIONS } from "@/lib/shopify";
+
+const itemClass =
+  "flex min-h-12 items-center justify-between border-b border-bone/5 py-3 font-mono text-[12px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
+
+const groupLabel =
+  "mb-1 mt-7 font-mono text-[10px] uppercase tracking-[0.35em] text-silver/35 first:mt-0";
+
+const HELP_LINKS = [
+  { to: "/about", label: "Our story" },
+  { to: "/size-guide", label: "Size & fit" },
+  { to: "/shipping", label: "Discreet delivery" },
+  { to: "/returns", label: "Returns" },
+  { to: "/contact", label: "Contact & FAQ" },
+] as const;
+
+export function MobileNav({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const nodes = panelRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      );
+      if (!nodes || nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const t = window.setTimeout(() => {
+      panelRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+    }, 60);
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      window.clearTimeout(t);
+      previouslyFocused?.focus?.();
+    };
+  }, [open, onClose]);
+
+  return (
+    <div
+      className={`fixed inset-0 z-[70] lg:hidden ${open ? "" : "pointer-events-none"}`}
+      aria-hidden={!open}
+    >
+      <div
+        onClick={onClose}
+        className={`absolute inset-0 bg-ink/85 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none ${
+          open ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col border-r border-bone/10 bg-ink shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          open ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-bone/10 px-6 py-4">
+          <span className="font-mono text-[12px] uppercase tracking-[0.35em] text-bone">
+            SnowGlo
+          </span>
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={onClose}
+            className="-mr-2 grid h-11 w-11 place-items-center text-silver transition-colors hover:text-accent-gold"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav
+          aria-label="Mobile"
+          className="flex-1 overflow-y-auto overscroll-contain px-6 pb-8"
+        >
+          <p className={groupLabel}>Shop</p>
+          <Link
+            to="/shop"
+            onClick={onClose}
+            className={itemClass}
+            activeProps={{ className: "text-accent-gold" }}
+          >
+            Shop all
+          </Link>
+          {COLLECTIONS.map((c) => (
+            <Link
+              key={c.handle}
+              to="/collections/$handle"
+              params={{ handle: c.handle }}
+              onClick={onClose}
+              className={itemClass}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              {c.name}
+            </Link>
+          ))}
+
+          <p className={groupLabel}>Help</p>
+          {HELP_LINKS.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              onClick={onClose}
+              className={itemClass}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="border-t border-bone/10 px-6 py-5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver/40">
+            SNOWGLO — Dallas, TX
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
