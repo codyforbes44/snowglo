@@ -139,7 +139,7 @@ function Index() {
               <div className="flex items-start justify-between">
                 <div>
                   <h4 className="text-xs font-medium uppercase leading-tight">{p.name}</h4>
-                  <p className="mt-1 text-[10px] text-ink/50">Be Wicked</p>
+                  <p className="mt-1 text-[10px] text-ink/50">SnowGlo Select</p>
                 </div>
                 <span className="font-mono text-[10px]">${p.price}</span>
               </div>
