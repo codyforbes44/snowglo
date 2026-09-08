@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Container, PageHeading } from "@/components/Container";
+import { Container } from "@/components/Container";
+import { PageHero } from "@/components/PageHero";
+import heroImage from "@/assets/hero-shop.jpg";
 import { Bullets, Prose, Section } from "@/components/Prose";
 
 const DESCRIPTION =
@@ -21,6 +23,8 @@ export const Route = createFileRoute("/size-guide")({
       { property: "og:title", content: "Size & Fit Guide | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
+      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -29,12 +33,14 @@ export const Route = createFileRoute("/size-guide")({
 
 function SizeGuidePage() {
   return (
-    <Container className="py-12 sm:py-16">
-      <PageHeading
-        eyebrow="Size & fit"
-        title="Find your size before you order"
-        intro="Measure yourself in your usual bra, keep the tape snug but not tight, and go by the measurements rather than the letter."
+    <>
+      <PageHero
+        image={heroImage}
+      eyebrow="Size & fit"
+      title="Find your size before you order"
+      intro="Measure yourself in your usual bra, keep the tape snug but not tight, and go by the measurements rather than the letter."
       />
+      <Container className="py-12 sm:py-16">
 
       <div className="mt-12 overflow-x-auto">
         <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
@@ -106,6 +112,7 @@ function SizeGuidePage() {
           </p>
         </Section>
       </Prose>
-    </Container>
+      </Container>
+    </>
   );
 }

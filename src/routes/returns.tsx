@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Container, PageHeading } from "@/components/Container";
+import { Container } from "@/components/Container";
+import { PageHero } from "@/components/PageHero";
+import heroImage from "@/assets/hero-help.jpg";
 import { Bullets, Prose, Section } from "@/components/Prose";
 
 const DESCRIPTION =
@@ -14,6 +16,8 @@ export const Route = createFileRoute("/returns")({
       { property: "og:title", content: "Returns & Exchanges | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
+      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -22,12 +26,14 @@ export const Route = createFileRoute("/returns")({
 
 function ReturnsPage() {
   return (
-    <Container className="py-12 sm:py-16">
-      <PageHeading
-        eyebrow="Returns"
-        title="If it isn't right, send it back"
-        intro="Intimates come with hygiene rules, so please read this before trying anything on."
+    <>
+      <PageHero
+        image={heroImage}
+      eyebrow="Returns"
+      title="If it isn't right, send it back"
+      intro="Intimates come with hygiene rules, so please read this before trying anything on."
       />
+      <Container className="py-12 sm:py-16">
 
       <Prose>
         <Section title="The window">
@@ -109,6 +115,7 @@ function ReturnsPage() {
           </p>
         </Section>
       </Prose>
-    </Container>
+      </Container>
+    </>
   );
 }

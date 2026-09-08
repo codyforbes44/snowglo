@@ -28,6 +28,8 @@ export const Route = createFileRoute("/")({
           "Curated lingerie, bodysuits, clubwear and costumes, selected by Jessica Snow.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
+      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

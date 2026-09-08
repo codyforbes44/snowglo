@@ -2,7 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
-import { Container, PageHeading } from "@/components/Container";
+import { Container } from "@/components/Container";
+import { PageHero } from "@/components/PageHero";
+import heroImage from "@/assets/hero-shop.jpg";
 import { ProductGrid } from "@/components/ProductGrid";
 import { productsQuery, sortProducts, SORT_OPTIONS, type SortKey } from "@/lib/queries";
 import { COLLECTIONS } from "@/lib/shopify";
@@ -29,6 +31,8 @@ export const Route = createFileRoute("/shop")({
       { property: "og:title", content: "Shop | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
+      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -43,12 +47,14 @@ function ShopPage() {
   const featured = useMemo(() => (data ?? []).slice(0, 4), [data]);
 
   return (
-    <Container className="py-12 sm:py-16">
-      <PageHeading
-        eyebrow="Shop"
-        title="The SnowGlo edit"
-        intro="Four collections, hand-picked by Jessica. Discreet delivery on every order."
+    <>
+      <PageHero
+        image={heroImage}
+      eyebrow="Shop"
+      title="The SnowGlo edit"
+      intro="Four collections, hand-picked by Jessica. Discreet delivery on every order."
       />
+      <Container className="py-12 sm:py-16">
 
       <section aria-labelledby="collections-heading" className="mt-12">
         <h2
@@ -134,6 +140,7 @@ function ShopPage() {
           />
         </div>
       </section>
-    </Container>
+      </Container>
+    </>
   );
 }

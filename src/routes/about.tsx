@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Container, PageHeading } from "@/components/Container";
+import { Container } from "@/components/Container";
+import { PageHero } from "@/components/PageHero";
+import heroImage from "@/assets/hero-about.jpg";
 import { Bullets, Prose, Section } from "@/components/Prose";
 import founderPortrait from "@/assets/jessica-snow.jpg.asset.json";
 
@@ -15,6 +17,8 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "Our Story | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
+      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -23,12 +27,14 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <Container className="py-12 sm:py-16">
-      <PageHeading
-        eyebrow="About"
-        title="Made for the woman who dresses for herself"
-        intro="SnowGlo is a small, independent boutique founded by Jessica Snow. Every piece is chosen by hand, photographed honestly, and sent out in plain packaging."
+    <>
+      <PageHero
+        image={heroImage}
+      eyebrow="About"
+      title="Made for the woman who dresses for herself"
+      intro="SnowGlo is a small, independent boutique founded by Jessica Snow. Every piece is chosen by hand, photographed honestly, and sent out in plain packaging."
       />
+      <Container className="py-12 sm:py-16">
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
         <figure className="lg:sticky lg:top-28">
@@ -104,6 +110,7 @@ function AboutPage() {
           </Section>
         </Prose>
       </div>
-    </Container>
+      </Container>
+    </>
   );
 }

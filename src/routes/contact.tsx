@@ -47,6 +47,8 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact & FAQ | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
+      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
