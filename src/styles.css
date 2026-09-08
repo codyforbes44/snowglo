@@ -156,3 +156,20 @@
     color: var(--color-foreground);
   }
 }
+
+@layer base {
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility animate-reveal {
+  animation: reveal-up 0.9s var(--ease-boutique) both;
+}
