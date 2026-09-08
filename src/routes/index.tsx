@@ -79,8 +79,8 @@ function Index() {
             The After-Hours <span className="text-accent-gold">Edit</span>
           </h1>
           <p className="mb-8 text-sm leading-relaxed text-silver/80">
-            Reselling curated silhouettes by Be Wicked. Designed for the confident, the
-            sensual, and the bold.
+            Curated silhouettes for the confident, the sensual, and the bold.
+
           </p>
           <a
             href="#shop"
