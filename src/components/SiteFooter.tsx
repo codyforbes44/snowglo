@@ -69,7 +69,7 @@ export function SiteFooter() {
 
         <div className="mt-16 flex flex-col gap-3 border-t border-bone/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-silver">
-            SnowGlo
+             SNOWGLO - DALLAS, TX
           </span>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50">
             © {new Date().getFullYear()} SnowGlo. All rights reserved.
