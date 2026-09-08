@@ -27,6 +27,8 @@ export function MobileNav({
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -153,6 +155,6 @@ export function MobileNav({
     </div>
   );
 
-  if (typeof document === "undefined") return null;
+  if (!mounted || typeof document === "undefined") return null;
   return createPortal(overlay, document.body);
 }
