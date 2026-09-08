@@ -1,18 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { EmptyProducts, ProductCard } from "@/components/ProductCard";
+import { fetchProducts } from "@/lib/shopify";
 
 import heroImg from "@/assets/hero.jpg";
 import colBodysuits from "@/assets/col-bodysuits.jpg";
 import colClubwear from "@/assets/col-clubwear.jpg";
 import colLingerie from "@/assets/col-lingerie.jpg";
 import colCostumes from "@/assets/col-costumes.jpg";
-import p1 from "@/assets/p1.jpg";
-import p2 from "@/assets/p2.jpg";
-import p3 from "@/assets/p3.jpg";
-import p4 from "@/assets/p4.jpg";
 import founder from "@/assets/jessica-snow.jpg.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
