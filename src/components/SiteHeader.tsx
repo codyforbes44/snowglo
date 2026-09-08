@@ -1,17 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, ShoppingBag, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Menu, ShoppingBag } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 
+import { MobileNav } from "@/components/MobileNav";
 import { COLLECTIONS } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
 const linkBase =
   "font-mono text-[11px] uppercase tracking-[0.25em] text-silver/75 transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
-
-const mobileLink =
-  "border-b border-bone/5 py-4 font-mono text-[12px] uppercase tracking-[0.25em] text-silver hover:text-accent-gold";
-
 
 export function SiteHeader() {
   const items = useCartStore((s) => s.items);
@@ -20,16 +17,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => setMounted(true), []);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const count = mounted ? items.reduce((n, i) => n + i.quantity, 0) : 0;
 
@@ -91,86 +79,7 @@ export function SiteHeader() {
         </button>
       </div>
 
-      {menuOpen && (
-        <div className="fixed inset-0 z-[70] lg:hidden">
-          <div
-            className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
-            onClick={() => setMenuOpen(false)}
-          />
-          <nav
-            aria-label="Mobile"
-            className="absolute inset-y-0 left-0 flex w-[82%] max-w-xs flex-col gap-2 border-r border-bone/10 bg-ink px-6 py-6"
-          >
-            <div className="mb-6 flex items-center justify-between">
-              <span className="font-mono text-[12px] uppercase tracking-[0.35em]">
-                SnowGlo
-              </span>
-              <button
-                type="button"
-                aria-label="Close menu"
-                onClick={() => setMenuOpen(false)}
-                className="grid h-11 w-11 place-items-center text-silver"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <Link
-              to="/shop"
-              onClick={() => setMenuOpen(false)}
-              className={mobileLink}
-              activeProps={{ className: "text-accent-gold" }}
-            >
-              Shop all
-            </Link>
-            {COLLECTIONS.map((c) => (
-              <Link
-                key={c.handle}
-                to="/collections/$handle"
-                params={{ handle: c.handle }}
-                onClick={() => setMenuOpen(false)}
-                className={mobileLink}
-                activeProps={{ className: "text-accent-gold" }}
-              >
-                {c.name}
-              </Link>
-            ))}
-            <Link
-              to="/about"
-              onClick={() => setMenuOpen(false)}
-              className={mobileLink}
-              activeProps={{ className: "text-accent-gold" }}
-            >
-              Our story
-            </Link>
-            <Link
-              to="/size-guide"
-              onClick={() => setMenuOpen(false)}
-              className={mobileLink}
-              activeProps={{ className: "text-accent-gold" }}
-            >
-              Size &amp; fit
-            </Link>
-            <Link
-              to="/shipping"
-              onClick={() => setMenuOpen(false)}
-              className={mobileLink}
-              activeProps={{ className: "text-accent-gold" }}
-            >
-              Discreet delivery
-            </Link>
-            <Link
-              to="/contact"
-              onClick={() => setMenuOpen(false)}
-              className={mobileLink}
-              activeProps={{ className: "text-accent-gold" }}
-            >
-              Contact &amp; FAQ
-            </Link>
-
-
-          </nav>
-        </div>
-      )}
+      <MobileNav open={menuOpen} onClose={closeMenu} />
     </header>
   );
 }
