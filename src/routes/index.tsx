@@ -179,7 +179,10 @@ function Index() {
         </div>
 
         <div className="flex flex-col gap-12">
-          <div className="font-display text-4xl italic">SnowGlo</div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
+            SnowGlo
+          </div>
+
           <div className="grid grid-cols-2 gap-8 font-mono text-[10px] tracking-widest opacity-60">
             <div className="flex flex-col gap-4">
               <a href="#shop">SHOP ALL</a>
