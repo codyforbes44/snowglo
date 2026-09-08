@@ -101,32 +101,33 @@ function Index() {
         </Container>
       </section>
 
-      <section id="shop" className="bg-bone py-16 text-ink sm:py-24">
+      <section id="shop" className="border-y border-bone/10 bg-ink py-16 sm:py-24">
         <Container>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-3xl italic sm:text-4xl">Featured pieces</h2>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/50">
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
                 Limited stock, hand-selected
               </p>
             </div>
             <Link
               to="/shop"
-              className="min-h-11 border border-ink/20 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink"
+              className="min-h-11 border border-bone/20 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
             >
               Shop all
             </Link>
           </div>
 
-          <div className="text-ink [&_.text-silver\\/60]:text-ink/60">
-            <ProductGrid
-              products={featured?.slice(0, 8)}
-              isLoading={isLoading}
-              isError={isError}
-              emptyMessage="Tell me what you'd like to sell and I'll add it to the shop."
-              skeletonCount={4}
-            />
-          </div>
+          <ProductGrid
+            products={featured?.slice(0, 8)}
+            isLoading={isLoading}
+            isError={isError}
+            emptyMessage="Tell me what you'd like to sell and I'll add it to the shop."
+            skeletonCount={4}
+          />
+        </Container>
+      </section>
+
         </Container>
       </section>
 
