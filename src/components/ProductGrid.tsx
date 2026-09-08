@@ -8,12 +8,13 @@ export function ProductGrid({
   emptyMessage,
   skeletonCount = 8,
 }: {
-  products?: ShopifyProduct[];
-  isLoading?: boolean;
-  isError?: boolean;
-  emptyMessage?: string;
-  skeletonCount?: number;
+  products?: ShopifyProduct[] | undefined;
+  isLoading?: boolean | undefined;
+  isError?: boolean | undefined;
+  emptyMessage?: string | undefined;
+  skeletonCount?: number | undefined;
 }) {
+
   if (isLoading) {
     return (
       <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
