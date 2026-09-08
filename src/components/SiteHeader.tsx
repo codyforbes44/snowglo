@@ -1,75 +1,134 @@
 import { Link } from "@tanstack/react-router";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { COLLECTIONS } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
+const linkBase =
+  "font-mono text-[11px] uppercase tracking-[0.25em] text-silver/75 transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
+
 export function SiteHeader() {
   const items = useCartStore((s) => s.items);
   const openBag = useUiStore((s) => s.openBag);
-  const count = items.reduce((n, i) => n + i.quantity, 0);
+  const [mounted, setMounted] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const count = mounted ? items.reduce((n, i) => n + i.quantity, 0) : 0;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-bone/5 bg-ink/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-50 border-b border-bone/10 bg-ink/90 backdrop-blur-md">
+      <div className="mx-auto grid max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 sm:px-8">
+        <button
+          type="button"
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+          className="-ml-2 grid h-11 w-11 shrink-0 place-items-center text-silver lg:hidden"
+        >
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        </button>
+
         <Link
           to="/"
-          className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver hover:text-bone"
+          className="justify-self-center font-mono text-[12px] uppercase tracking-[0.35em] text-bone lg:justify-self-start"
         >
           SnowGlo
         </Link>
 
-        <nav className="hidden gap-6 md:flex">
+        <nav
+          aria-label="Main"
+          className="hidden min-w-0 justify-center gap-7 lg:flex"
+        >
+          <Link to="/shop" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
+            Shop
+          </Link>
           {COLLECTIONS.map((c) => (
             <Link
               key={c.handle}
               to="/collections/$handle"
               params={{ handle: c.handle }}
-              className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver/70 transition-colors hover:text-accent-gold"
+              className={linkBase}
               activeProps={{ className: "text-accent-gold" }}
             >
               {c.name}
             </Link>
           ))}
-          <Link
-            to="/contact"
-            className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver/70 transition-colors hover:text-accent-gold"
-            activeProps={{ className: "text-accent-gold" }}
-          >
+          <Link to="/contact" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
             Contact
           </Link>
-
         </nav>
 
         <button
+          type="button"
           onClick={openBag}
-          className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver transition-colors hover:text-accent-gold"
+          aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`}
+          className="-mr-2 flex h-11 min-w-11 shrink-0 items-center justify-end gap-2 px-2 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold"
         >
-          Bag ({String(count).padStart(2, "0")})
+          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+          <span aria-hidden="true">{String(count).padStart(2, "0")}</span>
         </button>
       </div>
 
-      <nav className="flex gap-5 overflow-x-auto border-t border-bone/5 px-6 py-3 md:hidden">
-        {COLLECTIONS.map((c) => (
-          <Link
-            key={c.handle}
-            to="/collections/$handle"
-            params={{ handle: c.handle }}
-            className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-silver/70"
-            activeProps={{ className: "text-accent-gold" }}
+      {menuOpen && (
+        <div className="fixed inset-0 z-[70] lg:hidden">
+          <div
+            className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
+            onClick={() => setMenuOpen(false)}
+          />
+          <nav
+            aria-label="Mobile"
+            className="absolute inset-y-0 left-0 flex w-[82%] max-w-xs flex-col gap-2 border-r border-bone/10 bg-ink px-6 py-6"
           >
-            {c.name}
-          </Link>
-        ))}
-        <Link
-          to="/contact"
-          className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-silver/70"
-          activeProps={{ className: "text-accent-gold" }}
-        >
-          Contact
-        </Link>
-      </nav>
-
+            <div className="mb-6 flex items-center justify-between">
+              <span className="font-mono text-[12px] uppercase tracking-[0.35em]">
+                SnowGlo
+              </span>
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setMenuOpen(false)}
+                className="grid h-11 w-11 place-items-center text-silver"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            {[
+              { label: "Shop all", to: "/shop" as const },
+              ...COLLECTIONS.map((c) => ({
+                label: c.name,
+                to: "/collections/$handle" as const,
+                params: { handle: c.handle },
+              })),
+              { label: "Contact & FAQ", to: "/contact" as const },
+            ].map((l) => (
+              <Link
+                key={l.label}
+                to={l.to}
+                params={"params" in l ? (l.params as { handle: string }) : undefined}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-bone/5 py-4 font-mono text-[12px] uppercase tracking-[0.25em] text-silver hover:text-accent-gold"
+                activeProps={{ className: "text-accent-gold" }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
