@@ -37,32 +37,21 @@ export const Route = createFileRoute("/")({
 });
 
 const collections = [
-  { name: "Bodysuits", img: colBodysuits, ratio: "aspect-[3/4]" },
-  { name: "Clubwear", img: colClubwear, ratio: "aspect-[3/5]" },
-  { name: "Lingerie", img: colLingerie, ratio: "aspect-[3/5]" },
-  { name: "Costumes", img: colCostumes, ratio: "aspect-[3/4]" },
-];
-
-const products = [
-  { name: "Nocturnal Slip", price: 88, img: p1 },
-  { name: "Eclipse Mesh", price: 112, img: p2 },
-  { name: "Midnight Cinch", price: 145, img: p3 },
-  { name: "Onyx Hosiery", price: 34, img: p4 },
-];
+  { name: "Bodysuits", handle: "bodysuits", img: colBodysuits, ratio: "aspect-[3/4]" },
+  { name: "Clubwear", handle: "clubwear", img: colClubwear, ratio: "aspect-[3/5]" },
+  { name: "Lingerie", handle: "lingerie", img: colLingerie, ratio: "aspect-[3/5]" },
+  { name: "Costumes", handle: "costumes", img: colCostumes, ratio: "aspect-[3/4]" },
+] as const;
 
 function Index() {
-  const [bag, setBag] = useState(0);
+  const { data: featured, isLoading } = useQuery({
+    queryKey: ["products", "featured"],
+    queryFn: () => fetchProducts(),
+  });
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-ink text-bone selection:bg-accent-gold/30">
-      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-bone/5 bg-ink/90 px-6 py-4 backdrop-blur-md">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-          SnowGlo
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-          Bag ({String(bag).padStart(2, "0")})
-        </span>
-      </nav>
+    <div>
+
 
       <section className="relative flex h-[85vh] flex-col justify-end overflow-hidden p-8">
         <img
