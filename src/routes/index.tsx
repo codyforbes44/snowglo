@@ -1,18 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { EmptyProducts, ProductCard } from "@/components/ProductCard";
+import { fetchProducts } from "@/lib/shopify";
 
 import heroImg from "@/assets/hero.jpg";
 import colBodysuits from "@/assets/col-bodysuits.jpg";
 import colClubwear from "@/assets/col-clubwear.jpg";
 import colLingerie from "@/assets/col-lingerie.jpg";
 import colCostumes from "@/assets/col-costumes.jpg";
-import p1 from "@/assets/p1.jpg";
-import p2 from "@/assets/p2.jpg";
-import p3 from "@/assets/p3.jpg";
-import p4 from "@/assets/p4.jpg";
 import founder from "@/assets/jessica-snow.jpg.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,32 +37,21 @@ export const Route = createFileRoute("/")({
 });
 
 const collections = [
-  { name: "Bodysuits", img: colBodysuits, ratio: "aspect-[3/4]" },
-  { name: "Clubwear", img: colClubwear, ratio: "aspect-[3/5]" },
-  { name: "Lingerie", img: colLingerie, ratio: "aspect-[3/5]" },
-  { name: "Costumes", img: colCostumes, ratio: "aspect-[3/4]" },
-];
-
-const products = [
-  { name: "Nocturnal Slip", price: 88, img: p1 },
-  { name: "Eclipse Mesh", price: 112, img: p2 },
-  { name: "Midnight Cinch", price: 145, img: p3 },
-  { name: "Onyx Hosiery", price: 34, img: p4 },
-];
+  { name: "Bodysuits", handle: "bodysuits", img: colBodysuits, ratio: "aspect-[3/4]" },
+  { name: "Clubwear", handle: "clubwear", img: colClubwear, ratio: "aspect-[3/5]" },
+  { name: "Lingerie", handle: "lingerie", img: colLingerie, ratio: "aspect-[3/5]" },
+  { name: "Costumes", handle: "costumes", img: colCostumes, ratio: "aspect-[3/4]" },
+] as const;
 
 function Index() {
-  const [bag, setBag] = useState(0);
+  const { data: featured, isLoading } = useQuery({
+    queryKey: ["products", "featured"],
+    queryFn: () => fetchProducts(),
+  });
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-ink text-bone selection:bg-accent-gold/30">
-      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-bone/5 bg-ink/90 px-6 py-4 backdrop-blur-md">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-          SnowGlo
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-          Bag ({String(bag).padStart(2, "0")})
-        </span>
-      </nav>
+    <div>
+
 
       <section className="relative flex h-[85vh] flex-col justify-end overflow-hidden p-8">
         <img
@@ -117,35 +105,18 @@ function Index() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12">
-          {products.map((p) => (
-            <div key={p.name} className="animate-reveal">
-              <div className="group relative mb-4 aspect-[3/4] cursor-pointer overflow-hidden bg-ink/5">
-                <img
-                  src={p.img}
-                  alt={p.name}
-                  loading="lazy"
-                  width={600}
-                  height={800}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <button
-                  onClick={() => setBag((n) => n + 1)}
-                  className="absolute bottom-0 w-full bg-ink py-3 font-mono text-[9px] uppercase tracking-widest text-bone opacity-0 transition-opacity group-hover:opacity-100"
-                >
-                  Quick Add +
-                </button>
-              </div>
-              <div className="flex items-start justify-between">
-                <div>
-                  <h4 className="text-xs font-medium uppercase leading-tight">{p.name}</h4>
-                  <p className="mt-1 text-[10px] text-ink/50">SnowGlo Select</p>
-                </div>
-                <span className="font-mono text-[10px]">${p.price}</span>
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4">
+          {isLoading ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="aspect-[3/4] animate-pulse bg-ink/5" />
+            ))
+          ) : featured && featured.length > 0 ? (
+            featured.slice(0, 8).map((p) => <ProductCard key={p.node.id} product={p} />)
+          ) : (
+            <EmptyProducts message="Tell me what you'd like to sell and I'll add it to the shop." />
+          )}
         </div>
+
       </section>
 
       <section className="bg-ink px-8 py-24">
@@ -235,15 +206,21 @@ function Index() {
 
 function CollectionTile({
   name,
+  handle,
   img,
   ratio,
 }: {
   name: string;
+  handle: string;
   img: string;
   ratio: string;
 }) {
   return (
-    <div className="animate-reveal group overflow-hidden border border-bone/5 bg-bone/5">
+    <Link
+      to="/collections/$handle"
+      params={{ handle }}
+      className="animate-reveal group block overflow-hidden border border-bone/5 bg-bone/5"
+    >
       <div className={`${ratio} overflow-hidden`}>
         <img
           src={img}
@@ -252,9 +229,13 @@ function CollectionTile({
           className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
         />
       </div>
-      <div className="p-3">
+      <div className="flex items-center justify-between p-3">
         <p className="font-mono text-[10px] uppercase tracking-widest">{name}</p>
+        <span className="font-mono text-[10px] text-accent-gold opacity-0 transition-opacity group-hover:opacity-100">
+          →
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }
+
