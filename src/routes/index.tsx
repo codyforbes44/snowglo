@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { NewsletterForm } from "@/components/NewsletterForm";
-import { EmptyProducts, ProductCard } from "@/components/ProductCard";
-import { fetchProducts } from "@/lib/shopify";
+import { Container } from "@/components/Container";
+import { ProductGrid } from "@/components/ProductGrid";
+import { productsQuery } from "@/lib/queries";
 
 import heroImg from "@/assets/hero.jpg";
 import colBodysuits from "@/assets/col-bodysuits.jpg";
@@ -11,7 +11,6 @@ import colClubwear from "@/assets/col-clubwear.jpg";
 import colLingerie from "@/assets/col-lingerie.jpg";
 import colCostumes from "@/assets/col-costumes.jpg";
 import founder from "@/assets/jessica-snow.jpg.asset.json";
-
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,7 +27,6 @@ export const Route = createFileRoute("/")({
         content:
           "Curated lingerie, bodysuits, clubwear and costumes, selected by Jessica Snow.",
       },
-
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -37,172 +35,159 @@ export const Route = createFileRoute("/")({
 });
 
 const collections = [
-  { name: "Bodysuits", handle: "bodysuits", img: colBodysuits, ratio: "aspect-[3/4]" },
-  { name: "Clubwear", handle: "clubwear", img: colClubwear, ratio: "aspect-[3/5]" },
-  { name: "Lingerie", handle: "lingerie", img: colLingerie, ratio: "aspect-[3/5]" },
-  { name: "Costumes", handle: "costumes", img: colCostumes, ratio: "aspect-[3/4]" },
+  { name: "Bodysuits", handle: "bodysuits", img: colBodysuits },
+  { name: "Clubwear", handle: "clubwear", img: colClubwear },
+  { name: "Lingerie", handle: "lingerie", img: colLingerie },
+  { name: "Costumes", handle: "costumes", img: colCostumes },
 ] as const;
 
 function Index() {
-  const { data: featured, isLoading } = useQuery({
-    queryKey: ["products", "featured"],
-    queryFn: () => fetchProducts(),
-  });
+  const { data: featured, isLoading, isError } = useQuery(productsQuery("featured"));
 
   return (
     <div>
-
-
-      <section className="relative flex h-[85vh] flex-col justify-end overflow-hidden p-8">
+      <section className="relative flex min-h-[78svh] items-end overflow-hidden lg:min-h-[86svh]">
         <img
           src={heroImg}
           alt="Lace bodysuit photographed in low light"
           width={780}
           height={1248}
-          className="absolute inset-0 z-0 h-full w-full object-cover opacity-70"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
         />
-        <div className="absolute inset-0 z-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-        <div className="animate-reveal relative z-10 max-w-[340px]">
-          <h1 className="mb-6 text-balance font-display text-5xl italic leading-[0.9] tracking-tight">
-            The After-Hours <span className="text-accent-gold">Edit</span>
-          </h1>
-          <p className="mb-8 text-sm leading-relaxed text-silver/80">
-            Curated silhouettes for the confident, the sensual, and the bold.
-
-          </p>
-          <a
-            href="#shop"
-            className="block w-full bg-bone py-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.98]"
-          >
-            Shop Collection
-          </a>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
+        <Container className="relative py-14 sm:py-20">
+          <div className="animate-reveal max-w-xl">
+            <h1 className="text-balance font-display text-[2.75rem] italic leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+              The After-Hours <span className="text-accent-gold">Edit</span>
+            </h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-silver/80">
+              Curated silhouettes for the confident, the sensual, and the bold.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link
+                to="/shop"
+                className="min-h-12 bg-bone px-8 py-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
+              >
+                Shop the collection
+              </Link>
+              <Link
+                to="/collections/$handle"
+                params={{ handle: "lingerie" }}
+                className="min-h-12 border border-bone/30 px-8 py-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-bone transition-colors hover:border-accent-gold hover:text-accent-gold"
+              >
+                Explore lingerie
+              </Link>
+            </div>
+          </div>
+        </Container>
       </section>
 
-      <section className="bg-ink px-6 py-20">
-        <h2 className="mb-10 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-          Collections (04)
-        </h2>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-4">
-            {collections.slice(0, 2).map((c) => (
-              <CollectionTile key={c.name} {...c} />
+      <section className="bg-ink py-16 sm:py-24">
+        <Container>
+          <div className="mb-10 flex items-end justify-between gap-6">
+            <h2 className="font-display text-2xl italic sm:text-4xl">Collections</h2>
+            <Link
+              to="/shop"
+              className="font-mono text-[11px] uppercase tracking-[0.25em] text-silver/70 hover:text-accent-gold"
+            >
+              View all
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {collections.map((c) => (
+              <CollectionTile key={c.handle} {...c} />
             ))}
           </div>
-          <div className="space-y-4 pt-12">
-            {collections.slice(2).map((c) => (
-              <CollectionTile key={c.name} {...c} />
-            ))}
-          </div>
-        </div>
+        </Container>
       </section>
 
-      <section id="shop" className="bg-bone px-6 py-20 text-ink">
-        <div className="mb-12">
-          <h3 className="mb-2 font-display text-4xl italic">Featured Pieces</h3>
-          <p className="font-mono text-[9px] uppercase tracking-widest text-ink/40">
-            Limited stock, hand-selected
-          </p>
-        </div>
+      <section id="shop" className="border-y border-bone/10 bg-ink py-16 sm:py-24">
+        <Container>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl italic sm:text-4xl">Featured pieces</h2>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+                Limited stock, hand-selected
+              </p>
+            </div>
+            <Link
+              to="/shop"
+              className="min-h-11 border border-bone/20 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
+            >
+              Shop all
+            </Link>
+          </div>
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4">
-          {isLoading ? (
-            Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="aspect-[3/4] animate-pulse bg-ink/5" />
-            ))
-          ) : featured && featured.length > 0 ? (
-            featured.slice(0, 8).map((p) => <ProductCard key={p.node.id} product={p} />)
-          ) : (
-            <EmptyProducts message="Tell me what you'd like to sell and I'll add it to the shop." />
-          )}
-        </div>
-
+          <ProductGrid
+            products={featured?.slice(0, 8)}
+            isLoading={isLoading}
+            isError={isError}
+            emptyMessage="Tell me what you'd like to sell and I'll add it to the shop."
+            skeletonCount={4}
+          />
+        </Container>
       </section>
 
-      <section className="bg-ink px-8 py-24">
-        <div className="flex flex-col gap-12">
-          <div className="animate-reveal aspect-[4/5] w-full overflow-hidden border border-bone/5 bg-bone/5">
-            <img
-              src={founder.url}
-              alt="Jessica Snow, founder of SnowGlo"
-              loading="lazy"
-              className="h-full w-full object-cover object-top"
-            />
-          </div>
-          <div className="animate-reveal">
-            <h3 className="mb-6 font-mono text-[10px] uppercase tracking-[0.3em] text-accent-gold">
-              The Vision
-            </h3>
-            <p className="mb-8 font-display text-2xl italic leading-snug">
-              "SnowGlo was born from a desire to bring the most exquisite silhouettes to a
-              curated audience. We believe in the power of intimacy through design."
 
-            </p>
-            <p className="font-mono text-sm tracking-tight text-silver/60">
-              Jessica Snow — Founder &amp; Creative Director
-            </p>
+
+      <section className="bg-ink py-16 sm:py-24">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="animate-reveal aspect-[4/5] w-full overflow-hidden border border-bone/5 bg-bone/5">
+              <img
+                src={founder.url}
+                alt="Jessica Snow, founder of SnowGlo"
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+            <div className="animate-reveal">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
+                The vision
+              </h2>
+              <p className="mt-6 font-display text-xl italic leading-snug sm:text-2xl lg:text-3xl">
+                "SnowGlo was born from a desire to bring the most exquisite silhouettes to a
+                curated audience. We believe in the power of intimacy through design."
+              </p>
+              <p className="mt-8 font-mono text-sm tracking-tight text-silver/60">
+                Jessica Snow — Founder &amp; Creative Director
+              </p>
+            </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      <section className="border-y border-bone/10 px-6 py-12">
-        <div className="flex flex-col gap-8">
-          {[
-            {
-              n: "01",
-              t: "Size & Fit Guide",
-              d: "Every body is a masterpiece. Find your precision fit.",
-            },
-            {
-              n: "02",
-              t: "Discreet Delivery",
-              d: "Luxury service, arriving in unmarked premium packaging.",
-            },
-          ].map((i) => (
-            <div key={i.n} className="flex items-start gap-4">
-              <div className="font-mono text-xs text-accent-gold">{i.n}</div>
-              <div>
-                <h5 className="mb-1 text-[11px] uppercase tracking-widest">{i.t}</h5>
-                <p className="text-[10px] text-silver/50">{i.d}</p>
+      <section className="border-t border-bone/10 py-12">
+        <Container>
+          <div className="grid gap-8 sm:grid-cols-3">
+            {[
+              {
+                n: "01",
+                t: "Size & fit guide",
+                d: "Every body is a masterpiece. Send your measurements for a precise recommendation.",
+              },
+              {
+                n: "02",
+                t: "Discreet delivery",
+                d: "Plain, unmarked packaging with a neutral sender name on every order.",
+              },
+              {
+                n: "03",
+                t: "Answers in a day",
+                d: "Jessica's team replies to every message within one business day.",
+              },
+            ].map((i) => (
+              <div key={i.n} className="flex items-start gap-4">
+                <span className="font-mono text-xs text-accent-gold">{i.n}</span>
+                <div>
+                  <h3 className="text-sm uppercase tracking-widest">{i.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-silver/60">{i.d}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Container>
       </section>
-
-      <footer className="bg-ink px-8 py-20">
-        <div className="mb-16">
-          <h4 className="mb-6 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-            Newsletter
-          </h4>
-          <NewsletterForm />
-        </div>
-
-        <div className="flex flex-col gap-12">
-          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
-            SnowGlo
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 font-mono text-[10px] tracking-widest opacity-60">
-            <div className="flex flex-col gap-4">
-              <a href="#shop">SHOP ALL</a>
-              <a href="#shop">NEW ARRIVALS</a>
-              <a href="#shop">ARCHIVE</a>
-            </div>
-            <div className="flex flex-col gap-4">
-              <Link to="/contact">SIZE &amp; FIT</Link>
-              <Link to="/contact">CONTACT</Link>
-              <Link to="/contact">SHIPPING &amp; FAQ</Link>
-            </div>
-
-          </div>
-          <div className="border-t border-bone/5 pt-12">
-            <p className="font-mono text-[8px] opacity-30">
-              COPYRIGHT © SNOWGLO. ALL RIGHTS RESERVED.
-            </p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
@@ -211,12 +196,10 @@ function CollectionTile({
   name,
   handle,
   img,
-  ratio,
 }: {
   name: string;
   handle: string;
   img: string;
-  ratio: string;
 }) {
   return (
     <Link
@@ -224,21 +207,20 @@ function CollectionTile({
       params={{ handle }}
       className="animate-reveal group block overflow-hidden border border-bone/5 bg-bone/5"
     >
-      <div className={`${ratio} overflow-hidden`}>
+      <div className="aspect-[3/4] overflow-hidden">
         <img
           src={img}
           alt={`${name} collection`}
           loading="lazy"
-          className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
+          className="h-full w-full object-cover opacity-85 transition-all duration-700 ease-boutique group-hover:scale-105 group-hover:opacity-100"
         />
       </div>
-      <div className="flex items-center justify-between p-3">
-        <p className="font-mono text-[10px] uppercase tracking-widest">{name}</p>
-        <span className="font-mono text-[10px] text-accent-gold opacity-0 transition-opacity group-hover:opacity-100">
+      <div className="flex items-center justify-between p-4">
+        <p className="font-mono text-[11px] uppercase tracking-widest">{name}</p>
+        <span aria-hidden="true" className="font-mono text-[11px] text-accent-gold">
           →
         </span>
       </div>
     </Link>
   );
 }
-
