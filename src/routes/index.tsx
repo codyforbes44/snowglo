@@ -68,7 +68,7 @@ function Index() {
       <section className="relative flex h-[85vh] flex-col justify-end overflow-hidden p-8">
         <img
           src={heroImg}
-          alt="Be Wicked lace bodysuit photographed in low light"
+          alt="Lace bodysuit photographed in low light"
           width={780}
           height={1248}
           className="absolute inset-0 z-0 h-full w-full object-cover opacity-70"
