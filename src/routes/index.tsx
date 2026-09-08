@@ -128,8 +128,7 @@ function Index() {
         </Container>
       </section>
 
-        </Container>
-      </section>
+
 
       <section className="bg-ink py-16 sm:py-24">
         <Container>
