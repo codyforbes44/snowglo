@@ -1,7 +1,8 @@
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { z } from "zod";
 
-import { supabase } from "@/integrations/supabase/client";
+import { submitContactMessage } from "@/lib/contact.functions";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Please tell us your name").max(100, "Name is too long"),
@@ -36,6 +37,7 @@ export function ContactForm() {
   });
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const send = useServerFn(submitContactMessage);
 
   function set(key: keyof typeof form, value: string) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -51,11 +53,9 @@ export function ContactForm() {
     }
 
     setStatus("sending");
-    const { error: dbError } = await supabase
-      .from("contact_messages")
-      .insert(parsed.data);
-
-    if (dbError) {
+    try {
+      await send({ data: parsed.data });
+    } catch {
       setStatus("idle");
       setError("Something went wrong. Please try again in a moment.");
       return;

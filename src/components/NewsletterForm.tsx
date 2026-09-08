@@ -1,6 +1,7 @@
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { subscribeToNewsletter } from "@/lib/contact.functions";
 
 type Status = "idle" | "loading" | "done" | "error";
 
@@ -8,6 +9,7 @@ export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const subscribe = useServerFn(subscribeToNewsletter);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -19,11 +21,9 @@ export function NewsletterForm() {
     }
 
     setStatus("loading");
-    const { error } = await supabase
-      .from("newsletter_subscribers")
-      .insert({ email: value, source: "footer" });
-
-    if (error && error.code !== "23505") {
+    try {
+      await subscribe({ data: { email: value } });
+    } catch {
       setStatus("error");
       setMessage("Something went wrong. Please try again.");
       return;
