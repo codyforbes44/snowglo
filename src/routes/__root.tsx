@@ -147,14 +147,24 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen overflow-x-hidden bg-ink text-bone selection:bg-accent-gold/30">
+      <div className="flex min-h-screen flex-col overflow-x-hidden bg-ink text-bone selection:bg-accent-gold/30">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-bone focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.2em] focus:text-ink"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <main id="main" className="flex-1">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        <SiteFooter />
         <CartDrawer />
       </div>
       <Toaster />
     </QueryClientProvider>
   );
 }
+
 
