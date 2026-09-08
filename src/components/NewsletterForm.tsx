@@ -36,7 +36,7 @@ export function NewsletterForm() {
 
   if (status === "done") {
     return (
-      <p className="border-b border-accent-gold/40 pb-4 font-mono text-[10px] uppercase tracking-widest text-accent-gold">
+      <p role="status" className="border-b border-accent-gold/40 pb-4 font-mono text-[11px] uppercase tracking-widest text-accent-gold">
         {message}
       </p>
     );
@@ -56,20 +56,20 @@ export function NewsletterForm() {
             setEmail(e.target.value);
             if (status === "error") setStatus("idle");
           }}
-          placeholder="EMAIL ADDRESS"
+          placeholder="Email address"
           autoComplete="email"
-          className="w-full bg-transparent font-mono text-[10px] uppercase tracking-widest outline-none placeholder:text-silver/40"
+          className="min-h-11 w-full bg-transparent font-mono text-[12px] uppercase tracking-widest outline-none placeholder:text-silver/50"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="font-mono text-[10px] text-accent-gold disabled:opacity-40"
+          className="min-h-11 px-3 font-mono text-[12px] uppercase tracking-[0.2em] text-accent-gold disabled:opacity-40"
         >
           {status === "loading" ? "..." : "JOIN"}
         </button>
       </div>
       {status === "error" && (
-        <p className="mt-3 font-mono text-[9px] uppercase tracking-widest text-silver/60">
+        <p role="alert" className="mt-3 font-mono text-[11px] uppercase tracking-widest text-silver/70">
           {message}
         </p>
       )}
