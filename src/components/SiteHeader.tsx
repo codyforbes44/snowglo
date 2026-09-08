@@ -106,26 +106,35 @@ export function SiteHeader() {
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            {[
-              { label: "Shop all", to: "/shop" as const },
-              ...COLLECTIONS.map((c) => ({
-                label: c.name,
-                to: "/collections/$handle" as const,
-                params: { handle: c.handle },
-              })),
-              { label: "Contact & FAQ", to: "/contact" as const },
-            ].map((l) => (
+            <Link
+              to="/shop"
+              onClick={() => setMenuOpen(false)}
+              className={mobileLink}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              Shop all
+            </Link>
+            {COLLECTIONS.map((c) => (
               <Link
-                key={l.label}
-                to={l.to}
-                params={"params" in l ? (l.params as { handle: string }) : undefined}
+                key={c.handle}
+                to="/collections/$handle"
+                params={{ handle: c.handle }}
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-bone/5 py-4 font-mono text-[12px] uppercase tracking-[0.25em] text-silver hover:text-accent-gold"
+                className={mobileLink}
                 activeProps={{ className: "text-accent-gold" }}
               >
-                {l.label}
+                {c.name}
               </Link>
             ))}
+            <Link
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
+              className={mobileLink}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              Contact &amp; FAQ
+            </Link>
+
           </nav>
         </div>
       )}
