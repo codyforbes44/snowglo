@@ -206,15 +206,21 @@ function Index() {
 
 function CollectionTile({
   name,
+  handle,
   img,
   ratio,
 }: {
   name: string;
+  handle: string;
   img: string;
   ratio: string;
 }) {
   return (
-    <div className="animate-reveal group overflow-hidden border border-bone/5 bg-bone/5">
+    <Link
+      to="/collections/$handle"
+      params={{ handle }}
+      className="animate-reveal group block overflow-hidden border border-bone/5 bg-bone/5"
+    >
       <div className={`${ratio} overflow-hidden`}>
         <img
           src={img}
@@ -223,9 +229,13 @@ function CollectionTile({
           className="h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
         />
       </div>
-      <div className="p-3">
+      <div className="flex items-center justify-between p-3">
         <p className="font-mono text-[10px] uppercase tracking-widest">{name}</p>
+        <span className="font-mono text-[10px] text-accent-gold opacity-0 transition-opacity group-hover:opacity-100">
+          →
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }
+
