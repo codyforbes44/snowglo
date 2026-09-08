@@ -113,7 +113,7 @@ function Index() {
         <div className="mb-12">
           <h3 className="mb-2 font-display text-4xl italic">Featured Pieces</h3>
           <p className="font-mono text-[9px] uppercase tracking-widest text-ink/40">
-            Select stock by Be Wicked
+            Limited stock, hand-selected
           </p>
         </div>
 
