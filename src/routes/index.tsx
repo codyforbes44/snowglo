@@ -17,18 +17,19 @@ import founder from "@/assets/jessica-snow.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SnowGlo | After-Hours Lingerie by Be Wicked" },
+      { title: "SnowGlo | After-Hours Lingerie & Bodysuits" },
       {
         name: "description",
         content:
-          "SnowGlo is Jessica Snow's curated boutique reselling Be Wicked lingerie, bodysuits, clubwear and costumes. Discreet delivery, expert fit guidance.",
+          "SnowGlo is Jessica Snow's curated boutique for lingerie, bodysuits, clubwear and costumes. Discreet delivery, expert fit guidance.",
       },
-      { property: "og:title", content: "SnowGlo | After-Hours Lingerie by Be Wicked" },
+      { property: "og:title", content: "SnowGlo | After-Hours Lingerie & Bodysuits" },
       {
         property: "og:description",
         content:
-          "Curated Be Wicked lingerie, bodysuits, clubwear and costumes, selected by Jessica Snow.",
+          "Curated lingerie, bodysuits, clubwear and costumes, selected by Jessica Snow.",
       },
+
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -67,7 +68,7 @@ function Index() {
       <section className="relative flex h-[85vh] flex-col justify-end overflow-hidden p-8">
         <img
           src={heroImg}
-          alt="Be Wicked lace bodysuit photographed in low light"
+          alt="Lace bodysuit photographed in low light"
           width={780}
           height={1248}
           className="absolute inset-0 z-0 h-full w-full object-cover opacity-70"
@@ -78,8 +79,8 @@ function Index() {
             The After-Hours <span className="text-accent-gold">Edit</span>
           </h1>
           <p className="mb-8 text-sm leading-relaxed text-silver/80">
-            Reselling curated silhouettes by Be Wicked. Designed for the confident, the
-            sensual, and the bold.
+            Curated silhouettes for the confident, the sensual, and the bold.
+
           </p>
           <a
             href="#shop"
@@ -112,7 +113,7 @@ function Index() {
         <div className="mb-12">
           <h3 className="mb-2 font-display text-4xl italic">Featured Pieces</h3>
           <p className="font-mono text-[9px] uppercase tracking-widest text-ink/40">
-            Select stock by Be Wicked
+            Limited stock, hand-selected
           </p>
         </div>
 
@@ -138,7 +139,7 @@ function Index() {
               <div className="flex items-start justify-between">
                 <div>
                   <h4 className="text-xs font-medium uppercase leading-tight">{p.name}</h4>
-                  <p className="mt-1 text-[10px] text-ink/50">Be Wicked</p>
+                  <p className="mt-1 text-[10px] text-ink/50">SnowGlo Select</p>
                 </div>
                 <span className="font-mono text-[10px]">${p.price}</span>
               </div>
@@ -162,9 +163,9 @@ function Index() {
               The Vision
             </h3>
             <p className="mb-8 font-display text-2xl italic leading-snug">
-              "SnowGlo was born from a desire to bring the most exquisite silhouettes from
-              Be Wicked to a curated audience. We believe in the power of intimacy through
-              design."
+              "SnowGlo was born from a desire to bring the most exquisite silhouettes to a
+              curated audience. We believe in the power of intimacy through design."
+
             </p>
             <p className="font-mono text-sm tracking-tight text-silver/60">
               Jessica Snow — Founder &amp; Creative Director
@@ -215,16 +216,15 @@ function Index() {
               <a href="#shop">ARCHIVE</a>
             </div>
             <div className="flex flex-col gap-4">
-              <a href="https://bewicked.com" target="_blank" rel="noreferrer">
-                BE WICKED
-              </a>
+              <a href="#shop">SIZE &amp; FIT</a>
+
               <a href="mailto:hello@snowglo.com">CONTACT</a>
               <a href="#shop">SHIPPING</a>
             </div>
           </div>
           <div className="border-t border-bone/5 pt-12">
             <p className="font-mono text-[8px] opacity-30">
-              COPYRIGHT © SNOWGLO. AN INDEPENDENT RESELLER OF BE WICKED.
+              COPYRIGHT © SNOWGLO. ALL RIGHTS RESERVED.
             </p>
           </div>
         </div>
