@@ -17,18 +17,19 @@ import founder from "@/assets/jessica-snow.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SnowGlo | After-Hours Lingerie by Be Wicked" },
+      { title: "SnowGlo | After-Hours Lingerie & Bodysuits" },
       {
         name: "description",
         content:
-          "SnowGlo is Jessica Snow's curated boutique reselling Be Wicked lingerie, bodysuits, clubwear and costumes. Discreet delivery, expert fit guidance.",
+          "SnowGlo is Jessica Snow's curated boutique for lingerie, bodysuits, clubwear and costumes. Discreet delivery, expert fit guidance.",
       },
-      { property: "og:title", content: "SnowGlo | After-Hours Lingerie by Be Wicked" },
+      { property: "og:title", content: "SnowGlo | After-Hours Lingerie & Bodysuits" },
       {
         property: "og:description",
         content:
-          "Curated Be Wicked lingerie, bodysuits, clubwear and costumes, selected by Jessica Snow.",
+          "Curated lingerie, bodysuits, clubwear and costumes, selected by Jessica Snow.",
       },
+
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
