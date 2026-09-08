@@ -44,9 +44,10 @@ export function ProductGrid({
   if (!products || products.length === 0) {
     return (
       <div className="grid">
-        <EmptyProducts message={emptyMessage} />
+        {emptyMessage ? <EmptyProducts message={emptyMessage} /> : <EmptyProducts />}
       </div>
     );
+
   }
 
   return (
