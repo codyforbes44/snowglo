@@ -77,18 +77,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SnowGlo | Curated Be Wicked Lingerie" },
+      { title: "SnowGlo | Curated Lingerie & Bodysuits" },
       {
         name: "description",
         content:
-          "SnowGlo, Jessica Snow's boutique reselling Be Wicked lingerie, bodysuits, clubwear and costumes.",
+          "SnowGlo, Jessica Snow's boutique for lingerie, bodysuits, clubwear and costumes.",
       },
       { name: "author", content: "SnowGlo" },
-      { property: "og:title", content: "SnowGlo | Curated Be Wicked Lingerie" },
+      { property: "og:title", content: "SnowGlo | Curated Lingerie & Bodysuits" },
       {
         property: "og:description",
-        content: "Curated Be Wicked lingerie, bodysuits, clubwear and costumes.",
+        content: "Curated lingerie, bodysuits, clubwear and costumes.",
       },
+
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
