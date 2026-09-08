@@ -1,0 +1,109 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+import { Container, PageHeading } from "@/components/Container";
+import { Bullets, Prose, Section } from "@/components/Prose";
+import founderPortrait from "@/assets/jessica-snow.jpg.asset.json";
+
+const DESCRIPTION =
+  "The story behind SnowGlo — founder Jessica Snow, our mission, and the values behind every discreetly delivered piece.";
+
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "Our Story | SnowGlo" },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: "Our Story | SnowGlo" },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: AboutPage,
+});
+
+function AboutPage() {
+  return (
+    <Container className="py-12 sm:py-16">
+      <PageHeading
+        eyebrow="About"
+        title="Made for the woman who dresses for herself"
+        intro="SnowGlo is a small, independent boutique founded by Jessica Snow. Every piece is chosen by hand, photographed honestly, and sent out in plain packaging."
+      />
+
+      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+        <figure className="lg:sticky lg:top-28">
+          <img
+            src={founderPortrait.url}
+            alt="Jessica Snow, founder of SnowGlo"
+            loading="lazy"
+            className="w-full object-cover"
+          />
+          <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-silver/50">
+            Jessica Snow — Founder
+          </figcaption>
+        </figure>
+
+        <Prose>
+          <Section title="Our story">
+            <p>
+              SnowGlo started the way most good things do — out of frustration.
+              Jessica spent years shopping for lingerie that either treated her
+              like a costume or like an afterthought: harsh lighting, unrealistic
+              photography, sizing that meant nothing, and packaging that told the
+              whole street what was inside.
+            </p>
+            <p>
+              So she built the shop she wanted to buy from. A tight, edited
+              selection instead of an endless catalogue. Honest notes on how a
+              piece actually fits. Plain, unmarked delivery as standard, never an
+              upsell. And a real person on the other end of the contact form.
+            </p>
+            <p>
+              SnowGlo is still small and deliberately so. Jessica selects every
+              piece that goes on the site, and the collection grows slowly, one
+              well-made thing at a time.
+            </p>
+          </Section>
+
+          <Section title="Our mission">
+            <p>
+              To make buying lingerie feel confident, private and unhurried —
+              with clear information, discreet delivery and pieces worth keeping
+              well past the first wear.
+            </p>
+          </Section>
+
+          <Section title="What we stand for">
+            <Bullets
+              items={[
+                "Privacy first. Plain packaging, a neutral name on your statement, and nothing shared with anyone.",
+                "Honest fit. Real measurements and plain notes on cut, stretch and coverage — no guessing.",
+                "Edited, not endless. A small collection chosen by hand, so nothing on the site is filler.",
+                "Quality over volume. Fabrics and finishing that survive more than one night out.",
+                "Zero judgement. Whatever you're buying it for, it's yours. We just pack it and send it.",
+                "A real reply. Questions go to a person, usually answered within one business day.",
+              ]}
+            />
+          </Section>
+
+          <Section title="Where to next">
+            <p className="flex flex-wrap gap-4">
+              <Link
+                to="/shop"
+                className="inline-flex min-h-12 items-center bg-bone px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-ink"
+              >
+                Shop all
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex min-h-12 items-center border border-bone/25 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"
+              >
+                Ask us anything
+              </Link>
+            </p>
+          </Section>
+        </Prose>
+      </div>
+    </Container>
+  );
+}

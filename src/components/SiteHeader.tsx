@@ -71,9 +71,13 @@ export function SiteHeader() {
               {c.name}
             </Link>
           ))}
+          <Link to="/about" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
+            About
+          </Link>
           <Link to="/contact" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
             Contact
           </Link>
+
         </nav>
 
         <button
@@ -131,6 +135,30 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
+              to="/about"
+              onClick={() => setMenuOpen(false)}
+              className={mobileLink}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              Our story
+            </Link>
+            <Link
+              to="/size-guide"
+              onClick={() => setMenuOpen(false)}
+              className={mobileLink}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              Size &amp; fit
+            </Link>
+            <Link
+              to="/shipping"
+              onClick={() => setMenuOpen(false)}
+              className={mobileLink}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              Discreet delivery
+            </Link>
+            <Link
               to="/contact"
               onClick={() => setMenuOpen(false)}
               className={mobileLink}
@@ -138,6 +166,7 @@ export function SiteHeader() {
             >
               Contact &amp; FAQ
             </Link>
+
 
           </nav>
         </div>
