@@ -3,7 +3,14 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
-const errorMiddleware = createMiddleware().server(async ({ next }) => {
+const errorMiddleware = createMiddleware().server(async (ctx) => {
+  const { next } = ctx;
+  const url = (ctx as { request?: Request }).request?.url;
+  // /lovable/* routes (email webhooks, previews) authenticate themselves and
+  // must pass through untouched.
+  if (url && new URL(url).pathname.startsWith("/lovable/")) {
+    return next();
+  }
   try {
     return await next();
   } catch (error) {
