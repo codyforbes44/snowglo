@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { NewsletterForm } from "@/components/NewsletterForm";
+
 import heroImg from "@/assets/hero.jpg";
 import colBodysuits from "@/assets/col-bodysuits.jpg";
 import colClubwear from "@/assets/col-clubwear.jpg";
@@ -201,17 +203,7 @@ function Index() {
           <h4 className="mb-6 font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
             Newsletter
           </h4>
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="flex border-b border-bone/20 pb-4"
-          >
-            <input
-              type="email"
-              placeholder="EMAIL ADDRESS"
-              className="w-full bg-transparent font-mono text-[10px] uppercase tracking-widest outline-none placeholder:text-silver/40"
-            />
-            <button className="font-mono text-[10px] text-accent-gold">JOIN</button>
-          </form>
+          <NewsletterForm />
         </div>
 
         <div className="flex flex-col gap-12">
