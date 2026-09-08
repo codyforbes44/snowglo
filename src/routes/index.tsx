@@ -105,35 +105,18 @@ function Index() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12">
-          {products.map((p) => (
-            <div key={p.name} className="animate-reveal">
-              <div className="group relative mb-4 aspect-[3/4] cursor-pointer overflow-hidden bg-ink/5">
-                <img
-                  src={p.img}
-                  alt={p.name}
-                  loading="lazy"
-                  width={600}
-                  height={800}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <button
-                  onClick={() => setBag((n) => n + 1)}
-                  className="absolute bottom-0 w-full bg-ink py-3 font-mono text-[9px] uppercase tracking-widest text-bone opacity-0 transition-opacity group-hover:opacity-100"
-                >
-                  Quick Add +
-                </button>
-              </div>
-              <div className="flex items-start justify-between">
-                <div>
-                  <h4 className="text-xs font-medium uppercase leading-tight">{p.name}</h4>
-                  <p className="mt-1 text-[10px] text-ink/50">SnowGlo Select</p>
-                </div>
-                <span className="font-mono text-[10px]">${p.price}</span>
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4">
+          {isLoading ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="aspect-[3/4] animate-pulse bg-ink/5" />
+            ))
+          ) : featured && featured.length > 0 ? (
+            featured.slice(0, 8).map((p) => <ProductCard key={p.node.id} product={p} />)
+          ) : (
+            <EmptyProducts message="Tell me what you'd like to sell and I'll add it to the shop." />
+          )}
         </div>
+
       </section>
 
       <section className="bg-ink px-8 py-24">
