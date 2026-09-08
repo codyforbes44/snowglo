@@ -41,16 +41,29 @@ export function SiteFooter() {
             </div>
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">Help</span>
-              <Link to="/contact" className="hover:text-accent-gold">
+              <Link to="/about" className="hover:text-accent-gold">
+                Our story
+              </Link>
+              <Link to="/size-guide" className="hover:text-accent-gold">
                 Size &amp; fit
               </Link>
-              <Link to="/contact" className="hover:text-accent-gold">
-                Shipping &amp; returns
+              <Link to="/shipping" className="hover:text-accent-gold">
+                Discreet delivery
+              </Link>
+              <Link to="/returns" className="hover:text-accent-gold">
+                Returns
               </Link>
               <Link to="/contact" className="hover:text-accent-gold">
-                Contact
+                Contact &amp; FAQ
+              </Link>
+              <Link to="/privacy" className="hover:text-accent-gold">
+                Privacy
+              </Link>
+              <Link to="/terms" className="hover:text-accent-gold">
+                Terms
               </Link>
             </div>
+
           </nav>
         </div>
 
