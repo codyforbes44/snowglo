@@ -31,6 +31,14 @@ export function SiteHeader() {
               {c.name}
             </Link>
           ))}
+          <Link
+            to="/contact"
+            className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver/70 transition-colors hover:text-accent-gold"
+            activeProps={{ className: "text-accent-gold" }}
+          >
+            Contact
+          </Link>
+
         </nav>
 
         <button
@@ -53,7 +61,15 @@ export function SiteHeader() {
             {c.name}
           </Link>
         ))}
+        <Link
+          to="/contact"
+          className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-silver/70"
+          activeProps={{ className: "text-accent-gold" }}
+        >
+          Contact
+        </Link>
       </nav>
+
     </header>
   );
 }

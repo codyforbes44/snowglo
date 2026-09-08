@@ -187,11 +187,11 @@ function Index() {
               <a href="#shop">ARCHIVE</a>
             </div>
             <div className="flex flex-col gap-4">
-              <a href="#shop">SIZE &amp; FIT</a>
-
-              <a href="mailto:hello@snowglo.com">CONTACT</a>
-              <a href="#shop">SHIPPING</a>
+              <Link to="/contact">SIZE &amp; FIT</Link>
+              <Link to="/contact">CONTACT</Link>
+              <Link to="/contact">SHIPPING &amp; FAQ</Link>
             </div>
+
           </div>
           <div className="border-t border-bone/5 pt-12">
             <p className="font-mono text-[8px] opacity-30">
