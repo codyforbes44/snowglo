@@ -152,3 +152,19 @@ export function money(amount: string | number, currency = "USD") {
     maximumFractionDigits: 2,
   }).format(n);
 }
+
+/** Ask the Shopify CDN for a right-sized image instead of the original. */
+export function imageUrl(url: string, width: number) {
+  try {
+    const u = new URL(url);
+    u.searchParams.set("width", String(width));
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+export function imageSrcSet(url: string, widths = [320, 480, 640, 960, 1280]) {
+  return widths.map((w) => `${imageUrl(url, w)} ${w}w`).join(", ");
+}
+
