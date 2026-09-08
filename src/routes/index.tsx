@@ -163,9 +163,9 @@ function Index() {
               The Vision
             </h3>
             <p className="mb-8 font-display text-2xl italic leading-snug">
-              "SnowGlo was born from a desire to bring the most exquisite silhouettes from
-              Be Wicked to a curated audience. We believe in the power of intimacy through
-              design."
+              "SnowGlo was born from a desire to bring the most exquisite silhouettes to a
+              curated audience. We believe in the power of intimacy through design."
+
             </p>
             <p className="font-mono text-sm tracking-tight text-silver/60">
               Jessica Snow — Founder &amp; Creative Director
