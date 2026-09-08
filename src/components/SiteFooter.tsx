@@ -58,7 +58,7 @@ export function SiteFooter() {
           <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-silver">
             SnowGlo
           </span>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50">
             © {new Date().getFullYear()} SnowGlo. All rights reserved.
           </p>
         </div>

@@ -59,13 +59,13 @@ export function ProductCard({
               className="h-full w-full object-cover transition-transform duration-700 ease-boutique group-hover:scale-[1.04]"
             />
           ) : (
-            <div className="grid h-full w-full place-items-center font-mono text-[10px] uppercase tracking-widest text-silver/40">
+            <div className="grid h-full w-full place-items-center font-mono text-[11px] uppercase tracking-widest text-silver/50">
               No image
             </div>
           )}
         </div>
         {!available && (
-          <span className="absolute left-0 top-0 bg-ink/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-silver">
+          <span className="absolute left-0 top-0 bg-ink/80 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-silver">
             Sold out
           </span>
         )}

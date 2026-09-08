@@ -74,7 +74,7 @@ export function ContactForm() {
         </p>
         <button
           onClick={() => setStatus("idle")}
-          className="mt-6 font-mono text-[10px] uppercase tracking-[0.25em] text-accent-gold"
+          className="mt-6 min-h-11 font-mono text-[12px] uppercase tracking-[0.25em] text-accent-gold"
         >
           Send another
         </button>
@@ -145,13 +145,13 @@ export function ContactForm() {
           value={form.message}
           onChange={(e) => set("message", e.target.value)}
         />
-        <p className="mt-1 text-right font-mono text-[9px] text-silver/30">
+        <p className="mt-1 text-right font-mono text-[11px] text-silver/50">
           {form.message.length}/2000
         </p>
       </div>
 
       {error && (
-        <p role="alert" className="font-mono text-[10px] uppercase tracking-widest text-red-400">
+        <p role="alert" className="font-mono text-[11px] uppercase tracking-widest text-red-400">
           {error}
         </p>
       )}
