@@ -25,7 +25,7 @@ const schema = z.object({
 const SUBJECTS = ["Sizing & fit", "Order status", "Returns", "Something else"];
 
 const inputClass =
-  "w-full border border-bone/15 bg-transparent px-4 py-3 text-sm text-bone placeholder:text-silver/30 focus:border-accent-gold focus:outline-none";
+  "min-h-12 w-full border border-bone/15 bg-transparent px-4 py-3 text-sm text-bone placeholder:text-silver/50 focus:border-accent-gold focus:outline-none";
 
 export function ContactForm() {
   const [form, setForm] = useState({
@@ -159,9 +159,9 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full bg-bone py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.98] disabled:opacity-40"
+        className="min-h-12 w-full bg-bone py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99] disabled:opacity-40"
       >
-        {status === "sending" ? "Sending..." : "Send message"}
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
     </form>
   );
