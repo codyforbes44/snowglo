@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { COLLECTIONS } from "@/lib/shopify";
 
@@ -26,6 +27,8 @@ export function MobileNav({
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -69,7 +72,7 @@ export function MobileNav({
     };
   }, [open, onClose]);
 
-  return (
+  const overlay = (
     <div
       className={`fixed inset-0 z-[70] lg:hidden ${open ? "" : "pointer-events-none"}`}
       aria-hidden={!open}
@@ -151,4 +154,7 @@ export function MobileNav({
       </div>
     </div>
   );
+
+  if (!mounted || typeof document === "undefined") return null;
+  return createPortal(overlay, document.body);
 }
