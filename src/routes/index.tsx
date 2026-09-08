@@ -216,9 +216,8 @@ function Index() {
               <a href="#shop">ARCHIVE</a>
             </div>
             <div className="flex flex-col gap-4">
-              <a href="https://bewicked.com" target="_blank" rel="noreferrer">
-                BE WICKED
-              </a>
+              <a href="#shop">SIZE &amp; FIT</a>
+
               <a href="mailto:hello@snowglo.com">CONTACT</a>
               <a href="#shop">SHIPPING</a>
             </div>
