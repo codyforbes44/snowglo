@@ -224,7 +224,7 @@ function Index() {
           </div>
           <div className="border-t border-bone/5 pt-12">
             <p className="font-mono text-[8px] opacity-30">
-              COPYRIGHT © SNOWGLO. AN INDEPENDENT RESELLER OF BE WICKED.
+              COPYRIGHT © SNOWGLO. ALL RIGHTS RESERVED.
             </p>
           </div>
         </div>
