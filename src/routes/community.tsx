@@ -381,7 +381,7 @@ function CommunityPage() {
           <button
             type="submit"
             disabled={submit.isPending}
-            className="min-h-12 bg-bone px-8 font-mono pride-glow text-[12px] uppercase tracking-[0.2em] text-ink disabled:opacity-60"
+            className="pride-glow min-h-12 w-full bg-bone px-8 font-mono text-[12px] uppercase tracking-[0.2em] text-ink disabled:opacity-60 sm:w-auto"
           >
             {submit.isPending ? "Posting…" : "Post to the wall"}
           </button>
