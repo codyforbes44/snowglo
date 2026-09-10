@@ -108,13 +108,16 @@ function AdminPage() {
         <>
           <nav
             aria-label="Admin sections"
-            className="mt-10 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+            className="sticky top-[4.5rem] z-30 -mx-5 mt-10 overflow-x-auto border-y border-bone/10 bg-ink/95 px-5 py-2 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none"
           >
             <ul className="flex min-w-max gap-2">
               {TABS.map((t) => (
                 <li key={t.id}>
                   <button
                     type="button"
+                    ref={(el) => {
+                      tabRefs.current[t.id] = el;
+                    }}
                     aria-current={tab === t.id ? "page" : undefined}
                     onClick={() => setTab(t.id)}
                     className={
@@ -131,13 +134,21 @@ function AdminPage() {
           </nav>
 
           <div className="mt-10">
-            {tab === "overview" && <OverviewPanel onGo={setTab} />}
-            {tab === "community" && <CommunityPanel />}
-            {tab === "members" && <MembersPanel />}
-            {tab === "messages" && <MessagesPanel />}
-            {tab === "subscribers" && <SubscribersPanel />}
-            {tab === "shop" && <ShopPanel />}
-            {tab === "people" && <PeoplePanel />}
+            <Suspense
+              fallback={
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+                  Loading…
+                </p>
+              }
+            >
+              {tab === "overview" && <OverviewPanel onGo={setTab} />}
+              {tab === "community" && <CommunityPanel />}
+              {tab === "members" && <MembersPanel />}
+              {tab === "messages" && <MessagesPanel />}
+              {tab === "subscribers" && <SubscribersPanel />}
+              {tab === "shop" && <ShopPanel />}
+              {tab === "people" && <PeoplePanel />}
+            </Suspense>
           </div>
         </>
       )}
