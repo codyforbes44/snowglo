@@ -106,6 +106,7 @@ function AboutPage() {
                 "Quality over volume. Fabrics and finishing that survive more than one night out.",
                 "Zero judgement. Whatever you're buying it for, it's yours. We just pack it and send it.",
                 "A real reply. Questions go to a person, usually answered within one business day.",
+                "Community over broadcast. The wall belongs to the people posting on it, not to marketing.",
               ]}
             />
           </Section>
