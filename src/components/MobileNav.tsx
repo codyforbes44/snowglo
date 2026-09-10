@@ -110,6 +110,16 @@ export function MobileNav({
           aria-label="Mobile"
           className="flex-1 overflow-y-auto overscroll-contain px-6 pb-8"
         >
+          <Link
+            to="/community"
+            onClick={onClose}
+            className="mt-6 flex min-h-12 items-center justify-between border border-accent-gold/60 px-4 font-mono text-[12px] uppercase tracking-[0.25em] text-accent-gold"
+            activeProps={{ className: "bg-accent-gold text-ink" }}
+          >
+            Community wall
+            <span aria-hidden="true">→</span>
+          </Link>
+
           <p className={groupLabel}>Shop</p>
           <Link
             to="/shop"
