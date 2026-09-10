@@ -109,7 +109,7 @@ function AuthPage() {
           <button
             type="submit"
             disabled={busy}
-            className="min-h-12 w-full bg-bone px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-ink disabled:opacity-60"
+            className="min-h-12 w-full bg-bone px-6 font-mono pride-glow text-[12px] uppercase tracking-[0.2em] text-ink disabled:opacity-60"
           >
             {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
           </button>
