@@ -32,9 +32,12 @@ export function PageHeading({
   return (
     <div className={cn("max-w-2xl", className)}>
       {eyebrow && (
-        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver/80">
-          {eyebrow}
-        </p>
+        <div className="flex items-center gap-3">
+          <span className="pride-rule h-px w-8 shrink-0" aria-hidden="true" />
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver/80">
+            {eyebrow}
+          </p>
+        </div>
       )}
       <h1 className="mt-4 font-display text-[2.5rem] italic leading-[1.05] sm:text-5xl lg:text-6xl">
         {title}
