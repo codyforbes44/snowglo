@@ -37,13 +37,14 @@ type Post = {
   media_type: string | null;
   created_at: string;
   view_count: number;
+  pinned?: boolean;
   mediaUrl?: string | null;
 };
 
 async function fetchPosts(): Promise<Post[]> {
   const { data, error } = await supabase
     .from("community_posts")
-    .select("id, author_name, body, media_path, media_type, created_at, view_count")
+    .select("id, author_name, body, media_path, media_type, created_at, view_count, pinned")
     .order("pinned", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(60);
@@ -415,7 +416,10 @@ function CommunityPage() {
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {posts?.map((post) => (
-              <article key={post.id} className="border border-bone/10 p-5">
+              <article
+                key={post.id}
+                className={`border border-bone/10 p-5 ${post.pinned ? "pride-edge" : ""}`}
+              >
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
                     {post.author_name}
