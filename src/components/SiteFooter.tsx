@@ -79,6 +79,13 @@ export function SiteFooter() {
             © {new Date().getFullYear()} SnowGlo. All rights reserved.
           </p>
         </div>
+
+        <div className="mt-6 flex items-center gap-3">
+          <span className="pride-rule h-px w-10 shrink-0" aria-hidden="true" />
+          <p className="text-[0.8rem] leading-relaxed text-silver/55">
+            SnowGlo stands with the LGBTQ+ community. Everyone is welcome here.
+          </p>
+        </div>
       </Container>
     </footer>
   );
