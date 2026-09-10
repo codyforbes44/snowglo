@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 
 import { CommunityPanel } from "@/components/admin/CommunityPanel";
+import { MembersPanel } from "@/components/admin/MembersPanel";
 import { MessagesPanel } from "@/components/admin/MessagesPanel";
 import { OverviewPanel } from "@/components/admin/OverviewPanel";
 import { PeoplePanel } from "@/components/admin/PeoplePanel";
@@ -16,6 +17,7 @@ import { ensureAdminAccess } from "@/lib/admin.functions";
 const TABS = [
   { id: "overview", label: "Overview" },
   { id: "community", label: "Community" },
+  { id: "members", label: "Members" },
   { id: "messages", label: "Messages" },
   { id: "subscribers", label: "Mailing list" },
   { id: "shop", label: "Shop" },
@@ -117,6 +119,7 @@ function AdminPage() {
           <div className="mt-10">
             {tab === "overview" && <OverviewPanel onGo={setTab} />}
             {tab === "community" && <CommunityPanel />}
+            {tab === "members" && <MembersPanel />}
             {tab === "messages" && <MessagesPanel />}
             {tab === "subscribers" && <SubscribersPanel />}
             {tab === "shop" && <ShopPanel />}
