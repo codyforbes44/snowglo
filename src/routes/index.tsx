@@ -156,36 +156,3 @@ function Index() {
     </div>
   );
 }
-
-function CollectionTile({
-  name,
-  handle,
-  img,
-}: {
-  name: string;
-  handle: string;
-  img: string;
-}) {
-  return (
-    <Link
-      to="/collections/$handle"
-      params={{ handle }}
-      className="animate-reveal group block overflow-hidden border border-bone/5 bg-bone/5"
-    >
-      <div className="aspect-[3/4] overflow-hidden">
-        <img
-          src={img}
-          alt={`${name} collection`}
-          loading="lazy"
-          className="h-full w-full object-cover opacity-85 transition-all duration-700 ease-boutique group-hover:scale-105 group-hover:opacity-100"
-        />
-      </div>
-      <div className="flex items-center justify-between p-4">
-        <p className="font-mono text-[11px] uppercase tracking-widest">{name}</p>
-        <span aria-hidden="true" className="font-mono text-[11px] text-accent-gold">
-          →
-        </span>
-      </div>
-    </Link>
-  );
-}
