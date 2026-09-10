@@ -52,17 +52,25 @@ function AboutPage() {
         <Prose>
           <Section title="Our story">
             <p>
-              SnowGlo started the way most good things do — out of frustration.
-              Jessica spent years shopping for lingerie that either treated her
-              like a costume or like an afterthought: harsh lighting, unrealistic
-              photography, sizing that meant nothing, and packaging that told the
-              whole street what was inside.
+              SnowGlo started in Dallas, Texas, the way most good things do — out
+              of frustration. Jessica spent years shopping for lingerie that
+              either treated her like a costume or like an afterthought: harsh
+              lighting, unrealistic photography, sizing that meant nothing, and
+              packaging that told the whole street what was inside.
             </p>
             <p>
               So she built the shop she wanted to buy from. A tight, edited
-              selection instead of an endless catalogue. Honest notes on how a
-              piece actually fits. Plain, unmarked delivery as standard, never an
-              upsell. And a real person on the other end of the contact form.
+              selection instead of an endless catalogue — bodysuits, clubwear,
+              lingerie and costumes. Honest notes on how a piece actually fits.
+              Plain, unmarked delivery as standard, never an upsell. And a real
+              person on the other end of the contact form.
+            </p>
+            <p>
+              Then something we didn't plan for happened: people started talking
+              to each other. What began as a small boutique now has a community
+              wall where anyone can post a photo, a video or a few words, and
+              others can reply. That conversation is as much a part of SnowGlo
+              as anything on the rails.
             </p>
             <p>
               SnowGlo is still small and deliberately so. Jessica selects every
@@ -75,7 +83,17 @@ function AboutPage() {
             <p>
               To make buying lingerie feel confident, private and unhurried —
               with clear information, discreet delivery and pieces worth keeping
-              well past the first wear.
+              well past the first wear — and to give the people who wear it a
+              place to be seen on their own terms.
+            </p>
+          </Section>
+
+          <Section title="The community wall">
+            <p>
+              The wall is open to everyone, no account needed. Post a look, a
+              question or a moment; reply to someone else's. First-time posts
+              get a quick human review before they appear, so the space stays
+              warm and free of spam. Jessica reads all of it.
             </p>
           </Section>
 
@@ -88,6 +106,7 @@ function AboutPage() {
                 "Quality over volume. Fabrics and finishing that survive more than one night out.",
                 "Zero judgement. Whatever you're buying it for, it's yours. We just pack it and send it.",
                 "A real reply. Questions go to a person, usually answered within one business day.",
+                "Community over broadcast. The wall belongs to the people posting on it, not to marketing.",
               ]}
             />
           </Section>
@@ -109,6 +128,12 @@ function AboutPage() {
                 className="inline-flex min-h-12 items-center bg-bone px-6 font-mono pride-glow text-[12px] uppercase tracking-[0.2em] text-ink"
               >
                 Shop all
+              </Link>
+              <Link
+                to="/community"
+                className="inline-flex min-h-12 items-center border border-bone/25 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"
+              >
+                Visit the wall
               </Link>
               <Link
                 to="/contact"
