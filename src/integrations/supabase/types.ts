@@ -29,6 +29,21 @@ export type Database = {
         }
         Relationships: []
       }
+      approved_authors: {
+        Row: {
+          created_at: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          name?: string
+        }
+        Relationships: []
+      }
       blocked_authors: {
         Row: {
           created_at: string
@@ -53,6 +68,7 @@ export type Database = {
           id: string
           media_path: string | null
           media_type: string | null
+          pending: boolean
           pinned: boolean
           updated_at: string
           view_count: number
@@ -65,6 +81,7 @@ export type Database = {
           id?: string
           media_path?: string | null
           media_type?: string | null
+          pending?: boolean
           pinned?: boolean
           updated_at?: string
           view_count?: number
@@ -77,6 +94,7 @@ export type Database = {
           id?: string
           media_path?: string | null
           media_type?: string | null
+          pending?: boolean
           pinned?: boolean
           updated_at?: string
           view_count?: number
@@ -90,6 +108,7 @@ export type Database = {
           created_at: string
           hidden: boolean
           id: string
+          pending: boolean
           post_id: string
           updated_at: string
         }
@@ -99,6 +118,7 @@ export type Database = {
           created_at?: string
           hidden?: boolean
           id?: string
+          pending?: boolean
           post_id: string
           updated_at?: string
         }
@@ -108,6 +128,7 @@ export type Database = {
           created_at?: string
           hidden?: boolean
           id?: string
+          pending?: boolean
           post_id?: string
           updated_at?: string
         }
