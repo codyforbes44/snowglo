@@ -105,6 +105,7 @@ export function MobileNav({
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
+        <div className="pride-rule h-px w-full" aria-hidden="true" />
 
         <nav
           aria-label="Mobile"
