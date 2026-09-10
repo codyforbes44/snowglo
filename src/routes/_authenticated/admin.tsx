@@ -58,6 +58,15 @@ function AdminPage() {
   const queryClient = useQueryClient();
   const ensureAccess = useServerFn(ensureAdminAccess);
   const [tab, setTab] = useState<string>("overview");
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    tabRefs.current[tab]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [tab]);
 
   const access = useQuery({
     queryKey: ["admin-access"],
