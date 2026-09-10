@@ -1,17 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { CommunityStrip } from "@/components/CommunityStrip";
 import { Container } from "@/components/Container";
-import { ProductGrid } from "@/components/ProductGrid";
-import { productsQuery } from "@/lib/queries";
 
 import heroImg from "@/assets/hero.jpg";
-import colBodysuits from "@/assets/col-bodysuits.jpg";
-import colClubwear from "@/assets/col-clubwear.jpg";
-import colLingerie from "@/assets/col-lingerie.jpg";
-import colCostumes from "@/assets/col-costumes.jpg";
 import founder from "@/assets/jessica-snow.jpg.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,15 +31,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const collections = [
-  { name: "Bodysuits", handle: "bodysuits", img: colBodysuits },
-  { name: "Clubwear", handle: "clubwear", img: colClubwear },
-  { name: "Lingerie", handle: "lingerie", img: colLingerie },
-  { name: "Costumes", handle: "costumes", img: colCostumes },
-] as const;
-
 function Index() {
-  const { data: featured, isLoading, isError } = useQuery(productsQuery("featured"));
+
 
   return (
     <div>
@@ -85,51 +72,24 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-ink py-16 sm:py-24">
+      <section className="border-y border-bone/10 bg-ink py-16 text-center sm:py-24">
         <Container>
-          <div className="mb-10 flex items-end justify-between gap-6">
-            <h2 className="font-display text-2xl italic sm:text-4xl">Collections</h2>
-            <Link
-              to="/shop"
-              className="font-mono text-[11px] uppercase tracking-[0.25em] text-silver/70 hover:text-accent-gold"
-            >
-              View all
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {collections.map((c) => (
-              <CollectionTile key={c.handle} {...c} />
-            ))}
-          </div>
+          <h2 className="font-display text-3xl italic sm:text-4xl">
+            Step inside the shop
+          </h2>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-silver/70">
+            Bodysuits, lingerie, clubwear and costumes — curated and shipped discreetly.
+          </p>
+          <Link
+            to="/shop"
+            className="mt-8 inline-block min-h-12 bg-bone px-10 py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
+          >
+            Browse the shop
+          </Link>
         </Container>
       </section>
 
-      <section id="shop" className="border-y border-bone/10 bg-ink py-16 sm:py-24">
-        <Container>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="font-display text-3xl italic sm:text-4xl">Featured pieces</h2>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
-                Limited stock, hand-selected
-              </p>
-            </div>
-            <Link
-              to="/shop"
-              className="min-h-11 border border-bone/20 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
-            >
-              Shop all
-            </Link>
-          </div>
 
-          <ProductGrid
-            products={featured?.slice(0, 8)}
-            isLoading={isLoading}
-            isError={isError}
-            emptyMessage="Tell me what you'd like to sell and I'll add it to the shop."
-            skeletonCount={4}
-          />
-        </Container>
-      </section>
 
 
 
@@ -194,38 +154,5 @@ function Index() {
         </Container>
       </section>
     </div>
-  );
-}
-
-function CollectionTile({
-  name,
-  handle,
-  img,
-}: {
-  name: string;
-  handle: string;
-  img: string;
-}) {
-  return (
-    <Link
-      to="/collections/$handle"
-      params={{ handle }}
-      className="animate-reveal group block overflow-hidden border border-bone/5 bg-bone/5"
-    >
-      <div className="aspect-[3/4] overflow-hidden">
-        <img
-          src={img}
-          alt={`${name} collection`}
-          loading="lazy"
-          className="h-full w-full object-cover opacity-85 transition-all duration-700 ease-boutique group-hover:scale-105 group-hover:opacity-100"
-        />
-      </div>
-      <div className="flex items-center justify-between p-4">
-        <p className="font-mono text-[11px] uppercase tracking-widest">{name}</p>
-        <span aria-hidden="true" className="font-mono text-[11px] text-accent-gold">
-          →
-        </span>
-      </div>
-    </Link>
   );
 }
