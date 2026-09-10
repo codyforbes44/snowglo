@@ -135,19 +135,19 @@ function Replies({ postId }: { postId: string }) {
       {(open || count > 0) && (
         <ul className="mt-4 space-y-4">
           {replies?.map((reply) => (
-            <li key={reply.id} className="border-l border-bone/15 pl-4">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone/80">
+            <li key={reply.id} className="min-w-0 border-l border-bone/15 pl-4">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
+                <span className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-bone/80">
                   {reply.author_name}
                 </span>
                 <time
                   dateTime={reply.created_at}
-                  className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/35"
+                  className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/35"
                 >
                   {new Date(reply.created_at).toLocaleDateString()}
                 </time>
               </div>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-silver/70">
+              <p className="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-silver/70">
                 {reply.body}
               </p>
             </li>
@@ -312,7 +312,7 @@ function CommunityPage() {
         image={heroImage}
         eyebrow="Community"
         title="The SnowGlo wall"
-        intro="Share a note, a photo or a video. Posts go live straight away for everyone to see."
+        intro="Share a note, a photo or a video. Your first post is checked by us before it appears — after that you post straight to the wall."
       />
       <Container className="py-12 sm:py-16">
         <form
@@ -414,40 +414,44 @@ function CommunityPage() {
             </p>
           )}
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {posts?.map((post) => (
               <article
                 key={post.id}
-                className={`border border-bone/10 p-5 ${post.pinned ? "pride-edge" : ""}`}
+                className={`flex flex-col border border-bone/10 p-5 ${post.pinned ? "pride-edge" : ""}`}
               >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
+                  <h3 className="truncate font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
                     {post.author_name}
                   </h3>
                   <time
                     dateTime={post.created_at}
-                    className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40"
+                    className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40"
                   >
                     {new Date(post.created_at).toLocaleDateString()}
                   </time>
                 </div>
-                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-silver/75">
+                <p className="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-silver/75">
                   {post.body}
                 </p>
                 {post.mediaUrl && post.media_type === "image" && (
-                  <img
-                    src={post.mediaUrl}
-                    alt={`Shared by ${post.author_name}`}
-                    loading="lazy"
-                    className="mt-4 w-full bg-bone/5 object-cover"
-                  />
+                  <div className="mt-4 aspect-[4/3] w-full overflow-hidden bg-bone/5">
+                    <img
+                      src={post.mediaUrl}
+                      alt={`Shared by ${post.author_name}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 )}
                 {post.mediaUrl && post.media_type === "video" && (
                   <video
                     src={post.mediaUrl}
                     controls
                     playsInline
-                    className="mt-4 w-full bg-bone/5"
+                    preload="metadata"
+                    className="mt-4 aspect-[4/3] w-full bg-bone/5 object-cover"
                   />
                 )}
                 <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
