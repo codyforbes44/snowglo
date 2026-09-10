@@ -107,7 +107,7 @@ function Replies({ postId }: { postId: string }) {
     },
     onSuccess: () => {
       setBody("");
-      toast.success("Reply posted.");
+      toast.success("Reply sent. First-time posters are reviewed before appearing.");
       void queryClient.invalidateQueries({ queryKey: ["community-replies", postId] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -300,7 +300,7 @@ function CommunityPage() {
       setBody("");
       setFile(null);
       if (fileRef.current) fileRef.current.value = "";
-      toast.success("Posted to the wall.");
+      toast.success("Sent. First-time posters are reviewed before appearing.");
       void queryClient.invalidateQueries({ queryKey: ["community-posts"] });
     },
     onError: (e: Error) => toast.error(e.message),

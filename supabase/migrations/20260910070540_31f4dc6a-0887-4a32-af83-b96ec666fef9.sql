@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.hold_unapproved_author() FROM PUBLIC, anon, authenticated;
