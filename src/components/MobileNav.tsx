@@ -161,6 +161,9 @@ export function MobileNav({
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver/40">
             SNOWGLO — Dallas, TX
           </p>
+          <p className="mt-2 text-[11px] leading-relaxed text-silver/40">
+            Everyone is welcome here.
+          </p>
         </div>
       </div>
     </div>
