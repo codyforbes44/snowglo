@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.reject_blocked_author() FROM PUBLIC, anon, authenticated;

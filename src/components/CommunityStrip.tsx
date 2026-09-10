@@ -20,6 +20,7 @@ async function fetchWallPreview(): Promise<WallPost[]> {
   const { data, error } = await supabase
     .from("community_posts")
     .select("id, author_name, body, media_path, media_type, created_at, view_count")
+    .order("pinned", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(3);
   if (error) throw error;

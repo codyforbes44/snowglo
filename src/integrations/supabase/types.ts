@@ -29,32 +29,56 @@ export type Database = {
         }
         Relationships: []
       }
+      blocked_authors: {
+        Row: {
+          created_at: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          name?: string
+        }
+        Relationships: []
+      }
       community_posts: {
         Row: {
           author_name: string
           body: string
           created_at: string
+          hidden: boolean
           id: string
           media_path: string | null
           media_type: string | null
+          pinned: boolean
+          updated_at: string
           view_count: number
         }
         Insert: {
           author_name: string
           body: string
           created_at?: string
+          hidden?: boolean
           id?: string
           media_path?: string | null
           media_type?: string | null
+          pinned?: boolean
+          updated_at?: string
           view_count?: number
         }
         Update: {
           author_name?: string
           body?: string
           created_at?: string
+          hidden?: boolean
           id?: string
           media_path?: string | null
           media_type?: string | null
+          pinned?: boolean
+          updated_at?: string
           view_count?: number
         }
         Relationships: []
@@ -64,22 +88,28 @@ export type Database = {
           author_name: string
           body: string
           created_at: string
+          hidden: boolean
           id: string
           post_id: string
+          updated_at: string
         }
         Insert: {
           author_name: string
           body: string
           created_at?: string
+          hidden?: boolean
           id?: string
           post_id: string
+          updated_at?: string
         }
         Update: {
           author_name?: string
           body?: string
           created_at?: string
+          hidden?: boolean
           id?: string
           post_id?: string
+          updated_at?: string
         }
         Relationships: [
           {
