@@ -36,13 +36,14 @@ type Post = {
   media_path: string | null;
   media_type: string | null;
   created_at: string;
+  view_count: number;
   mediaUrl?: string | null;
 };
 
 async function fetchPosts(): Promise<Post[]> {
   const { data, error } = await supabase
     .from("community_posts")
-    .select("id, author_name, body, media_path, media_type, created_at")
+    .select("id, author_name, body, media_path, media_type, created_at, view_count")
     .order("created_at", { ascending: false })
     .limit(60);
   if (error) throw error;
