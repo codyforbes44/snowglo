@@ -37,6 +37,7 @@ export type Database = {
           id: string
           media_path: string | null
           media_type: string | null
+          view_count: number
         }
         Insert: {
           author_name: string
@@ -45,6 +46,7 @@ export type Database = {
           id?: string
           media_path?: string | null
           media_type?: string | null
+          view_count?: number
         }
         Update: {
           author_name?: string
@@ -53,6 +55,7 @@ export type Database = {
           id?: string
           media_path?: string | null
           media_type?: string | null
+          view_count?: number
         }
         Relationships: []
       }
@@ -142,6 +145,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      increment_community_post_view: {
+        Args: { _post_id: string }
+        Returns: number
       }
     }
     Enums: {

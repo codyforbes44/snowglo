@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Container } from "@/components/Container";
@@ -36,13 +36,14 @@ type Post = {
   media_path: string | null;
   media_type: string | null;
   created_at: string;
+  view_count: number;
   mediaUrl?: string | null;
 };
 
 async function fetchPosts(): Promise<Post[]> {
   const { data, error } = await supabase
     .from("community_posts")
-    .select("id, author_name, body, media_path, media_type, created_at")
+    .select("id, author_name, body, media_path, media_type, created_at, view_count")
     .order("created_at", { ascending: false })
     .limit(60);
   if (error) throw error;
@@ -74,6 +75,30 @@ function CommunityPage() {
     queryKey: ["community-posts"],
     queryFn: fetchPosts,
   });
+
+  const viewed = useRef(new Set<string>());
+  useEffect(() => {
+    if (!posts?.length) return;
+    const fresh = posts
+      .map((p) => p.id)
+      .filter((id) => {
+        if (viewed.current.has(id)) return false;
+        const key = `cw-view-${id}`;
+        if (sessionStorage.getItem(key)) {
+          viewed.current.add(id);
+          return false;
+        }
+        sessionStorage.setItem(key, "1");
+        viewed.current.add(id);
+        return true;
+      });
+    if (fresh.length === 0) return;
+    void Promise.all(
+      fresh.map((id) =>
+        supabase.rpc("increment_community_post_view", { _post_id: id }),
+      ),
+    );
+  }, [posts]);
 
   const submit = useMutation({
     mutationFn: async () => {
@@ -263,6 +288,10 @@ function CommunityPage() {
                     className="mt-4 w-full bg-bone/5"
                   />
                 )}
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
+                  {(post.view_count ?? 0).toLocaleString()}{" "}
+                  {post.view_count === 1 ? "view" : "views"}
+                </p>
               </article>
             ))}
           </div>
