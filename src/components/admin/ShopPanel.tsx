@@ -15,7 +15,6 @@ import {
 const COLLECTION_OPTIONS = ["Bodysuits", "Clubwear", "Lingerie", "Costumes"];
 
 export function ShopPanel() {
-  const queryClient = useQueryClient();
   const loadProducts = useServerFn(listAdminProducts);
 
   const products = useQuery({
@@ -41,7 +40,6 @@ export function ShopPanel() {
           <ProductRow key={product.id} product={product} />
         ))}
       </div>
-      <span className="hidden">{queryClient ? "" : ""}</span>
     </div>
   );
 }
