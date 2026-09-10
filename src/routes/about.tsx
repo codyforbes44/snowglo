@@ -130,6 +130,12 @@ function AboutPage() {
                 Shop all
               </Link>
               <Link
+                to="/community"
+                className="inline-flex min-h-12 items-center border border-bone/25 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"
+              >
+                Visit the wall
+              </Link>
+              <Link
                 to="/contact"
                 className="inline-flex min-h-12 items-center border border-bone/25 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"
               >
