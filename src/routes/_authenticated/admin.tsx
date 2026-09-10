@@ -1,15 +1,29 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
-import { CommunityPanel } from "@/components/admin/CommunityPanel";
-import { MembersPanel } from "@/components/admin/MembersPanel";
-import { MessagesPanel } from "@/components/admin/MessagesPanel";
-import { OverviewPanel } from "@/components/admin/OverviewPanel";
-import { PeoplePanel } from "@/components/admin/PeoplePanel";
-import { ShopPanel } from "@/components/admin/ShopPanel";
-import { SubscribersPanel } from "@/components/admin/SubscribersPanel";
+const CommunityPanel = lazy(() =>
+  import("@/components/admin/CommunityPanel").then((m) => ({ default: m.CommunityPanel })),
+);
+const MembersPanel = lazy(() =>
+  import("@/components/admin/MembersPanel").then((m) => ({ default: m.MembersPanel })),
+);
+const MessagesPanel = lazy(() =>
+  import("@/components/admin/MessagesPanel").then((m) => ({ default: m.MessagesPanel })),
+);
+const OverviewPanel = lazy(() =>
+  import("@/components/admin/OverviewPanel").then((m) => ({ default: m.OverviewPanel })),
+);
+const PeoplePanel = lazy(() =>
+  import("@/components/admin/PeoplePanel").then((m) => ({ default: m.PeoplePanel })),
+);
+const ShopPanel = lazy(() =>
+  import("@/components/admin/ShopPanel").then((m) => ({ default: m.ShopPanel })),
+);
+const SubscribersPanel = lazy(() =>
+  import("@/components/admin/SubscribersPanel").then((m) => ({ default: m.SubscribersPanel })),
+);
 import { Container, PageHeading } from "@/components/Container";
 import { supabase } from "@/integrations/supabase/client";
 import { ensureAdminAccess } from "@/lib/admin.functions";
