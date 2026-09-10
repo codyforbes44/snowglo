@@ -7,6 +7,7 @@ import { COLLECTIONS } from "@/lib/shopify";
 export function SiteFooter() {
   return (
     <footer className="border-t border-bone/10 bg-ink">
+      <div className="pride-rule h-px w-full" aria-hidden="true" />
       <Container className="py-16 sm:py-20">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="max-w-md">
