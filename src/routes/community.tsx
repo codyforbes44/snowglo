@@ -458,7 +458,9 @@ function CommunityPage() {
                   {(post.view_count ?? 0).toLocaleString()}{" "}
                   {post.view_count === 1 ? "view" : "views"}
                 </p>
-                <Replies postId={post.id} />
+                <div className="mt-auto">
+                  <Replies postId={post.id} />
+                </div>
               </article>
             ))}
           </div>
