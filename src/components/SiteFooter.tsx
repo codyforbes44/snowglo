@@ -53,6 +53,9 @@ export function SiteFooter() {
               <Link to="/returns" className="hover:text-accent-gold">
                 Returns
               </Link>
+              <Link to="/community" className="hover:text-accent-gold">
+                Community wall
+              </Link>
               <Link to="/contact" className="hover:text-accent-gold">
                 Contact &amp; FAQ
               </Link>
