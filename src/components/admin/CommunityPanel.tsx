@@ -146,7 +146,13 @@ function PostRow({ post, onChanged }: { post: AdminPost; onChanged: () => void }
           />
         )}
         {post.mediaUrl && post.media_type === "video" && (
-          <video src={post.mediaUrl} controls playsInline className="w-full" />
+          <video
+            src={post.mediaUrl}
+            controls
+            playsInline
+            preload="metadata"
+            className="aspect-[4/3] w-full bg-bone/5 object-cover"
+          />
         )}
         {!post.mediaUrl && (
           <div className="grid aspect-[4/3] w-full place-items-center border border-bone/10 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
