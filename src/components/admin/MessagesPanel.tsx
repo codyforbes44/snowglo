@@ -70,7 +70,7 @@ export function MessagesPanel() {
               </span>
               <a
                 href={`mailto:${m.email}`}
-                className="text-sm text-accent-gold underline underline-offset-4"
+                className="min-w-0 break-all text-sm text-accent-gold underline underline-offset-4"
               >
                 {m.email}
               </a>
@@ -84,7 +84,7 @@ export function MessagesPanel() {
               )}
             </div>
             <p className="mt-3 font-display text-lg italic">{m.subject}</p>
-            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-silver/80">
+            <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-silver/80">
               {m.message}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
