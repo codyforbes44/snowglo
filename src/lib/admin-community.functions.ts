@@ -142,9 +142,9 @@ export const setPostFlags = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const patch: Record<string, boolean> = {};
-    if (typeof data.hidden === "boolean") patch["hidden"] = data.hidden;
-    if (typeof data.pinned === "boolean") patch["pinned"] = data.pinned;
+    const patch: { hidden?: boolean; pinned?: boolean } = {};
+    if (typeof data.hidden === "boolean") patch.hidden = data.hidden;
+    if (typeof data.pinned === "boolean") patch.pinned = data.pinned;
     if (Object.keys(patch).length === 0) return { ok: true };
     const { error } = await supabaseAdmin
       .from("community_posts")
