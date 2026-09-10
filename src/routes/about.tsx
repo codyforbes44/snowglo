@@ -92,6 +92,16 @@ function AboutPage() {
             />
           </Section>
 
+          <Section title="Everyone is welcome">
+            <p>
+              SnowGlo is a proudly LGBTQ+-friendly shop. Jessica built it as a
+              place where anyone — whatever their gender, body or who they love
+              — can shop without side-eye, without explaining themselves, and
+              without being told what they should want. If you're here, you
+              belong here.
+            </p>
+          </Section>
+
           <Section title="Where to next">
             <p className="flex flex-wrap gap-4">
               <Link
