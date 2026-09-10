@@ -196,3 +196,35 @@
   }
 }
 
+
+/* Pride accent — a quiet rainbow thread used across the site. */
+:root {
+  --gradient-pride: linear-gradient(
+    90deg,
+    oklch(0.62 0.14 25) 0%,
+    oklch(0.72 0.12 60) 20%,
+    oklch(0.8 0.1 95) 40%,
+    oklch(0.66 0.11 150) 60%,
+    oklch(0.6 0.11 245) 80%,
+    oklch(0.55 0.12 305) 100%
+  );
+}
+
+@utility pride-rule {
+  background-image: var(--gradient-pride);
+  opacity: 0.55;
+}
+
+@utility pride-edge {
+  border-left: 2px solid transparent;
+  border-image: var(--gradient-pride) 1;
+  opacity: 0.9;
+}
+
+@utility pride-glow {
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0 0 1px color-mix(in oklch, oklch(0.66 0.11 150) 35%, transparent),
+      0 6px 22px -12px color-mix(in oklch, oklch(0.6 0.11 245) 60%, transparent);
+  }
+}
