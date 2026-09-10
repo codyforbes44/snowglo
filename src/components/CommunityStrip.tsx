@@ -87,7 +87,7 @@ export function CommunityStrip() {
           </div>
           <Link
             to="/community"
-            className="min-h-12 bg-accent-gold px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
+            className="min-h-12 w-full bg-accent-gold px-7 py-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99] sm:w-auto"
           >
             Post to the wall
           </Link>
@@ -135,17 +135,18 @@ export function CommunityStrip() {
                     src={post.mediaUrl}
                     controls
                     playsInline
+                    preload="metadata"
                     className="aspect-[4/3] w-full bg-bone/5 object-cover"
                   />
                 )}
                 <div className="p-5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
+                    <span className="truncate font-mono text-[10px] uppercase tracking-[0.2em] text-bone">
                       {post.author_name}
                     </span>
                     <time
                       dateTime={post.created_at}
-                      className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40"
+                      className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40"
                     >
                       {new Date(post.created_at).toLocaleDateString()}
                     </time>

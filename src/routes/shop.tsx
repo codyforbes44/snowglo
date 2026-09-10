@@ -56,7 +56,7 @@ function ShopPage() {
       />
       <Container className="py-12 sm:py-16">
 
-      <section aria-labelledby="collections-heading" className="mt-12">
+      <section aria-labelledby="collections-heading">
         <h2
           id="collections-heading"
           className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"

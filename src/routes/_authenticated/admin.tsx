@@ -1,15 +1,29 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
-import { CommunityPanel } from "@/components/admin/CommunityPanel";
-import { MembersPanel } from "@/components/admin/MembersPanel";
-import { MessagesPanel } from "@/components/admin/MessagesPanel";
-import { OverviewPanel } from "@/components/admin/OverviewPanel";
-import { PeoplePanel } from "@/components/admin/PeoplePanel";
-import { ShopPanel } from "@/components/admin/ShopPanel";
-import { SubscribersPanel } from "@/components/admin/SubscribersPanel";
+const CommunityPanel = lazy(() =>
+  import("@/components/admin/CommunityPanel").then((m) => ({ default: m.CommunityPanel })),
+);
+const MembersPanel = lazy(() =>
+  import("@/components/admin/MembersPanel").then((m) => ({ default: m.MembersPanel })),
+);
+const MessagesPanel = lazy(() =>
+  import("@/components/admin/MessagesPanel").then((m) => ({ default: m.MessagesPanel })),
+);
+const OverviewPanel = lazy(() =>
+  import("@/components/admin/OverviewPanel").then((m) => ({ default: m.OverviewPanel })),
+);
+const PeoplePanel = lazy(() =>
+  import("@/components/admin/PeoplePanel").then((m) => ({ default: m.PeoplePanel })),
+);
+const ShopPanel = lazy(() =>
+  import("@/components/admin/ShopPanel").then((m) => ({ default: m.ShopPanel })),
+);
+const SubscribersPanel = lazy(() =>
+  import("@/components/admin/SubscribersPanel").then((m) => ({ default: m.SubscribersPanel })),
+);
 import { Container, PageHeading } from "@/components/Container";
 import { supabase } from "@/integrations/supabase/client";
 import { ensureAdminAccess } from "@/lib/admin.functions";
@@ -44,6 +58,15 @@ function AdminPage() {
   const queryClient = useQueryClient();
   const ensureAccess = useServerFn(ensureAdminAccess);
   const [tab, setTab] = useState<string>("overview");
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    tabRefs.current[tab]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [tab]);
 
   const access = useQuery({
     queryKey: ["admin-access"],
@@ -94,13 +117,16 @@ function AdminPage() {
         <>
           <nav
             aria-label="Admin sections"
-            className="mt-10 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+            className="sticky top-[4.5rem] z-30 -mx-5 mt-10 overflow-x-auto border-y border-bone/10 bg-ink/95 px-5 py-2 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none"
           >
             <ul className="flex min-w-max gap-2">
               {TABS.map((t) => (
                 <li key={t.id}>
                   <button
                     type="button"
+                    ref={(el) => {
+                      tabRefs.current[t.id] = el;
+                    }}
                     aria-current={tab === t.id ? "page" : undefined}
                     onClick={() => setTab(t.id)}
                     className={
@@ -117,13 +143,21 @@ function AdminPage() {
           </nav>
 
           <div className="mt-10">
-            {tab === "overview" && <OverviewPanel onGo={setTab} />}
-            {tab === "community" && <CommunityPanel />}
-            {tab === "members" && <MembersPanel />}
-            {tab === "messages" && <MessagesPanel />}
-            {tab === "subscribers" && <SubscribersPanel />}
-            {tab === "shop" && <ShopPanel />}
-            {tab === "people" && <PeoplePanel />}
+            <Suspense
+              fallback={
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+                  Loading…
+                </p>
+              }
+            >
+              {tab === "overview" && <OverviewPanel onGo={setTab} />}
+              {tab === "community" && <CommunityPanel />}
+              {tab === "members" && <MembersPanel />}
+              {tab === "messages" && <MessagesPanel />}
+              {tab === "subscribers" && <SubscribersPanel />}
+              {tab === "shop" && <ShopPanel />}
+              {tab === "people" && <PeoplePanel />}
+            </Suspense>
           </div>
         </>
       )}

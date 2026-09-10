@@ -71,7 +71,10 @@ export function PeoplePanel() {
 
       <ul className="divide-y divide-bone/10 border border-bone/10">
         {accounts.data?.map((a) => (
-          <li key={a.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
+          <li
+            key={a.id}
+            className="grid gap-3 p-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4"
+          >
             <div className="min-w-0">
               <p className="truncate text-sm text-bone">
                 {a.email}

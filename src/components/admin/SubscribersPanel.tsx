@@ -71,7 +71,7 @@ export function SubscribersPanel() {
         {subs.data?.map((s) => (
           <li
             key={s.id}
-            className="flex flex-wrap items-center justify-between gap-4 p-4"
+            className="grid gap-3 p-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4"
           >
             <div className="min-w-0">
               <p className="truncate text-sm text-bone">{s.email}</p>
