@@ -12,6 +12,7 @@ type WallPost = {
   media_type: string | null;
   created_at: string;
   view_count: number;
+  pinned?: boolean;
   mediaUrl?: string | null;
   replyCount?: number;
 };
@@ -19,7 +20,7 @@ type WallPost = {
 async function fetchWallPreview(): Promise<WallPost[]> {
   const { data, error } = await supabase
     .from("community_posts")
-    .select("id, author_name, body, media_path, media_type, created_at, view_count")
+    .select("id, author_name, body, media_path, media_type, created_at, view_count, pinned")
     .order("pinned", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(3);
@@ -117,7 +118,10 @@ export function CommunityStrip() {
         {!isLoading && (posts?.length ?? 0) > 0 && (
           <ul className="grid gap-5 sm:grid-cols-3">
             {posts?.map((post) => (
-              <li key={post.id} className="border border-bone/10">
+              <li
+                key={post.id}
+                className={`border border-bone/10 ${post.pinned ? "pride-edge" : ""}`}
+              >
                 {post.mediaUrl && post.media_type === "image" && (
                   <img
                     src={post.mediaUrl}
