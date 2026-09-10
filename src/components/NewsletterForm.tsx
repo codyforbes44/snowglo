@@ -63,7 +63,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="min-h-11 px-3 font-mono text-[12px] uppercase tracking-[0.2em] text-accent-gold disabled:opacity-40"
+          className="pride-glow min-h-11 px-3 font-mono text-[12px] uppercase tracking-[0.2em] text-accent-gold disabled:opacity-40"
         >
           {status === "loading" ? "..." : "JOIN"}
         </button>

@@ -67,9 +67,10 @@ export function SiteHeader() {
           </Link>
           <Link
             to="/community"
-            className="flex items-center border border-accent-gold/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-gold transition-colors hover:bg-accent-gold hover:text-ink"
+            className="pride-glow flex items-center gap-2 border border-accent-gold/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-gold transition-colors hover:bg-accent-gold hover:text-ink"
             activeProps={{ className: "bg-accent-gold text-ink" }}
           >
+            <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
             Community
           </Link>
         </nav>

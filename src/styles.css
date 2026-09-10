@@ -228,3 +228,75 @@
       0 6px 22px -12px color-mix(in oklch, oklch(0.6 0.11 245) 60%, transparent);
   }
 }
+
+/* Gradient hairline pinned to the top edge of a section. */
+@utility pride-top {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background-image: var(--gradient-pride);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
+
+/* A soft, barely-there rainbow wash across the top of a band. */
+@utility pride-veil {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 120px;
+    background-image: var(--gradient-pride);
+    opacity: 0.05;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Small gradient marker used beside numbers and labels. */
+@utility pride-dot {
+  background-image: var(--gradient-pride);
+  border-radius: 9999px;
+  opacity: 0.8;
+}
+
+/* Gradient underline that draws in on hover/focus. */
+@utility pride-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background-image: var(--gradient-pride);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition:
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 0.75;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pride-underline::after {
+    transition: none;
+  }
+}
+

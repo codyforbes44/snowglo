@@ -66,7 +66,7 @@ export function CommunityStrip() {
   return (
     <section
       aria-labelledby="community-strip-heading"
-      className="border-y border-bone/10 bg-ink py-16 sm:py-24"
+      className="pride-top pride-veil border-y border-bone/10 bg-ink py-16 sm:py-24"
     >
       <Container>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">

@@ -117,7 +117,10 @@ export function MobileNav({
             className="mt-6 flex min-h-12 items-center justify-between border border-accent-gold/60 px-4 font-mono text-[12px] uppercase tracking-[0.25em] text-accent-gold"
             activeProps={{ className: "bg-accent-gold text-ink" }}
           >
-            Community wall
+            <span className="flex items-center gap-2">
+              <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
+              Community wall
+            </span>
             <span aria-hidden="true">→</span>
           </Link>
 
