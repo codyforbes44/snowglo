@@ -62,13 +62,16 @@ export function SiteHeader() {
           <Link to="/about" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
             About
           </Link>
-          <Link to="/community" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
-            Community
-          </Link>
           <Link to="/contact" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
             Contact
           </Link>
-
+          <Link
+            to="/community"
+            className="flex items-center border border-accent-gold/60 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-gold transition-colors hover:bg-accent-gold hover:text-ink"
+            activeProps={{ className: "bg-accent-gold text-ink" }}
+          >
+            Community
+          </Link>
         </nav>
 
         <button

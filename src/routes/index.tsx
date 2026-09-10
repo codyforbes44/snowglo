@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { CommunityStrip } from "@/components/CommunityStrip";
 import { Container } from "@/components/Container";
 import { ProductGrid } from "@/components/ProductGrid";
 import { productsQuery } from "@/lib/queries";
@@ -131,6 +132,8 @@ function Index() {
       </section>
 
 
+
+      <CommunityStrip />
 
       <section className="bg-ink py-16 sm:py-24">
         <Container>
