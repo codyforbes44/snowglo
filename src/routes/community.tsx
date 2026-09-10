@@ -93,12 +93,24 @@ function CommunityPage() {
         return true;
       });
     if (fresh.length === 0) return;
-    void Promise.all(
-      fresh.map((id) =>
-        supabase.rpc("increment_community_post_view", { _post_id: id }),
-      ),
-    );
-  }, [posts]);
+    void (async () => {
+      const results = await Promise.all(
+        fresh.map(async (id) => {
+          const { data, error } = await supabase.rpc("increment_community_post_view", {
+            _post_id: id,
+          });
+          return error ? null : ([id, data as number] as const);
+        }),
+      );
+      const updates = new Map(results.filter((r): r is readonly [string, number] => !!r));
+      if (updates.size === 0) return;
+      queryClient.setQueryData<Post[]>(["community-posts"], (old) =>
+        old?.map((p) =>
+          updates.has(p.id) ? { ...p, view_count: updates.get(p.id)! } : p,
+        ),
+      );
+    })();
+  }, [posts, queryClient]);
 
   const submit = useMutation({
     mutationFn: async () => {
