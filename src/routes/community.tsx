@@ -76,6 +76,30 @@ function CommunityPage() {
     queryFn: fetchPosts,
   });
 
+  const viewed = useRef(new Set<string>());
+  useEffect(() => {
+    if (!posts?.length) return;
+    const fresh = posts
+      .map((p) => p.id)
+      .filter((id) => {
+        if (viewed.current.has(id)) return false;
+        const key = `cw-view-${id}`;
+        if (sessionStorage.getItem(key)) {
+          viewed.current.add(id);
+          return false;
+        }
+        sessionStorage.setItem(key, "1");
+        viewed.current.add(id);
+        return true;
+      });
+    if (fresh.length === 0) return;
+    void Promise.all(
+      fresh.map((id) =>
+        supabase.rpc("increment_community_post_view", { _post_id: id }),
+      ),
+    );
+  }, [posts]);
+
   const submit = useMutation({
     mutationFn: async () => {
       const author = name.trim();
