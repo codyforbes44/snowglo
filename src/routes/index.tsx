@@ -31,15 +31,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const collections = [
-  { name: "Bodysuits", handle: "bodysuits", img: colBodysuits },
-  { name: "Clubwear", handle: "clubwear", img: colClubwear },
-  { name: "Lingerie", handle: "lingerie", img: colLingerie },
-  { name: "Costumes", handle: "costumes", img: colCostumes },
-] as const;
-
 function Index() {
-  const { data: featured, isLoading, isError } = useQuery(productsQuery("featured"));
+
 
   return (
     <div>
