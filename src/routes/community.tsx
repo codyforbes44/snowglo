@@ -44,6 +44,7 @@ async function fetchPosts(): Promise<Post[]> {
   const { data, error } = await supabase
     .from("community_posts")
     .select("id, author_name, body, media_path, media_type, created_at, view_count")
+    .order("pinned", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(60);
   if (error) throw error;
