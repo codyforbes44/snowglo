@@ -288,6 +288,10 @@ function CommunityPage() {
                     className="mt-4 w-full bg-bone/5"
                   />
                 )}
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
+                  {(post.view_count ?? 0).toLocaleString()}{" "}
+                  {post.view_count === 1 ? "view" : "views"}
+                </p>
               </article>
             ))}
           </div>
