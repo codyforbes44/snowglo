@@ -7,6 +7,7 @@ import { COLLECTIONS } from "@/lib/shopify";
 export function SiteFooter() {
   return (
     <footer className="border-t border-bone/10 bg-ink">
+      <div className="pride-rule h-px w-full" aria-hidden="true" />
       <Container className="py-16 sm:py-20">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="max-w-md">
@@ -76,6 +77,13 @@ export function SiteFooter() {
           </span>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50">
             © {new Date().getFullYear()} SnowGlo. All rights reserved.
+          </p>
+        </div>
+
+        <div className="mt-6 flex items-center gap-3">
+          <span className="pride-rule h-px w-10 shrink-0" aria-hidden="true" />
+          <p className="text-[0.8rem] leading-relaxed text-silver/55">
+            SnowGlo stands with the LGBTQ+ community. Everyone is welcome here.
           </p>
         </div>
       </Container>

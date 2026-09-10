@@ -85,6 +85,8 @@ export function SiteHeader() {
         </button>
       </div>
 
+      <div className="pride-rule h-px w-full" aria-hidden="true" />
+
       <MobileNav open={menuOpen} onClose={closeMenu} />
     </header>
   );

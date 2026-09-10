@@ -105,7 +105,7 @@ function SizeGuidePage() {
           <p>
             <Link
               to="/contact"
-              className="inline-flex min-h-12 items-center bg-bone px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-ink"
+              className="inline-flex min-h-12 items-center bg-bone px-6 font-mono pride-glow text-[12px] uppercase tracking-[0.2em] text-ink"
             >
               Ask about fit
             </Link>

@@ -105,6 +105,7 @@ export function MobileNav({
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
+        <div className="pride-rule h-px w-full" aria-hidden="true" />
 
         <nav
           aria-label="Mobile"
@@ -159,6 +160,9 @@ export function MobileNav({
         <div className="border-t border-bone/10 px-6 py-5">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver/40">
             SNOWGLO — Dallas, TX
+          </p>
+          <p className="mt-2 text-[11px] leading-relaxed text-silver/40">
+            Everyone is welcome here.
           </p>
         </div>
       </div>
