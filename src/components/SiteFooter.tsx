@@ -26,7 +26,7 @@ export function SiteFooter() {
           >
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">Shop</span>
-              <Link to="/shop" className="hover:text-accent-gold">
+              <Link to="/shop" className="pride-underline hover:text-accent-gold">
                 Shop all
               </Link>
               {COLLECTIONS.map((c) => (
@@ -34,7 +34,7 @@ export function SiteFooter() {
                   key={c.handle}
                   to="/collections/$handle"
                   params={{ handle: c.handle }}
-                  className="hover:text-accent-gold"
+                  className="pride-underline hover:text-accent-gold"
                 >
                   {c.name}
                 </Link>
@@ -42,28 +42,28 @@ export function SiteFooter() {
             </div>
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">Help</span>
-              <Link to="/about" className="hover:text-accent-gold">
+              <Link to="/about" className="pride-underline hover:text-accent-gold">
                 Our story
               </Link>
-              <Link to="/size-guide" className="hover:text-accent-gold">
+              <Link to="/size-guide" className="pride-underline hover:text-accent-gold">
                 Size &amp; fit
               </Link>
-              <Link to="/shipping" className="hover:text-accent-gold">
+              <Link to="/shipping" className="pride-underline hover:text-accent-gold">
                 Discreet delivery
               </Link>
-              <Link to="/returns" className="hover:text-accent-gold">
+              <Link to="/returns" className="pride-underline hover:text-accent-gold">
                 Returns
               </Link>
-              <Link to="/community" className="hover:text-accent-gold">
+              <Link to="/community" className="pride-underline hover:text-accent-gold">
                 Community wall
               </Link>
-              <Link to="/contact" className="hover:text-accent-gold">
+              <Link to="/contact" className="pride-underline hover:text-accent-gold">
                 Contact &amp; FAQ
               </Link>
-              <Link to="/privacy" className="hover:text-accent-gold">
+              <Link to="/privacy" className="pride-underline hover:text-accent-gold">
                 Privacy
               </Link>
-              <Link to="/terms" className="hover:text-accent-gold">
+              <Link to="/terms" className="pride-underline hover:text-accent-gold">
                 Terms
               </Link>
             </div>

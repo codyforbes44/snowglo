@@ -56,7 +56,7 @@ function Index() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/shop"
-                className="min-h-12 bg-bone px-8 py-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
+                className="pride-glow min-h-12 bg-bone px-8 py-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
               >
                 Shop the collection
               </Link>
@@ -72,7 +72,7 @@ function Index() {
         </Container>
       </section>
 
-      <section className="border-y border-bone/10 bg-ink py-16 text-center sm:py-24">
+      <section className="pride-top pride-veil border-y border-bone/10 bg-ink py-16 text-center sm:py-24">
         <Container>
           <h2 className="font-display text-3xl italic sm:text-4xl">
             Step inside the shop
@@ -82,7 +82,7 @@ function Index() {
           </p>
           <Link
             to="/shop"
-            className="mt-8 inline-block min-h-12 bg-bone px-10 py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
+            className="pride-glow mt-8 inline-block min-h-12 bg-bone px-10 py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
           >
             Browse the shop
           </Link>
@@ -122,7 +122,7 @@ function Index() {
         </Container>
       </section>
 
-      <section className="border-t border-bone/10 py-12">
+      <section className="pride-top border-t border-bone/10 py-12">
         <Container>
           <div className="grid gap-8 sm:grid-cols-3">
             {[
@@ -143,7 +143,10 @@ function Index() {
               },
             ].map((i) => (
               <div key={i.n} className="flex items-start gap-4">
-                <span className="font-mono text-xs text-accent-gold">{i.n}</span>
+                <span className="flex items-center gap-2 font-mono text-xs text-accent-gold">
+                  <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
+                  {i.n}
+                </span>
                 <div>
                   <h3 className="text-sm uppercase tracking-widest">{i.t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-silver/60">{i.d}</p>
