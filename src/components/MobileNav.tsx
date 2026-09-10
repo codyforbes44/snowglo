@@ -16,7 +16,6 @@ const HELP_LINKS = [
   { to: "/size-guide", label: "Size & fit" },
   { to: "/shipping", label: "Discreet delivery" },
   { to: "/returns", label: "Returns" },
-  { to: "/community", label: "Community wall" },
   { to: "/contact", label: "Contact & FAQ" },
 ] as const;
 
