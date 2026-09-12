@@ -115,6 +115,21 @@ function AuthPage() {
           </button>
         </form>
 
+        <div className="mt-6 flex items-center gap-4">
+          <span className="h-px flex-1 bg-bone/15" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">or</span>
+          <span className="h-px flex-1 bg-bone/15" />
+        </div>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={onGoogle}
+          className="mt-6 min-h-12 w-full border border-bone/20 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold disabled:opacity-60"
+        >
+          Continue with Google
+        </button>
+
         <button
           type="button"
           onClick={() => {
