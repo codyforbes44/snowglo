@@ -62,6 +62,23 @@ function AuthPage() {
     }
   }
 
+  async function onGoogle() {
+    setBusy(true);
+    setNotice(null);
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+      if (result.error) throw result.error;
+      if (result.redirected) return;
+      await navigate({ to: "/admin", replace: true });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Google sign in failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Container className="py-16 sm:py-24">
       <div className="mx-auto max-w-md">
