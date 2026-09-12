@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { Container, PageHeading } from "@/components/Container";
+import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
@@ -62,6 +63,23 @@ function AuthPage() {
     }
   }
 
+  async function onGoogle() {
+    setBusy(true);
+    setNotice(null);
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+      if (result.error) throw result.error;
+      if (result.redirected) return;
+      await navigate({ to: "/admin", replace: true });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Google sign in failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Container className="py-16 sm:py-24">
       <div className="mx-auto max-w-md">
@@ -114,6 +132,21 @@ function AuthPage() {
             {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
           </button>
         </form>
+
+        <div className="mt-6 flex items-center gap-4">
+          <span className="h-px flex-1 bg-bone/15" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">or</span>
+          <span className="h-px flex-1 bg-bone/15" />
+        </div>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={onGoogle}
+          className="mt-6 min-h-12 w-full border border-bone/20 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold disabled:opacity-60"
+        >
+          Continue with Google
+        </button>
 
         <button
           type="button"
