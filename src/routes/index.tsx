@@ -108,6 +108,76 @@ function Index() {
         </Container>
       </section>
 
+      <section aria-labelledby="home-collections" className="bg-ink py-16 sm:py-24">
+        <Container>
+          <h2
+            id="home-collections"
+            className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
+          >
+            Collections
+          </h2>
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {COLLECTIONS.map((c) => (
+              <Link
+                key={c.handle}
+                to="/collections/$handle"
+                params={{ handle: c.handle }}
+                className="group relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-gold"
+              >
+                <img
+                  src={COLLECTION_IMAGES[c.handle]}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-4">
+                  <span className="block font-display text-lg italic text-bone sm:text-xl">
+                    {c.name}
+                  </span>
+                  <span className="mt-1 hidden text-xs leading-relaxed text-silver/70 sm:block">
+                    {c.blurb}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="home-featured"
+        className="pride-top border-t border-bone/10 bg-ink pb-16 sm:pb-24"
+      >
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-4 pt-16 sm:pt-24">
+            <h2
+              id="home-featured"
+              className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
+            >
+              Featured pieces
+            </h2>
+            <Link
+              to="/shop"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/70 transition-colors hover:text-accent-gold"
+            >
+              View all
+            </Link>
+          </div>
+          <div className="mt-8">
+            <ProductGrid
+              products={featured}
+              isLoading={isLoading}
+              isError={isError}
+              skeletonCount={4}
+              emptyMessage="New pieces are landing soon."
+            />
+          </div>
+        </Container>
+      </section>
+
+
+
 
 
 
