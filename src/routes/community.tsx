@@ -603,10 +603,13 @@ function CommunityPage() {
                     className="mt-4 aspect-[4/3] w-full bg-bone/5 object-cover"
                   />
                 )}
-                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
-                  {(post.view_count ?? 0).toLocaleString()}{" "}
-                  {post.view_count === 1 ? "view" : "views"}
-                </p>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
+                    {(post.view_count ?? 0).toLocaleString()}{" "}
+                    {post.view_count === 1 ? "view" : "views"}
+                  </p>
+                  <SharePost postId={post.id} author={post.author_name} />
+                </div>
                 <div className="mt-auto">
                   <Replies postId={post.id} />
                 </div>
