@@ -308,6 +308,22 @@ function CommunityPage() {
     })();
   }, [posts, queryClient]);
 
+  const [targetPost, setTargetPost] = useState<string | null>(null);
+  useEffect(() => {
+    if (!posts?.length) return;
+    const hash = window.location.hash;
+    if (!hash.startsWith("#post-")) return;
+    const id = hash.slice("#post-".length);
+    if (!posts.some((p) => p.id === id)) return;
+    setTargetPost(id);
+    requestAnimationFrame(() => {
+      document
+        .getElementById(`post-${id}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }, [posts]);
+
+
   const submit = useMutation({
     mutationFn: async () => {
       const author = name.trim();
