@@ -1,10 +1,26 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo } from "react";
 
 import { CommunityStrip } from "@/components/CommunityStrip";
 import { Container } from "@/components/Container";
+import { ProductGrid } from "@/components/ProductGrid";
+import { productsQuery } from "@/lib/queries";
+import { COLLECTIONS } from "@/lib/shopify";
 
 import heroImg from "@/assets/hero.jpg";
+import colBodysuits from "@/assets/col-bodysuits.jpg";
+import colClubwear from "@/assets/col-clubwear.jpg";
+import colCostumes from "@/assets/col-costumes.jpg";
+import colLingerie from "@/assets/col-lingerie.jpg";
 import founder from "@/assets/jessica-snow.jpg.asset.json";
+
+const COLLECTION_IMAGES: Record<string, string> = {
+  bodysuits: colBodysuits,
+  clubwear: colClubwear,
+  lingerie: colLingerie,
+  costumes: colCostumes,
+};
 
 
 export const Route = createFileRoute("/")({
