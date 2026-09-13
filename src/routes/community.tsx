@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { Link2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -228,6 +229,37 @@ function Replies({ postId }: { postId: string }) {
   );
 }
 
+function SharePost({ postId, author }: { postId: string; author: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const share = async () => {
+    const url = `${window.location.origin}/community#post-${postId}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `${author} on the Cuddle House wall`, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      toast.success("Link copied");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* user dismissed the share sheet */
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={share}
+      className="inline-flex min-h-9 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/50 transition-colors hover:text-accent-gold focus-visible:text-accent-gold"
+    >
+      <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+      {copied ? "Link copied" : "Share"}
+    </button>
+  );
+}
+
 function CommunityPage() {
   const queryClient = useQueryClient();
   const [name, setName] = useState("");
@@ -275,6 +307,22 @@ function CommunityPage() {
       );
     })();
   }, [posts, queryClient]);
+
+  const [targetPost, setTargetPost] = useState<string | null>(null);
+  useEffect(() => {
+    if (!posts?.length) return;
+    const hash = window.location.hash;
+    if (!hash.startsWith("#post-")) return;
+    const id = hash.slice("#post-".length);
+    if (!posts.some((p) => p.id === id)) return;
+    setTargetPost(id);
+    requestAnimationFrame(() => {
+      document
+        .getElementById(`post-${id}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }, [posts]);
+
 
   const submit = useMutation({
     mutationFn: async () => {
@@ -514,7 +562,12 @@ function CommunityPage() {
             {posts?.map((post) => (
               <article
                 key={post.id}
-                className={`flex flex-col border border-bone/10 p-5 ${post.pinned ? "pride-edge" : ""}`}
+                id={`post-${post.id}`}
+                className={`flex scroll-mt-28 flex-col border p-5 transition-colors ${post.pinned ? "pride-edge" : ""} ${
+                  targetPost === post.id
+                    ? "border-accent-gold/70 bg-accent-gold/5"
+                    : "border-bone/10"
+                }`}
               >
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
                   <h3 className="truncate font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
@@ -550,10 +603,13 @@ function CommunityPage() {
                     className="mt-4 aspect-[4/3] w-full bg-bone/5 object-cover"
                   />
                 )}
-                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
-                  {(post.view_count ?? 0).toLocaleString()}{" "}
-                  {post.view_count === 1 ? "view" : "views"}
-                </p>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/40">
+                    {(post.view_count ?? 0).toLocaleString()}{" "}
+                    {post.view_count === 1 ? "view" : "views"}
+                  </p>
+                  <SharePost postId={post.id} author={post.author_name} />
+                </div>
                 <div className="mt-auto">
                   <Replies postId={post.id} />
                 </div>
