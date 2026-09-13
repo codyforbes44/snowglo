@@ -327,7 +327,7 @@ function CommunityPage() {
     <>
       <PageHero
         image={heroImage}
-        eyebrow="Ladies only · Safe &amp; friendly"
+        eyebrow="Ladies only · Safe & friendly"
         title="Cuddle House"
         intro="A group and hangout you can set as 'home' and live rent-free. Make friends. Women only."
       />
