@@ -479,7 +479,7 @@ function CommunityPage() {
             disabled={submit.isPending}
             className="pride-glow min-h-12 w-full bg-bone px-8 font-mono text-[12px] uppercase tracking-[0.2em] text-ink disabled:opacity-60 sm:w-auto"
           >
-            {submit.isPending ? "Posting…" : "Post to the wall"}
+            {submit.isPending ? "Posting…" : "Post to the house"}
           </button>
 
           <p className="text-xs leading-relaxed text-silver/50">
