@@ -446,16 +446,30 @@ function CommunityPage() {
           >
             Welcome to Cuddle House
           </h2>
-          <div className="mt-5 aspect-video w-full max-w-3xl overflow-hidden border border-bone/10 bg-bone/5">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/eAI7JD4Flmk"
-              title="Welcome to Cuddle House"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="h-full w-full"
-            />
-          </div>
+          <a
+            href="https://www.youtube.com/watch?v=eAI7JD4Flmk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-5 block aspect-video w-full max-w-3xl overflow-hidden border border-bone/10 bg-bone/5"
+          >
+            <span className="relative block h-full w-full">
+              <img
+                src="https://i.ytimg.com/vi/eAI7JD4Flmk/hqdefault.jpg"
+                alt="Welcome to Cuddle House video"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-opacity group-hover:opacity-80"
+              />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="border border-bone/60 bg-ink/70 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
+                  Watch on YouTube
+                </span>
+              </span>
+            </span>
+          </a>
+          <p className="mt-3 max-w-3xl text-xs leading-relaxed text-silver/50">
+            The video opens on YouTube in a new tab.
+          </p>
         </section>
 
         <div className="mt-16">
