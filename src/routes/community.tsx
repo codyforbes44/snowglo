@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
 import heroImage from "@/assets/hero-help.jpg";
+import badge from "@/assets/cuddle-house-badge.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 
 const DESCRIPTION =
@@ -418,7 +419,7 @@ function CommunityPage() {
           className="max-w-2xl space-y-5 border border-bone/10 p-5 sm:p-7"
         >
           <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
-            Post an update
+            Post to the house
           </h2>
 
           <div>
@@ -492,7 +493,7 @@ function CommunityPage() {
             id="wall-heading"
             className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
           >
-            Latest posts
+            Latest from the house
           </h2>
 
           {isLoading && (
@@ -560,6 +561,7 @@ function CommunityPage() {
             ))}
           </div>
         </section>
+        </div>
       </Container>
     </>
   );
