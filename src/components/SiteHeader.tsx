@@ -71,7 +71,7 @@ export function SiteHeader() {
             activeProps={{ className: "bg-accent-gold text-ink" }}
           >
             <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
-            Community
+            Cuddle House
           </Link>
         </nav>
 

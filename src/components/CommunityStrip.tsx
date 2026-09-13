@@ -72,24 +72,24 @@ export function CommunityStrip() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
-              Community wall
+              Cuddle House
             </p>
             <h2
               id="community-strip-heading"
               className="mt-3 font-display text-3xl italic sm:text-4xl"
             >
-              What the SnowGlo circle is saying
+              Ladies only, safe &amp; friendly
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-silver/65">
-              Share a fit photo, a review or a question — no account needed, and
-              everyone can reply.
+              Make friends, share a photo or a question — no account needed, and
+              everyone can reply. Women only. No men, no drama.
             </p>
           </div>
           <Link
             to="/community"
             className="min-h-12 w-full bg-accent-gold px-7 py-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99] sm:w-auto"
           >
-            Post to the wall
+            Visit the house
           </Link>
         </div>
 
