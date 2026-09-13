@@ -9,16 +9,32 @@ import heroImage from "@/assets/hero-help.jpg";
 import { supabase } from "@/integrations/supabase/client";
 
 const DESCRIPTION =
-  "The SnowGlo community wall — share a note, a photo or a video and see what everyone else is posting.";
+  "Cuddle House — a safe, friendly ladies-only group and hangout. Make friends, share a photo or a video, and post to the house wall.";
 
 const MAX_BYTES = 50 * 1024 * 1024;
+
+const AMENITIES = [
+  "House",
+  "Beach",
+  "Garden",
+  "Patio",
+  "Pool",
+  "Sauna",
+  "Clinic",
+  "Cinema",
+  "Dance parties",
+  "Dating",
+  "Dressing room",
+  "Pole dance",
+  "Free group gifts",
+];
 
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "Community Wall | SnowGlo" },
+      { title: "Cuddle House | SnowGlo" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Community Wall | SnowGlo" },
+      { property: "og:title", content: "Cuddle House | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
