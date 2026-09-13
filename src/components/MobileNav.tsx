@@ -119,7 +119,7 @@ export function MobileNav({
           >
             <span className="flex items-center gap-2">
               <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
-              Community wall
+              Cuddle House
             </span>
             <span aria-hidden="true">→</span>
           </Link>

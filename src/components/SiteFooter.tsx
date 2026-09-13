@@ -55,7 +55,7 @@ export function SiteFooter() {
                 Returns
               </Link>
               <Link to="/community" className="pride-underline hover:text-accent-gold">
-                Community wall
+                Cuddle House
               </Link>
               <Link to="/contact" className="pride-underline hover:text-accent-gold">
                 Contact &amp; FAQ
