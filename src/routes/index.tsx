@@ -48,6 +48,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { data, isLoading, isError } = useQuery(productsQuery("all"));
+  const featured = useMemo(() => (data ?? []).slice(0, 4), [data]);
+
 
 
   return (
