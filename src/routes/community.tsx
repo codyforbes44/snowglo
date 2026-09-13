@@ -562,7 +562,12 @@ function CommunityPage() {
             {posts?.map((post) => (
               <article
                 key={post.id}
-                className={`flex flex-col border border-bone/10 p-5 ${post.pinned ? "pride-edge" : ""}`}
+                id={`post-${post.id}`}
+                className={`flex scroll-mt-28 flex-col border p-5 transition-colors ${post.pinned ? "pride-edge" : ""} ${
+                  targetPost === post.id
+                    ? "border-accent-gold/70 bg-accent-gold/5"
+                    : "border-bone/10"
+                }`}
               >
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
                   <h3 className="truncate font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
