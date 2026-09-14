@@ -173,21 +173,39 @@ export function CartDrawer() {
             <p className="mb-4 text-[11px] text-silver/50">
               Shipping and taxes calculated at checkout. Ships in unmarked packaging.
             </p>
-            <button
-              type="button"
-              disabled={!checkoutUrl || isLoading}
-              onClick={() => {
-                if (!checkoutUrl) return;
-                const w = window.open(checkoutUrl, "_blank", "noopener,noreferrer");
-                if (!w) window.location.href = checkoutUrl;
-                closeBag();
-              }}
-              className="min-h-12 w-full bg-bone py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99] disabled:opacity-40"
-            >
-              {isLoading ? "Updating…" : "Checkout"}
-            </button>
+            {checkoutUrl ? (
+              <button
+                type="button"
+                disabled={isLoading}
+                onClick={() => {
+                  markCheckoutStarted();
+                  const w = window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+                  if (!w) window.location.href = checkoutUrl;
+                  closeBag();
+                }}
+                className="min-h-12 w-full bg-bone py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99] disabled:opacity-40"
+              >
+                {isLoading ? "Updating…" : "Checkout"}
+              </button>
+            ) : (
+              <div
+                role="status"
+                className="border border-bone/15 px-4 py-4 text-[12px] leading-relaxed text-silver/70"
+              >
+                Checkout is briefly unavailable. Your bag is saved — try again in a
+                moment, or{" "}
+                <a
+                  href="/contact"
+                  className="text-accent-gold underline-offset-4 hover:underline"
+                >
+                  message us
+                </a>{" "}
+                and we'll take the order by hand.
+              </div>
+            )}
           </div>
         )}
+
       </div>
     </div>
   );

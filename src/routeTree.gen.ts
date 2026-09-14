@@ -17,6 +17,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MemberRouteImport } from './routes/member'
 import { Route as MyPostsRouteImport } from './routes/my-posts'
+import { Route as OrderReceivedRouteImport } from './routes/order-received'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
@@ -66,6 +67,11 @@ const MemberRoute = MemberRouteImport.update({
 const MyPostsRoute = MyPostsRouteImport.update({
   id: '/my-posts',
   path: '/my-posts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderReceivedRoute = OrderReceivedRouteImport.update({
+  id: '/order-received',
+  path: '/order-received',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdersRoute = OrdersRouteImport.update({
@@ -134,6 +140,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/member': typeof MemberRoute
   '/my-posts': typeof MyPostsRoute
+  '/order-received': typeof OrderReceivedRoute
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/member': typeof MemberRoute
   '/my-posts': typeof MyPostsRoute
+  '/order-received': typeof OrderReceivedRoute
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/member': typeof MemberRoute
   '/my-posts': typeof MyPostsRoute
+  '/order-received': typeof OrderReceivedRoute
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
@@ -198,6 +207,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/member'
     | '/my-posts'
+    | '/order-received'
     | '/orders'
     | '/privacy'
     | '/returns'
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/member'
     | '/my-posts'
+    | '/order-received'
     | '/orders'
     | '/privacy'
     | '/returns'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/member'
     | '/my-posts'
+    | '/order-received'
     | '/orders'
     | '/privacy'
     | '/returns'
@@ -261,6 +273,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   MemberRoute: typeof MemberRoute
   MyPostsRoute: typeof MyPostsRoute
+  OrderReceivedRoute: typeof OrderReceivedRoute
   OrdersRoute: typeof OrdersRoute
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
@@ -329,6 +342,13 @@ declare module '@tanstack/react-router' {
       path: '/my-posts'
       fullPath: '/my-posts'
       preLoaderRoute: typeof MyPostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-received': {
+      id: '/order-received'
+      path: '/order-received'
+      fullPath: '/order-received'
+      preLoaderRoute: typeof OrderReceivedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/orders': {
@@ -431,6 +451,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   MemberRoute: MemberRoute,
   MyPostsRoute: MyPostsRoute,
+  OrderReceivedRoute: OrderReceivedRoute,
   OrdersRoute: OrdersRoute,
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
