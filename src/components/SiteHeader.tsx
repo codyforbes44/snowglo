@@ -3,6 +3,7 @@ import { Menu, ShoppingBag } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { MobileNav } from "@/components/MobileNav";
+import { useMember } from "@/lib/member";
 
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
