@@ -13,6 +13,7 @@ export function CartDrawer() {
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
   const checkoutUrl = useCartStore((s) => s.checkoutUrl);
+  const markCheckoutStarted = useCartStore((s) => s.markCheckoutStarted);
 
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
