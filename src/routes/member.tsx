@@ -180,6 +180,36 @@ function MemberPage() {
           </button>
         </form>
 
+        <div className="mt-10 border-t border-bone/10 pt-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50">
+            Your account
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Link
+              to="/orders"
+              className="pride-glow flex min-h-14 items-center justify-between border border-bone/15 px-4 text-sm text-bone hover:border-accent-gold/50"
+            >
+              My orders
+              <span aria-hidden="true" className="text-accent-gold">
+                →
+              </span>
+            </Link>
+            <Link
+              to="/my-posts"
+              className="pride-glow flex min-h-14 items-center justify-between border border-bone/15 px-4 text-sm text-bone hover:border-accent-gold/50"
+            >
+              My posts
+              <span aria-hidden="true" className="text-accent-gold">
+                →
+              </span>
+            </Link>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-silver/50">
+            Orders you place with this email address appear under My orders with their delivery
+            status and tracking as soon as they ship.
+          </p>
+        </div>
+
         <div className="mt-8 flex flex-wrap items-center gap-6">
           <Link
             to="/community"
