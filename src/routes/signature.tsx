@@ -44,16 +44,7 @@ function SignaturePage() {
       />
 
       <Container className="py-14 sm:py-20">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-10 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50"
-        >
-          <Link to="/shop" className="hover:text-accent-gold">
-            Shop
-          </Link>
-          <span className="px-2">/</span>
-          <span className="text-silver/80">Signature</span>
-        </nav>
+
 
         <blockquote className="max-w-2xl">
           <p className="font-display text-xl italic leading-snug sm:text-2xl lg:text-3xl">
@@ -124,17 +115,26 @@ function SignaturePage() {
 
         <section className="pride-top mt-20 border-t border-bone/10 pt-10">
           <p className="max-w-xl text-sm leading-relaxed text-silver/65">
-            Each signature piece is cut in small runs, so sizes sell through and return
-            slowly. Everything ships in the same plain, unmarked packaging as the rest of
-            the shop.
+            SnowGlo is this collection and nothing else. Each piece is cut in small runs,
+            so sizes sell through and return slowly, and everything ships in plain,
+            unmarked packaging.
           </p>
-          <Link
-            to="/shop"
-            className="mt-8 inline-block min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
-          >
-            Back to the shop
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              to="/size-guide"
+              className="inline-block min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
+            >
+              Size &amp; fit
+            </Link>
+            <Link
+              to="/shipping"
+              className="inline-block min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
+            >
+              Discreet delivery
+            </Link>
+          </div>
         </section>
+
       </Container>
     </>
   );

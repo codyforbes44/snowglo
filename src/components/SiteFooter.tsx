@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Container } from "@/components/Container";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { COLLECTIONS } from "@/lib/shopify";
+
 
 export function SiteFooter() {
   return (
@@ -26,23 +26,11 @@ export function SiteFooter() {
           >
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">Shop</span>
-              <Link to="/shop" className="pride-underline hover:text-accent-gold">
-                Shop all
-              </Link>
-              {COLLECTIONS.map((c) => (
-                <Link
-                  key={c.handle}
-                  to="/collections/$handle"
-                  params={{ handle: c.handle }}
-                  className="pride-underline hover:text-accent-gold"
-                >
-                  {c.name}
-                </Link>
-              ))}
               <Link to="/signature" className="pride-underline hover:text-accent-gold">
-                Signature
+                The Collection
               </Link>
             </div>
+
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">Help</span>
               <Link to="/about" className="pride-underline hover:text-accent-gold">

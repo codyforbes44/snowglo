@@ -3,7 +3,7 @@ import { Menu, ShoppingBag } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { MobileNav } from "@/components/MobileNav";
-import { COLLECTIONS } from "@/lib/shopify";
+
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
@@ -45,27 +45,14 @@ export function SiteHeader() {
           aria-label="Main"
           className="hidden min-w-0 justify-center gap-7 lg:flex"
         >
-          <Link to="/shop" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
-            Shop
-          </Link>
-          {COLLECTIONS.map((c) => (
-            <Link
-              key={c.handle}
-              to="/collections/$handle"
-              params={{ handle: c.handle }}
-              className={linkBase}
-              activeProps={{ className: "text-accent-gold" }}
-            >
-              {c.name}
-            </Link>
-          ))}
           <Link
             to="/signature"
             className={linkBase}
             activeProps={{ className: "text-accent-gold" }}
           >
-            Signature
+            The Collection
           </Link>
+
           <Link to="/about" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
             About
           </Link>

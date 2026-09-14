@@ -113,34 +113,7 @@ export async function fetchProductByHandle(
   return product ? { node: product } : null;
 }
 
-export const COLLECTIONS = [
-  {
-    handle: "bodysuits",
-    name: "Bodysuits",
-    blurb: "Second-skin silhouettes cut for the after hours.",
-    query: "product_type:Bodysuits OR tag:bodysuits OR title:bodysuit*",
-  },
-  {
-    handle: "clubwear",
-    name: "Clubwear",
-    blurb: "High-shine pieces built for the dance floor.",
-    query: "product_type:Clubwear OR tag:clubwear",
-  },
-  {
-    handle: "lingerie",
-    name: "Lingerie",
-    blurb: "Lace, mesh and satin in a quiet, deliberate palette.",
-    query: "product_type:Lingerie OR tag:lingerie",
-  },
-  {
-    handle: "costumes",
-    name: "Costumes",
-    blurb: "Character pieces with a couture finish.",
-    query: "product_type:Costumes OR tag:costumes OR title:costume*",
-  },
-] as const;
-
-/** Jessica's private signature line — kept out of COLLECTIONS so it keeps its own page. */
+/** Jessica's private signature line — the entire SnowGlo catalogue. */
 export const SIGNATURE_COLLECTION = {
   handle: "signature",
   name: "The Signature Line",
@@ -149,9 +122,6 @@ export const SIGNATURE_COLLECTION = {
   query: "product_type:Signature OR tag:signature",
 } as const;
 
-export function getCollection(handle: string) {
-  return COLLECTIONS.find((c) => c.handle === handle);
-}
 
 export function money(amount: string | number, currency = "USD") {
   const n = typeof amount === "string" ? parseFloat(amount) : amount;

@@ -59,11 +59,9 @@ function AboutPage() {
               packaging that told the whole street what was inside.
             </p>
             <p>
-              So she built the shop she wanted to buy from. A tight, edited
-              selection instead of an endless catalogue — bodysuits, clubwear,
-              lingerie and costumes. Honest notes on how a piece actually fits.
-              Plain, unmarked delivery as standard, never an upsell. And a real
-              person on the other end of the contact form.
+              So she built the shop she wanted to buy from. Honest notes on how
+              a piece actually fits. Plain, unmarked delivery as standard, never
+              an upsell. And a real person on the other end of the contact form.
             </p>
             <p>
               Then something we didn't plan for happened: people started talking
@@ -73,10 +71,13 @@ function AboutPage() {
               as anything on the rails.
             </p>
             <p>
-              SnowGlo is still small and deliberately so. Jessica selects every
-              piece that goes on the site, and the collection grows slowly, one
-              well-made thing at a time.
+              SnowGlo has since narrowed to one thing: Jessica's signature
+              line. Rather than reselling an endless catalogue, she designs the
+              pieces herself and makes them in small numbered runs. Three are
+              finished today, and the collection grows slowly, one well-made
+              thing at a time.
             </p>
+
           </Section>
 
           <Section title="Our mission">
@@ -124,11 +125,12 @@ function AboutPage() {
           <Section title="Where to next">
             <p className="flex flex-wrap gap-4">
               <Link
-                to="/shop"
+                to="/signature"
                 className="inline-flex min-h-12 items-center bg-bone px-6 font-mono pride-glow text-[12px] uppercase tracking-[0.2em] text-ink"
               >
-                Shop all
+                See the collection
               </Link>
+
               <Link
                 to="/community"
                 className="inline-flex min-h-12 items-center border border-bone/25 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"

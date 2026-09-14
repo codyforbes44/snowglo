@@ -34,11 +34,12 @@ function NotFoundComponent() {
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
-            to="/shop"
+            to="/signature"
             className="min-h-12 bg-bone px-6 py-3.5 font-mono text-[12px] uppercase tracking-[0.2em] text-ink"
           >
-            Shop all
+            The Collection
           </Link>
+
           <Link
             to="/"
             className="min-h-12 border border-bone/25 px-6 py-3.5 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"
@@ -95,18 +96,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SnowGlo | Curated Lingerie & Bodysuits" },
+      { title: "SnowGlo | Jessica Snow's Private Collection" },
       {
         name: "description",
         content:
-          "SnowGlo, Jessica Snow's boutique for lingerie, bodysuits, clubwear and costumes.",
+          "SnowGlo is Jessica Snow's private collection of intimate apparel — three numbered pieces, made in small runs.",
       },
       { name: "author", content: "SnowGlo" },
-      { property: "og:title", content: "SnowGlo | Curated Lingerie & Bodysuits" },
+      { property: "og:title", content: "SnowGlo | Jessica Snow's Private Collection" },
       {
         property: "og:description",
-        content: "Curated lingerie, bodysuits, clubwear and costumes.",
+        content: "A private collection of intimate apparel by Jessica Snow.",
       },
+
 
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
