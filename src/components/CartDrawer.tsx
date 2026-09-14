@@ -177,7 +177,10 @@ export function CartDrawer() {
               type="button"
               disabled={!checkoutUrl || isLoading}
               onClick={() => {
-                if (checkoutUrl) window.location.href = checkoutUrl;
+                if (!checkoutUrl) return;
+                const w = window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+                if (!w) window.location.href = checkoutUrl;
+                closeBag();
               }}
               className="min-h-12 w-full bg-bone py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99] disabled:opacity-40"
             >
