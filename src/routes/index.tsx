@@ -1,43 +1,25 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo } from "react";
 
 import { CommunityStrip } from "@/components/CommunityStrip";
 import { Container } from "@/components/Container";
-import { ProductGrid } from "@/components/ProductGrid";
+import { ProductCard } from "@/components/ProductCard";
 import { productsQuery } from "@/lib/queries";
-import { COLLECTIONS, SIGNATURE_COLLECTION } from "@/lib/shopify";
+import { SIGNATURE_COLLECTION } from "@/lib/shopify";
 
 import heroImg from "@/assets/hero.jpg";
-import colBodysuits from "@/assets/col-bodysuits.jpg";
-import colClubwear from "@/assets/col-clubwear.jpg";
-import colCostumes from "@/assets/col-costumes.jpg";
-import colLingerie from "@/assets/col-lingerie.jpg";
 import founder from "@/assets/jessica-snow.jpg.asset.json";
 
-const COLLECTION_IMAGES: Record<string, string> = {
-  bodysuits: colBodysuits,
-  clubwear: colClubwear,
-  lingerie: colLingerie,
-  costumes: colCostumes,
-};
-
+const DESCRIPTION =
+  "SnowGlo is Jessica Snow's private collection: three numbered lingerie sets, made in small runs and shipped discreetly.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SnowGlo | After-Hours Lingerie & Bodysuits" },
-      {
-        name: "description",
-        content:
-          "SnowGlo is Jessica Snow's curated boutique for lingerie, bodysuits, clubwear and costumes. Discreet delivery, expert fit guidance.",
-      },
-      { property: "og:title", content: "SnowGlo | After-Hours Lingerie & Bodysuits" },
-      {
-        property: "og:description",
-        content:
-          "Curated lingerie, bodysuits, clubwear and costumes, selected by Jessica Snow.",
-      },
+      { title: "SnowGlo | Jessica Snow's Private Collection" },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: "SnowGlo | Jessica Snow's Private Collection" },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
@@ -48,16 +30,12 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { data, isLoading, isError } = useQuery(productsQuery("all"));
-  const featured = useMemo(() => (data ?? []).slice(0, 4), [data]);
-
   const {
     data: signature,
-    isLoading: sigLoading,
-    isError: sigError,
+    isLoading,
+    isError,
   } = useQuery(productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query));
-
-
+  const products = signature ?? [];
 
   return (
     <div>
@@ -72,25 +50,28 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
         <Container className="relative py-14 sm:py-20">
           <div className="animate-reveal max-w-xl">
-            <h1 className="text-balance font-display text-[2.75rem] italic leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-              The After-Hours <span className="text-accent-gold">Edit</span>
+            <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
+              Private collection
+            </p>
+            <h1 className="mt-4 text-balance font-display text-[2.75rem] italic leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+              Three pieces. <span className="text-accent-gold">Nothing else.</span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-relaxed text-silver/80">
-              Curated silhouettes for the confident, the sensual, and the bold.
+              Jessica's signature line of intimate apparel — drawn by hand, cut in small
+              runs, numbered in the order she finished them.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/shop"
+                to="/signature"
                 className="pride-glow min-h-12 bg-bone px-8 py-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
               >
-                Shop the collection
+                See the collection
               </Link>
               <Link
-                to="/collections/$handle"
-                params={{ handle: "lingerie" }}
+                to="/about"
                 className="min-h-12 border border-bone/30 px-8 py-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-bone transition-colors hover:border-accent-gold hover:text-accent-gold"
               >
-                Explore lingerie
+                Our story
               </Link>
             </div>
           </div>
@@ -102,130 +83,85 @@ function Index() {
         className="pride-top border-t border-bone/10 bg-ink py-16 sm:py-24"
       >
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
-                Private collection
+          <h2
+            id="home-signature"
+            className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
+          >
+            <span className="pride-rule h-px w-8 shrink-0" aria-hidden="true" />
+            The Signature Line
+          </h2>
+
+          {isLoading && (
+            <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="flex flex-col gap-3">
+                  <div className="aspect-[3/4] w-full animate-pulse bg-bone/5" />
+                  <div className="h-3 w-3/4 animate-pulse bg-bone/5" />
+                  <div className="h-3 w-1/3 animate-pulse bg-bone/5" />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {isError && (
+            <div className="mt-10 border border-bone/10 px-6 py-16 text-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
+                The collection is unavailable
               </p>
-              <h2 id="home-signature" className="mt-3 font-display text-3xl italic sm:text-4xl">
-                The Signature Line
-              </h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-silver/70">
-                Three pieces designed by Jessica herself, made in small runs and numbered
-                in the order she finished them.
+              <p className="mx-auto mt-4 max-w-sm text-sm text-silver/60">
+                We couldn't load these pieces just now. Please refresh in a moment.
               </p>
             </div>
-            <Link
-              to="/signature"
-              className="min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
-            >
-              See the line
-            </Link>
-          </div>
-          <div className="mt-8">
-            <ProductGrid
-              products={signature}
-              isLoading={sigLoading}
-              isError={sigError}
-              skeletonCount={3}
-              emptyMessage="The signature pieces are being finished. Check back shortly."
-            />
-          </div>
+          )}
+
+          {!isLoading && !isError && products.length === 0 && (
+            <div className="mt-10 border border-bone/10 px-6 py-16 text-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
+                Nothing here yet
+              </p>
+              <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-silver/60">
+                The signature pieces are being finished. Check back shortly.
+              </p>
+            </div>
+          )}
+
+          {!isLoading && !isError && products.length > 0 && (
+            <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((p, i) => (
+                <div key={p.node.id}>
+                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.35em] text-silver/40">
+                    No. {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <ProductCard product={p} priority={i < 3} />
+                </div>
+              ))}
+            </div>
+          )}
+
+          <Link
+            to="/signature"
+            className="mt-12 inline-block min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
+          >
+            View the full collection
+          </Link>
         </Container>
       </section>
 
       <section className="pride-top pride-veil border-y border-bone/10 bg-ink py-16 text-center sm:py-24">
         <Container>
           <h2 className="font-display text-3xl italic sm:text-4xl">
-            Step inside the shop
+            Why only three
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-silver/70">
-            Bodysuits, lingerie, clubwear and costumes — curated and shipped discreetly.
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-silver/70">
+            SnowGlo no longer carries a broad catalogue. Jessica designs a small number of
+            pieces, makes them in limited runs, and ships each one in plain, unmarked
+            packaging.
           </p>
-          <Link
-            to="/shop"
-            className="pride-glow mt-8 inline-block min-h-12 bg-bone px-10 py-4 font-mono text-[12px] uppercase tracking-[0.2em] text-ink transition-transform active:scale-[0.99]"
-          >
-            Browse the shop
-          </Link>
         </Container>
       </section>
-
-      <section aria-labelledby="home-collections" className="bg-ink py-16 sm:py-24">
-        <Container>
-          <h2
-            id="home-collections"
-            className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
-          >
-            Collections
-          </h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {COLLECTIONS.map((c) => (
-              <Link
-                key={c.handle}
-                to="/collections/$handle"
-                params={{ handle: c.handle }}
-                className="group relative block overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-gold"
-              >
-                <img
-                  src={COLLECTION_IMAGES[c.handle]}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="block font-display text-lg italic text-bone sm:text-xl">
-                    {c.name}
-                  </span>
-                  <span className="mt-1 hidden text-xs leading-relaxed text-silver/70 sm:block">
-                    {c.blurb}
-                  </span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section
-        aria-labelledby="home-featured"
-        className="pride-top border-t border-bone/10 bg-ink pb-16 sm:pb-24"
-      >
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-4 pt-16 sm:pt-24">
-            <h2
-              id="home-featured"
-              className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
-            >
-              Featured pieces
-            </h2>
-            <Link
-              to="/shop"
-              className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/70 transition-colors hover:text-accent-gold"
-            >
-              View all
-            </Link>
-          </div>
-          <div className="mt-8">
-            <ProductGrid
-              products={featured}
-              isLoading={isLoading}
-              isError={isError}
-              skeletonCount={4}
-              emptyMessage="New pieces are landing soon."
-            />
-          </div>
-        </Container>
-      </section>
-
-
-
-
-
-
 
       <CommunityStrip />
+
 
       <section className="bg-ink py-16 sm:py-24">
         <Container>
