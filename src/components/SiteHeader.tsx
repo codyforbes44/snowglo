@@ -67,7 +67,17 @@ export function SiteHeader() {
             <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
             Cuddle House
           </Link>
+          {mounted && (
+            <Link
+              to={userId ? "/member" : "/auth"}
+              className={linkBase}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              {userId ? "My profile" : "Join"}
+            </Link>
+          )}
         </nav>
+
 
         <button
           type="button"
