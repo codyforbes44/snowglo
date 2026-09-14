@@ -188,6 +188,8 @@ function CommunityPage() {
             )}
           </section>
         </div>
+
+        <SignatureStrip className="mt-20 border-t border-bone/10 pt-14" />
       </Container>
     </>
   );
