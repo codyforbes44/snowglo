@@ -19,13 +19,20 @@ interface CartStore {
   checkoutUrl: string | null;
   isLoading: boolean;
   isSyncing: boolean;
+  /** True between opening Shopify checkout and the cart coming back empty. */
+  pendingCheckout: boolean;
+  /** Set once when a pending checkout is confirmed complete; consumed by the UI. */
+  justCompleted: boolean;
   addItem: (item: Omit<CartItem, "lineId">) => Promise<void>;
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
   syncCart: () => Promise<void>;
   getCheckoutUrl: () => string | null;
+  markCheckoutStarted: () => void;
+  acknowledgeCompletion: () => void;
 }
+
 
 const CART_QUERY = `
   query cart($id: ID!) {
