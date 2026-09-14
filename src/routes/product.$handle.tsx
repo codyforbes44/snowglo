@@ -95,11 +95,12 @@ function ProductPage() {
           This piece may have sold out or moved.
         </p>
         <Link
-          to="/shop"
+          to="/signature"
           className="mt-8 inline-block min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-gold"
         >
-          Browse the shop
+          See the collection
         </Link>
+
       </Container>
     );
   }
@@ -132,22 +133,11 @@ function ProductPage() {
   return (
     <Container className="py-8 pb-28 sm:py-12 md:pb-16">
       <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50">
-        <Link to="/shop" className="hover:text-accent-gold">
-          Shop
+        <Link to="/signature" className="hover:text-accent-gold">
+          The Collection
         </Link>
-        {collection && (
-          <>
-            <span className="px-2">/</span>
-            <Link
-              to="/collections/$handle"
-              params={{ handle: collection.handle }}
-              className="hover:text-accent-gold"
-            >
-              {collection.name}
-            </Link>
-          </>
-        )}
       </nav>
+
 
       <div className="mt-6 grid gap-10 md:grid-cols-2 md:gap-14">
         <ProductGallery

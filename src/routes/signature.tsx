@@ -44,16 +44,7 @@ function SignaturePage() {
       />
 
       <Container className="py-14 sm:py-20">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-10 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50"
-        >
-          <Link to="/shop" className="hover:text-accent-gold">
-            Shop
-          </Link>
-          <span className="px-2">/</span>
-          <span className="text-silver/80">Signature</span>
-        </nav>
+
 
         <blockquote className="max-w-2xl">
           <p className="font-display text-xl italic leading-snug sm:text-2xl lg:text-3xl">
