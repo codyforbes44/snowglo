@@ -12,6 +12,7 @@ import colBodysuits from "@/assets/col-bodysuits.jpg";
 import colClubwear from "@/assets/col-clubwear.jpg";
 import colCostumes from "@/assets/col-costumes.jpg";
 import colLingerie from "@/assets/col-lingerie.jpg";
+import sigHero from "@/assets/sig-hero.jpg";
 
 const DESCRIPTION =
   "Browse every SnowGlo piece — bodysuits, clubwear, lingerie and costumes, with discreet delivery and fit guidance.";
@@ -90,6 +91,30 @@ function ShopPage() {
           ))}
         </div>
       </section>
+
+      <Link
+        to="/signature"
+        className="group relative mt-8 block overflow-hidden border border-bone/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-gold"
+      >
+        <img
+          src={sigHero}
+          alt=""
+          loading="lazy"
+          className="h-48 w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:h-56"
+        />
+        <span className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30" />
+        <span className="absolute inset-0 flex flex-col justify-center p-6 sm:p-10">
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
+            Private collection
+          </span>
+          <span className="mt-2 font-display text-2xl italic text-bone sm:text-3xl">
+            The Signature Line
+          </span>
+          <span className="mt-2 max-w-sm text-xs leading-relaxed text-silver/75 sm:text-sm">
+            Three numbered pieces designed by Jessica, made in small runs.
+          </span>
+        </span>
+      </Link>
 
       {featured.length > 0 && (
         <section aria-labelledby="featured-heading" className="mt-16">

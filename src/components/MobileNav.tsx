@@ -145,6 +145,14 @@ export function MobileNav({
               {c.name}
             </Link>
           ))}
+          <Link
+            to="/signature"
+            onClick={onClose}
+            className={itemClass}
+            activeProps={{ className: "text-accent-gold" }}
+          >
+            Signature
+          </Link>
 
           <p className={groupLabel}>Help</p>
           {HELP_LINKS.map((l) => (

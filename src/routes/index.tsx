@@ -6,7 +6,7 @@ import { CommunityStrip } from "@/components/CommunityStrip";
 import { Container } from "@/components/Container";
 import { ProductGrid } from "@/components/ProductGrid";
 import { productsQuery } from "@/lib/queries";
-import { COLLECTIONS } from "@/lib/shopify";
+import { COLLECTIONS, SIGNATURE_COLLECTION } from "@/lib/shopify";
 
 import heroImg from "@/assets/hero.jpg";
 import colBodysuits from "@/assets/col-bodysuits.jpg";
@@ -51,6 +51,12 @@ function Index() {
   const { data, isLoading, isError } = useQuery(productsQuery("all"));
   const featured = useMemo(() => (data ?? []).slice(0, 4), [data]);
 
+  const {
+    data: signature,
+    isLoading: sigLoading,
+    isError: sigError,
+  } = useQuery(productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query));
+
 
 
   return (
@@ -87,6 +93,43 @@ function Index() {
                 Explore lingerie
               </Link>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="home-signature"
+        className="pride-top border-t border-bone/10 bg-ink py-16 sm:py-24"
+      >
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
+                Private collection
+              </p>
+              <h2 id="home-signature" className="mt-3 font-display text-3xl italic sm:text-4xl">
+                The Signature Line
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-silver/70">
+                Three pieces designed by Jessica herself, made in small runs and numbered
+                in the order she finished them.
+              </p>
+            </div>
+            <Link
+              to="/signature"
+              className="min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
+            >
+              See the line
+            </Link>
+          </div>
+          <div className="mt-8">
+            <ProductGrid
+              products={signature}
+              isLoading={sigLoading}
+              isError={sigError}
+              skeletonCount={3}
+              emptyMessage="The signature pieces are being finished. Check back shortly."
+            />
           </div>
         </Container>
       </section>
