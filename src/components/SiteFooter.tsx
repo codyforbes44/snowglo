@@ -39,6 +39,9 @@ export function SiteFooter() {
                   {c.name}
                 </Link>
               ))}
+              <Link to="/signature" className="pride-underline hover:text-accent-gold">
+                Signature
+              </Link>
             </div>
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">Help</span>

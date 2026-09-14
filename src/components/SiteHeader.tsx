@@ -59,6 +59,13 @@ export function SiteHeader() {
               {c.name}
             </Link>
           ))}
+          <Link
+            to="/signature"
+            className={linkBase}
+            activeProps={{ className: "text-accent-gold" }}
+          >
+            Signature
+          </Link>
           <Link to="/about" className={linkBase} activeProps={{ className: "text-accent-gold" }}>
             About
           </Link>
