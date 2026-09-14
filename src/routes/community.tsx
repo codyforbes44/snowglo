@@ -400,7 +400,9 @@ function CommunityPage() {
       setBody("");
       setFile(null);
       if (fileRef.current) fileRef.current.value = "";
-      toast.success("Sent. First-time posters are reviewed before appearing.");
+      toast.success(
+        memberName ? "Posted to the house." : "Sent. First-time posters are reviewed before appearing.",
+      );
       void queryClient.invalidateQueries({ queryKey: ["community-posts"] });
     },
     onError: (e: Error) => toast.error(e.message),
