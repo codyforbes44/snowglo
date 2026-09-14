@@ -322,6 +322,7 @@ export const useCartStore = create<CartStore>()(
         items: state.items,
         cartId: state.cartId,
         checkoutUrl: state.checkoutUrl,
+        pendingCheckout: state.pendingCheckout,
       }),
     },
   ),
