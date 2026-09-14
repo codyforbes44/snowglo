@@ -18,7 +18,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { productQuery, productsQuery } from "@/lib/queries";
-import { COLLECTIONS, money } from "@/lib/shopify";
+import { SIGNATURE_COLLECTION, money } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
@@ -66,18 +66,11 @@ function ProductPage() {
   const activeSelection = selection ?? defaultSelection(variants);
   const selected = findVariant(variants, activeSelection) ?? variants[0];
 
-  const collection = useMemo(() => {
-    if (!p) return undefined;
-    const type = p.productType?.toLowerCase() ?? "";
-    return COLLECTIONS.find(
-      (c) => c.handle === type || p.tags.some((t) => t.toLowerCase() === c.handle),
-    );
-  }, [p]);
-
   const related = useQuery({
-    ...productsQuery(collection?.handle ?? "all", collection?.query),
+    ...productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query),
     enabled: Boolean(p),
   });
+
 
   if (isLoading) {
     return (
