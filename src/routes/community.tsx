@@ -114,7 +114,7 @@ type Reply = {
   created_at: string;
 };
 
-function Replies({ postId }: { postId: string }) {
+function Replies({ postId, memberName }: { postId: string; memberName: string | null }) {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -135,7 +135,7 @@ function Replies({ postId }: { postId: string }) {
 
   const send = useMutation({
     mutationFn: async () => {
-      const author = name.trim();
+      const author = (memberName ?? name).trim();
       const message = body.trim();
       if (!author || !message) throw new Error("Add your name and a reply.");
       if (author.length > 60) throw new Error("Name must be 60 characters or fewer.");
@@ -147,11 +147,14 @@ function Replies({ postId }: { postId: string }) {
     },
     onSuccess: () => {
       setBody("");
-      toast.success("Reply sent. First-time posters are reviewed before appearing.");
+      toast.success(
+        memberName ? "Reply posted." : "Reply sent. First-time posters are reviewed before appearing.",
+      );
       void queryClient.invalidateQueries({ queryKey: ["community-replies", postId] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
 
   const count = replies?.length ?? 0;
 
