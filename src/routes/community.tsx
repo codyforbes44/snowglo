@@ -124,6 +124,23 @@ function CommunityPage() {
             </div>
           )}
 
+          {userId && (
+            <div className="mb-6 flex flex-wrap gap-6">
+              <Link
+                to="/my-posts"
+                className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-gold"
+              >
+                Manage your posts
+              </Link>
+              <Link
+                to="/orders"
+                className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60 hover:text-accent-gold"
+              >
+                Your orders
+              </Link>
+            </div>
+          )}
+
           <PostForm profile={profile} userId={userId} />
 
           <section aria-labelledby="wall-heading" className="mt-16">
