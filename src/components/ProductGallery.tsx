@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { imageSrcSet, imageUrl } from "@/lib/shopify";
 
@@ -10,6 +10,15 @@ export function ProductGallery({
   title: string;
 }) {
   const [active, setActive] = useState(0);
+  const [slide, setSlide] = useState(0);
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  const onStripScroll = () => {
+    const el = stripRef.current;
+    if (!el) return;
+    const width = el.scrollWidth / Math.max(images.length, 1);
+    setSlide(Math.round(el.scrollLeft / width));
+  };
 
   if (images.length === 0) {
     return (
@@ -24,7 +33,11 @@ export function ProductGallery({
   return (
     <div>
       {/* Mobile: swipeable strip */}
-      <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 md:hidden">
+      <div
+        ref={stripRef}
+        onScroll={onStripScroll}
+        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 md:hidden"
+      >
         {images.map((img, i) => (
           <img
             key={img.url}
