@@ -19,13 +19,20 @@ interface CartStore {
   checkoutUrl: string | null;
   isLoading: boolean;
   isSyncing: boolean;
+  /** True between opening Shopify checkout and the cart coming back empty. */
+  pendingCheckout: boolean;
+  /** Set once when a pending checkout is confirmed complete; consumed by the UI. */
+  justCompleted: boolean;
   addItem: (item: Omit<CartItem, "lineId">) => Promise<void>;
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
   syncCart: () => Promise<void>;
   getCheckoutUrl: () => string | null;
+  markCheckoutStarted: () => void;
+  acknowledgeCompletion: () => void;
 }
+
 
 const CART_QUERY = `
   query cart($id: ID!) {
@@ -176,6 +183,9 @@ export const useCartStore = create<CartStore>()(
       checkoutUrl: null,
       isLoading: false,
       isSyncing: false,
+      pendingCheckout: false,
+      justCompleted: false,
+
 
       addItem: async (item) => {
         const { items, cartId, clearCart } = get();
@@ -277,11 +287,14 @@ export const useCartStore = create<CartStore>()(
         }
       },
 
-      clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
+      clearCart: () =>
+        set({ items: [], cartId: null, checkoutUrl: null, pendingCheckout: false }),
       getCheckoutUrl: () => get().checkoutUrl,
+      markCheckoutStarted: () => set({ pendingCheckout: true }),
+      acknowledgeCompletion: () => set({ justCompleted: false }),
 
       syncCart: async () => {
-        const { cartId, isSyncing, clearCart } = get();
+        const { cartId, isSyncing, pendingCheckout, clearCart } = get();
         if (!cartId || isSyncing) return;
 
         set({ isSyncing: true });
@@ -289,13 +302,18 @@ export const useCartStore = create<CartStore>()(
           const data = await storefrontApiRequest(CART_QUERY, { id: cartId });
           if (!data) return;
           const cart = data?.data?.cart;
-          if (!cart || cart.totalQuantity === 0) clearCart();
+          if (!cart || cart.totalQuantity === 0) {
+            clearCart();
+            // An emptied cart after checkout was opened means the order went through.
+            if (pendingCheckout) set({ justCompleted: true });
+          }
         } catch (error) {
           console.error("Failed to sync cart with Shopify:", error);
         } finally {
           set({ isSyncing: false });
         }
       },
+
     }),
     {
       name: "shopify-cart",
@@ -304,6 +322,7 @@ export const useCartStore = create<CartStore>()(
         items: state.items,
         cartId: state.cartId,
         checkoutUrl: state.checkoutUrl,
+        pendingCheckout: state.pendingCheckout,
       }),
     },
   ),

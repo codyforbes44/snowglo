@@ -203,6 +203,12 @@ function ProductPage() {
             {soldOut ? "Sold out" : busy ? "Adding…" : added ? "Added to bag" : "Add to bag"}
           </button>
 
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-silver/50 md:text-left">
+            Secure checkout. Shipping calculated at checkout — every parcel leaves in
+            plain, unmarked packaging.
+          </p>
+
+
           <Accordion type="single" collapsible className="mt-10 border-t border-bone/10">
             <AccordionItem value="ship" className="border-bone/10">
               <AccordionTrigger className="font-mono text-[11px] uppercase tracking-[0.2em] hover:no-underline">
