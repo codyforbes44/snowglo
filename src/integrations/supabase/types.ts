@@ -71,6 +71,7 @@ export type Database = {
           pending: boolean
           pinned: boolean
           updated_at: string
+          user_id: string | null
           view_count: number
         }
         Insert: {
@@ -84,6 +85,7 @@ export type Database = {
           pending?: boolean
           pinned?: boolean
           updated_at?: string
+          user_id?: string | null
           view_count?: number
         }
         Update: {
@@ -97,6 +99,7 @@ export type Database = {
           pending?: boolean
           pinned?: boolean
           updated_at?: string
+          user_id?: string | null
           view_count?: number
         }
         Relationships: []
@@ -111,6 +114,7 @@ export type Database = {
           pending: boolean
           post_id: string
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           author_name: string
@@ -121,6 +125,7 @@ export type Database = {
           pending?: boolean
           post_id: string
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           author_name?: string
@@ -131,6 +136,7 @@ export type Database = {
           pending?: boolean
           post_id?: string
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -193,6 +199,30 @@ export type Database = {
           email?: string
           id?: string
           source?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_path: string | null
+          created_at: string
+          display_name: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_path?: string | null
+          created_at?: string
+          display_name: string
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_path?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+          updated_at?: string
         }
         Relationships: []
       }
