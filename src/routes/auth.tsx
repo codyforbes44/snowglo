@@ -182,7 +182,7 @@ function AuthPage() {
           }}
           className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60 hover:text-accent-gold"
         >
-          {mode === "signin" ? "Need an account?" : "Already have an account?"}
+          {mode === "signin" ? "New here? Join the house" : "Already a member? Sign in"}
         </button>
       </div>
     </Container>
