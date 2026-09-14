@@ -719,7 +719,7 @@ function CommunityPage() {
                   <SharePost postId={post.id} author={post.author_name} />
                 </div>
                 <div className="mt-auto">
-                  <Replies postId={post.id} />
+                  <Replies postId={post.id} memberName={memberName} />
                 </div>
               </article>
             ))}
