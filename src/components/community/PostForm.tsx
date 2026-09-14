@@ -11,7 +11,7 @@ export function PostForm({
   profile,
   userId,
 }: {
-  profile: (MemberProfile & { avatarUrl?: string | null }) | null;
+  profile: MemberProfile | null;
   userId: string | null;
 }) {
   const queryClient = useQueryClient();
