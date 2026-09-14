@@ -665,7 +665,19 @@ function CommunityPage() {
                     : "border-bone/10"
                 }`}
               >
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full border border-bone/15 bg-bone/5">
+                    {post.avatarUrl ? (
+                      <img
+                        src={post.avatarUrl}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="pride-dot h-2 w-2" aria-hidden="true" />
+                    )}
+                  </span>
                   <h3 className="truncate font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
                     {post.author_name}
                   </h3>
