@@ -202,6 +202,57 @@ export type Database = {
         }
         Relationships: []
       }
+      orders: {
+        Row: {
+          created_at: string
+          currency: string
+          email: string
+          financial_status: string | null
+          fulfillment_status: string | null
+          id: string
+          line_items: Json
+          order_number: string
+          ordered_at: string
+          shipping_address: Json | null
+          shopify_order_id: number
+          total_price: number
+          tracking: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          email: string
+          financial_status?: string | null
+          fulfillment_status?: string | null
+          id?: string
+          line_items?: Json
+          order_number: string
+          ordered_at?: string
+          shipping_address?: Json | null
+          shopify_order_id: number
+          total_price?: number
+          tracking?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          email?: string
+          financial_status?: string | null
+          fulfillment_status?: string | null
+          id?: string
+          line_items?: Json
+          order_number?: string
+          ordered_at?: string
+          shipping_address?: Json | null
+          shopify_order_id?: number
+          total_price?: number
+          tracking?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_path: string | null
