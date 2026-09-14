@@ -284,11 +284,14 @@ export const useCartStore = create<CartStore>()(
         }
       },
 
-      clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
+      clearCart: () =>
+        set({ items: [], cartId: null, checkoutUrl: null, pendingCheckout: false }),
       getCheckoutUrl: () => get().checkoutUrl,
+      markCheckoutStarted: () => set({ pendingCheckout: true }),
+      acknowledgeCompletion: () => set({ justCompleted: false }),
 
       syncCart: async () => {
-        const { cartId, isSyncing, clearCart } = get();
+        const { cartId, isSyncing, pendingCheckout, clearCart } = get();
         if (!cartId || isSyncing) return;
 
         set({ isSyncing: true });
@@ -296,13 +299,18 @@ export const useCartStore = create<CartStore>()(
           const data = await storefrontApiRequest(CART_QUERY, { id: cartId });
           if (!data) return;
           const cart = data?.data?.cart;
-          if (!cart || cart.totalQuantity === 0) clearCart();
+          if (!cart || cart.totalQuantity === 0) {
+            clearCart();
+            // An emptied cart after checkout was opened means the order went through.
+            if (pendingCheckout) set({ justCompleted: true });
+          }
         } catch (error) {
           console.error("Failed to sync cart with Shopify:", error);
         } finally {
           set({ isSyncing: false });
         }
       },
+
     }),
     {
       name: "shopify-cart",
