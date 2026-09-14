@@ -29,6 +29,9 @@ export function SiteFooter() {
               <Link to="/signature" className="pride-underline hover:text-accent-gold">
                 The Collection
               </Link>
+              <Link to="/orders" className="pride-underline hover:text-accent-gold">
+                Your orders
+              </Link>
             </div>
 
             <div className="flex flex-col gap-4">

@@ -16,6 +16,8 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MemberRouteImport } from './routes/member'
+import { Route as MyPostsRouteImport } from './routes/my-posts'
+import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingRouteImport } from './routes/shipping'
@@ -24,6 +26,7 @@ import { Route as SizeGuideRouteImport } from './routes/size-guide'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
+import { Route as ApiPublicWebhooksShopifyOrdersRouteImport } from './routes/api/public/webhooks/shopify-orders'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -58,6 +61,16 @@ const ContactRoute = ContactRouteImport.update({
 const MemberRoute = MemberRouteImport.update({
   id: '/member',
   path: '/member',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyPostsRoute = MyPostsRouteImport.update({
+  id: '/my-posts',
+  path: '/my-posts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -100,6 +113,12 @@ const ProductHandleRoute = ProductHandleRouteImport.update({
   path: '/product/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWebhooksShopifyOrdersRoute =
+  ApiPublicWebhooksShopifyOrdersRouteImport.update({
+    id: '/api/public/webhooks/shopify-orders',
+    path: '/api/public/webhooks/shopify-orders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -114,6 +133,8 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/member': typeof MemberRoute
+  '/my-posts': typeof MyPostsRoute
+  '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
@@ -122,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/api/public/webhooks/shopify-orders': typeof ApiPublicWebhooksShopifyOrdersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -131,6 +153,8 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/member': typeof MemberRoute
+  '/my-posts': typeof MyPostsRoute
+  '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
@@ -139,6 +163,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/api/public/webhooks/shopify-orders': typeof ApiPublicWebhooksShopifyOrdersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -150,6 +175,8 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/member': typeof MemberRoute
+  '/my-posts': typeof MyPostsRoute
+  '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
@@ -158,6 +185,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/api/public/webhooks/shopify-orders': typeof ApiPublicWebhooksShopifyOrdersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -169,6 +197,8 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/member'
+    | '/my-posts'
+    | '/orders'
     | '/privacy'
     | '/returns'
     | '/shipping'
@@ -177,6 +207,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin'
     | '/product/$handle'
+    | '/api/public/webhooks/shopify-orders'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -186,6 +217,8 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/member'
+    | '/my-posts'
+    | '/orders'
     | '/privacy'
     | '/returns'
     | '/shipping'
@@ -194,6 +227,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/admin'
     | '/product/$handle'
+    | '/api/public/webhooks/shopify-orders'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -204,6 +238,8 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/member'
+    | '/my-posts'
+    | '/orders'
     | '/privacy'
     | '/returns'
     | '/shipping'
@@ -212,6 +248,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/admin'
     | '/product/$handle'
+    | '/api/public/webhooks/shopify-orders'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -223,6 +260,8 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
   MemberRoute: typeof MemberRoute
+  MyPostsRoute: typeof MyPostsRoute
+  OrdersRoute: typeof OrdersRoute
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
@@ -230,6 +269,7 @@ export interface RootRouteChildren {
   SizeGuideRoute: typeof SizeGuideRoute
   TermsRoute: typeof TermsRoute
   ProductHandleRoute: typeof ProductHandleRoute
+  ApiPublicWebhooksShopifyOrdersRoute: typeof ApiPublicWebhooksShopifyOrdersRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -282,6 +322,20 @@ declare module '@tanstack/react-router' {
       path: '/member'
       fullPath: '/member'
       preLoaderRoute: typeof MemberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-posts': {
+      id: '/my-posts'
+      path: '/my-posts'
+      fullPath: '/my-posts'
+      preLoaderRoute: typeof MyPostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -340,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/webhooks/shopify-orders': {
+      id: '/api/public/webhooks/shopify-orders'
+      path: '/api/public/webhooks/shopify-orders'
+      fullPath: '/api/public/webhooks/shopify-orders'
+      preLoaderRoute: typeof ApiPublicWebhooksShopifyOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -369,6 +430,8 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
   MemberRoute: MemberRoute,
+  MyPostsRoute: MyPostsRoute,
+  OrdersRoute: OrdersRoute,
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
@@ -376,6 +439,7 @@ const rootRouteChildren: RootRouteChildren = {
   SizeGuideRoute: SizeGuideRoute,
   TermsRoute: TermsRoute,
   ProductHandleRoute: ProductHandleRoute,
+  ApiPublicWebhooksShopifyOrdersRoute: ApiPublicWebhooksShopifyOrdersRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
