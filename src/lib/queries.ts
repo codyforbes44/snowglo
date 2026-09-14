@@ -2,13 +2,17 @@ import { queryOptions } from "@tanstack/react-query";
 
 import { fetchProductByHandle, fetchProducts, type ShopifyProduct } from "./shopify";
 
-const STALE = 5 * 60 * 1000;
+// Short window so price, variant and image edits made in Shopify show up
+// on the next visit or tab focus without a deploy.
+const STALE = 60 * 1000;
 
 export function productsQuery(key: string, query?: string) {
   return queryOptions({
     queryKey: ["products", key],
     queryFn: () => fetchProducts(query),
     staleTime: STALE,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
   });
 }
 
@@ -17,6 +21,8 @@ export function productQuery(handle: string) {
     queryKey: ["product", handle],
     queryFn: () => fetchProductByHandle(handle),
     staleTime: STALE,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
   });
 }
 
