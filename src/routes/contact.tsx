@@ -79,7 +79,26 @@ function ContactPage() {
       />
 
       <div className="mt-12 grid gap-16 lg:grid-cols-2 lg:gap-20">
-        <ContactForm />
+        <div>
+          <ContactForm />
+
+          <div className="mt-10 border-t border-bone/10 pt-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
+              Prefer email?
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-silver/70">
+              Write to{" "}
+              <a
+                href="mailto:jessica@snowglo.me"
+                className="pride-underline text-bone hover:text-accent-gold"
+              >
+                jessica@snowglo.me
+              </a>
+              . Replies come from a real person, Monday to Friday.
+            </p>
+          </div>
+        </div>
+
 
         <section aria-labelledby="faq-heading">
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
