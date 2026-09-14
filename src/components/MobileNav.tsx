@@ -4,22 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { useMember } from "@/lib/member";
-
-
+import { HELP_LINKS, MEMBER_LINKS, PRIMARY_LINKS } from "@/lib/nav";
 
 const itemClass =
-  "flex min-h-12 items-center justify-between border-b border-bone/5 py-3 font-mono text-[12px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
+  "flex min-h-12 items-center justify-between border-b border-bone/5 py-3 font-mono text-[12px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold focus-visible:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60";
 
 const groupLabel =
-  "mb-1 mt-7 font-mono text-[10px] uppercase tracking-[0.35em] text-silver/35 first:mt-0";
-
-const HELP_LINKS = [
-  { to: "/about", label: "Our story" },
-  { to: "/size-guide", label: "Size & fit" },
-  { to: "/shipping", label: "Discreet delivery" },
-  { to: "/returns", label: "Returns" },
-  { to: "/contact", label: "Contact & FAQ" },
-] as const;
+  "mb-1 mt-7 font-mono text-[10px] uppercase tracking-[0.35em] text-silver/35";
 
 export function MobileNav({
   open,
@@ -88,12 +79,14 @@ export function MobileNav({
       />
       <div
         ref={panelRef}
+        id="site-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col border-r border-bone/10 bg-ink shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col border-r border-bone/10 bg-ink shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
+        style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="flex items-center justify-between border-b border-bone/10 px-6 py-4">
           <span className="font-mono text-[12px] uppercase tracking-[0.35em] text-bone">
@@ -103,7 +96,7 @@ export function MobileNav({
             type="button"
             aria-label="Close menu"
             onClick={onClose}
-            className="-mr-2 grid h-11 w-11 place-items-center text-silver transition-colors hover:text-accent-gold"
+            className="-mr-2 grid h-11 w-11 place-items-center text-silver transition-colors hover:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -128,30 +121,46 @@ export function MobileNav({
           </Link>
 
           <p className={groupLabel}>Shop</p>
-          <Link
-            to="/signature"
-            onClick={onClose}
-            className={itemClass}
-            activeProps={{ className: "text-accent-gold" }}
-          >
-            The Collection
-          </Link>
+          {PRIMARY_LINKS.filter((l) => l.to === "/signature").map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              onClick={onClose}
+              className={itemClass}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              {l.label}
+            </Link>
+          ))}
 
           <p className={groupLabel}>Members</p>
-          <Link
-            to={userId ? "/member" : "/auth"}
-            onClick={onClose}
-            className={itemClass}
-            activeProps={{ className: "text-accent-gold" }}
-          >
-            {userId ? "My profile" : "Join the house"}
-          </Link>
-
+          {mounted && userId ? (
+            MEMBER_LINKS.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                onClick={onClose}
+                className={itemClass}
+                activeProps={{ className: "text-accent-gold" }}
+              >
+                {l.label}
+              </Link>
+            ))
+          ) : (
+            <Link
+              to="/auth"
+              onClick={onClose}
+              className={itemClass}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              Join the house
+            </Link>
+          )}
 
           <p className={groupLabel}>Help</p>
           {HELP_LINKS.map((l) => (
             <Link
-              key={l.to}
+              key={l.label}
               to={l.to}
               onClick={onClose}
               className={itemClass}
