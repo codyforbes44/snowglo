@@ -3,6 +3,8 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { useMember } from "@/lib/member";
+
 
 
 const itemClass =
@@ -27,6 +29,7 @@ export function MobileNav({
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const { userId } = useMember();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -132,6 +135,16 @@ export function MobileNav({
             activeProps={{ className: "text-accent-gold" }}
           >
             The Collection
+          </Link>
+
+          <p className={groupLabel}>Members</p>
+          <Link
+            to={userId ? "/member" : "/auth"}
+            onClick={onClose}
+            className={itemClass}
+            activeProps={{ className: "text-accent-gold" }}
+          >
+            {userId ? "My profile" : "Join the house"}
           </Link>
 
 

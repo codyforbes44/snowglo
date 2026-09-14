@@ -3,6 +3,7 @@ import { Menu, ShoppingBag } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { MobileNav } from "@/components/MobileNav";
+import { useMember } from "@/lib/member";
 
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
@@ -11,6 +12,7 @@ const linkBase =
   "font-mono text-[11px] uppercase tracking-[0.25em] text-silver/75 transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
 
 export function SiteHeader() {
+  const { userId } = useMember();
   const items = useCartStore((s) => s.items);
   const openBag = useUiStore((s) => s.openBag);
   const [mounted, setMounted] = useState(false);
@@ -67,7 +69,17 @@ export function SiteHeader() {
             <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
             Cuddle House
           </Link>
+          {mounted && (
+            <Link
+              to={userId ? "/member" : "/auth"}
+              className={linkBase}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              {userId ? "My profile" : "Join"}
+            </Link>
+          )}
         </nav>
+
 
         <button
           type="button"

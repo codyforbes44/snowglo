@@ -9,11 +9,11 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Staff Sign In | SnowGlo" },
-      { name: "description", content: "Private sign-in for SnowGlo staff." },
+      { title: "Join the Cuddle House | SnowGlo" },
+      { name: "description", content: "Create your Cuddle House account or sign in to post photos and videos." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Staff Sign In | SnowGlo" },
-      { property: "og:description", content: "Private sign-in for SnowGlo staff." },
+      { property: "og:title", content: "Join the Cuddle House | SnowGlo" },
+      { property: "og:description", content: "Create your Cuddle House account or sign in to post photos and videos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -23,6 +23,31 @@ export const Route = createFileRoute("/auth")({
 
 const inputClass =
   "min-h-12 w-full border border-bone/20 bg-transparent px-4 text-sm text-bone outline-none placeholder:text-silver/40 focus:border-accent-gold";
+
+/** Sends a member to their profile setup, the wall, or the admin desk. */
+async function landAfterAuth(navigate: ReturnType<typeof useNavigate>) {
+  const { data: userData } = await supabase.auth.getUser();
+  const user = userData.user;
+  if (!user) return;
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("id")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!profile) {
+    await navigate({ to: "/member", replace: true });
+    return;
+  }
+
+  const { data: isAdmin } = await supabase.rpc("has_role", {
+    _user_id: user.id,
+    _role: "admin",
+  });
+
+  await navigate({ to: isAdmin ? "/admin" : "/community", replace: true });
+}
 
 function AuthPage() {
   const navigate = useNavigate();
@@ -55,7 +80,7 @@ function AuthPage() {
         });
         if (error) throw error;
       }
-      await navigate({ to: "/admin", replace: true });
+      await landAfterAuth(navigate);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Sign in failed.");
     } finally {
@@ -72,7 +97,7 @@ function AuthPage() {
       });
       if (result.error) throw result.error;
       if (result.redirected) return;
-      await navigate({ to: "/admin", replace: true });
+      await landAfterAuth(navigate);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Google sign in failed.");
     } finally {
@@ -84,10 +109,11 @@ function AuthPage() {
     <Container className="py-16 sm:py-24">
       <div className="mx-auto max-w-md">
         <PageHeading
-          eyebrow="Private"
-          title={mode === "signin" ? "Staff sign in" : "Create your account"}
-          intro="This area is for SnowGlo staff only."
+          eyebrow="Cuddle House"
+          title={mode === "signin" ? "Sign in" : "Create your account"}
+          intro="Members get their own name and photo on the wall, and their posts go up straight away."
         />
+
 
         <form onSubmit={onSubmit} className="mt-10 space-y-4">
           <div>
@@ -156,7 +182,7 @@ function AuthPage() {
           }}
           className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60 hover:text-accent-gold"
         >
-          {mode === "signin" ? "Need an account?" : "Already have an account?"}
+          {mode === "signin" ? "New here? Join the house" : "Already a member? Sign in"}
         </button>
       </div>
     </Container>

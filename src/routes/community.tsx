@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Link2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import { PageHero } from "@/components/PageHero";
 import heroImage from "@/assets/hero-help.jpg";
 import badge from "@/assets/cuddle-house-badge.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
+import { signPaths, useMember } from "@/lib/member";
 
 const DESCRIPTION =
   "Cuddle House — a safe, friendly ladies-only group and hangout. Make friends, share a photo or a video, and post to the house wall.";
@@ -56,33 +57,54 @@ type Post = {
   created_at: string;
   view_count: number;
   pinned?: boolean;
+  user_id?: string | null;
   mediaUrl?: string | null;
+  avatarUrl?: string | null;
 };
 
 async function fetchPosts(): Promise<Post[]> {
   const { data, error } = await supabase
     .from("community_posts")
-    .select("id, author_name, body, media_path, media_type, created_at, view_count, pinned")
+    .select(
+      "id, author_name, body, media_path, media_type, created_at, view_count, pinned, user_id",
+    )
     .order("pinned", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(60);
   if (error) throw error;
 
   const posts = (data ?? []) as Post[];
-  const paths = posts.map((p) => p.media_path).filter((p): p is string => Boolean(p));
 
-  if (paths.length > 0) {
-    const { data: signed } = await supabase.storage
-      .from("community-media")
-      .createSignedUrls(paths, 60 * 60);
-    const map = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
-    for (const post of posts) {
-      post.mediaUrl = post.media_path ? (map.get(post.media_path) ?? null) : null;
+  const mediaSigned = await signPaths(
+    posts.map((p) => p.media_path).filter((p): p is string => Boolean(p)),
+  );
+
+  const userIds = Array.from(
+    new Set(posts.map((p) => p.user_id).filter((id): id is string => Boolean(id))),
+  );
+  const avatarByUser = new Map<string, string>();
+  if (userIds.length > 0) {
+    const { data: profiles } = await supabase
+      .from("profiles")
+      .select("id, avatar_path")
+      .in("id", userIds);
+    const avatarSigned = await signPaths(
+      (profiles ?? []).map((p) => p.avatar_path).filter((p): p is string => Boolean(p)),
+    );
+    for (const profile of profiles ?? []) {
+      const url = profile.avatar_path ? avatarSigned.get(profile.avatar_path) : undefined;
+      if (url) avatarByUser.set(profile.id, url);
     }
+  }
+
+  for (const post of posts) {
+    post.mediaUrl = post.media_path ? (mediaSigned.get(post.media_path) ?? null) : null;
+    post.avatarUrl = post.user_id ? (avatarByUser.get(post.user_id) ?? null) : null;
   }
 
   return posts;
 }
+
 
 type Reply = {
   id: string;
@@ -92,7 +114,7 @@ type Reply = {
   created_at: string;
 };
 
-function Replies({ postId }: { postId: string }) {
+function Replies({ postId, memberName }: { postId: string; memberName: string | null }) {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -113,7 +135,7 @@ function Replies({ postId }: { postId: string }) {
 
   const send = useMutation({
     mutationFn: async () => {
-      const author = name.trim();
+      const author = (memberName ?? name).trim();
       const message = body.trim();
       if (!author || !message) throw new Error("Add your name and a reply.");
       if (author.length > 60) throw new Error("Name must be 60 characters or fewer.");
@@ -125,11 +147,14 @@ function Replies({ postId }: { postId: string }) {
     },
     onSuccess: () => {
       setBody("");
-      toast.success("Reply sent. First-time posters are reviewed before appearing.");
+      toast.success(
+        memberName ? "Reply posted." : "Reply sent. First-time posters are reviewed before appearing.",
+      );
       void queryClient.invalidateQueries({ queryKey: ["community-replies", postId] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
 
   const count = replies?.length ?? 0;
 
@@ -181,18 +206,26 @@ function Replies({ postId }: { postId: string }) {
           }}
           className="mt-4 space-y-3"
         >
-          <label className="sr-only" htmlFor={`reply-name-${postId}`}>
-            Your name
-          </label>
-          <input
-            id={`reply-name-${postId}`}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
-            maxLength={60}
-            required
-            className="min-h-11 w-full border border-bone/20 bg-ink px-3 text-sm text-bone outline-none focus:border-accent-gold"
-          />
+          {memberName ? (
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/50">
+              Replying as {memberName}
+            </p>
+          ) : (
+            <>
+              <label className="sr-only" htmlFor={`reply-name-${postId}`}>
+                Your name
+              </label>
+              <input
+                id={`reply-name-${postId}`}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                maxLength={60}
+                required
+                className="min-h-11 w-full border border-bone/20 bg-ink px-3 text-sm text-bone outline-none focus:border-accent-gold"
+              />
+            </>
+          )}
           <label className="sr-only" htmlFor={`reply-body-${postId}`}>
             Your reply
           </label>
@@ -262,6 +295,8 @@ function SharePost({ postId, author }: { postId: string; author: string }) {
 
 function CommunityPage() {
   const queryClient = useQueryClient();
+  const { profile, userId } = useMember();
+  const memberName = profile?.display_name ?? null;
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -326,7 +361,7 @@ function CommunityPage() {
 
   const submit = useMutation({
     mutationFn: async () => {
-      const author = name.trim();
+      const author = (memberName ?? name).trim();
       const message = body.trim();
       if (!author || !message) throw new Error("Add your name and a message.");
       if (author.length > 60) throw new Error("Name must be 60 characters or fewer.");
@@ -365,7 +400,9 @@ function CommunityPage() {
       setBody("");
       setFile(null);
       if (fileRef.current) fileRef.current.value = "";
-      toast.success("Sent. First-time posters are reviewed before appearing.");
+      toast.success(
+        memberName ? "Posted to the house." : "Sent. First-time posters are reviewed before appearing.",
+      );
       void queryClient.invalidateQueries({ queryKey: ["community-posts"] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -473,6 +510,24 @@ function CommunityPage() {
         </section>
 
         <div className="mt-16">
+        {!userId && (
+          <div className="pride-edge mb-6 max-w-2xl border border-bone/10 p-5 sm:p-7">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
+              Become a member
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-silver/75">
+              Create a free account to get your own name and photo on the wall, share
+              photos and videos, and have your posts go up straight away.
+            </p>
+            <Link
+              to="/auth"
+              className="pride-glow mt-5 inline-flex min-h-12 items-center bg-bone px-8 font-mono text-[12px] uppercase tracking-[0.2em] text-ink"
+            >
+              Join the house
+            </Link>
+          </div>
+        )}
+
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -484,22 +539,49 @@ function CommunityPage() {
             Post to the house
           </h2>
 
-          <div>
-            <label
-              htmlFor="cw-name"
-              className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60"
-            >
-              Your name
-            </label>
-            <input
-              id="cw-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={60}
-              required
-              className="mt-2 min-h-12 w-full border border-bone/20 bg-ink px-4 text-sm text-bone outline-none focus:border-accent-gold"
-            />
-          </div>
+          {memberName ? (
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border border-bone/20 bg-bone/5">
+                {profile?.avatarUrl ? (
+                  <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="pride-dot h-2 w-2" aria-hidden="true" />
+                )}
+              </span>
+              <p className="min-w-0 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+                Posting as {memberName} ·{" "}
+                <Link to="/member" className="text-accent-gold">
+                  Edit profile
+                </Link>
+              </p>
+            </div>
+          ) : userId ? (
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+              <Link to="/member" className="text-accent-gold">
+                Finish your profile
+              </Link>{" "}
+              to post as a member.
+            </p>
+          ) : null}
+
+          {!memberName && (
+            <div>
+              <label
+                htmlFor="cw-name"
+                className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60"
+              >
+                Your name
+              </label>
+              <input
+                id="cw-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={60}
+                required
+                className="mt-2 min-h-12 w-full border border-bone/20 bg-ink px-4 text-sm text-bone outline-none focus:border-accent-gold"
+              />
+            </div>
+          )}
 
           <div>
             <label
@@ -583,7 +665,19 @@ function CommunityPage() {
                     : "border-bone/10"
                 }`}
               >
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full border border-bone/15 bg-bone/5">
+                    {post.avatarUrl ? (
+                      <img
+                        src={post.avatarUrl}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="pride-dot h-2 w-2" aria-hidden="true" />
+                    )}
+                  </span>
                   <h3 className="truncate font-mono text-[11px] uppercase tracking-[0.2em] text-bone">
                     {post.author_name}
                   </h3>
@@ -625,7 +719,7 @@ function CommunityPage() {
                   <SharePost postId={post.id} author={post.author_name} />
                 </div>
                 <div className="mt-auto">
-                  <Replies postId={post.id} />
+                  <Replies postId={post.id} memberName={memberName} />
                 </div>
               </article>
             ))}
