@@ -11,6 +11,7 @@ const linkBase =
   "font-mono text-[11px] uppercase tracking-[0.25em] text-silver/75 transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
 
 export function SiteHeader() {
+  const { userId } = useMember();
   const items = useCartStore((s) => s.items);
   const openBag = useUiStore((s) => s.openBag);
   const [mounted, setMounted] = useState(false);
