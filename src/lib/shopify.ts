@@ -140,6 +140,15 @@ export const COLLECTIONS = [
   },
 ] as const;
 
+/** Jessica's private signature line — kept out of COLLECTIONS so it keeps its own page. */
+export const SIGNATURE_COLLECTION = {
+  handle: "signature",
+  name: "The Signature Line",
+  blurb:
+    "Three pieces designed by Jessica herself, made in small runs and numbered in the order she finished them.",
+  query: "product_type:Signature OR tag:signature",
+} as const;
+
 export function getCollection(handle: string) {
   return COLLECTIONS.find((c) => c.handle === handle);
 }
