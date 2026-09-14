@@ -89,7 +89,7 @@ export const Route = createFileRoute("/api/public/webhooks/shopify-orders")({
             total_price: Number(order.total_price ?? 0),
             currency: order.currency ?? "USD",
             line_items: lineItems,
-            shipping_address: order.shipping_address ?? null,
+            shipping_address: (order.shipping_address ?? null) as never,
             tracking,
           },
           { onConflict: "shopify_order_id" },
