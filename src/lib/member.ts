@@ -18,11 +18,12 @@ export async function signPaths(paths: string[]): Promise<Map<string, string>> {
   const unique = Array.from(new Set(paths.filter(Boolean)));
   if (unique.length === 0) return new Map();
   const { data } = await supabase.storage.from(BUCKET).createSignedUrls(unique, 60 * 60);
-  return new Map(
-    (data ?? [])
-      .filter((s) => s.path && s.signedUrl)
-      .map((s) => [s.path as string, s.signedUrl]),
-  );
+  const pairs: [string, string][] = [];
+  for (const entry of data ?? []) {
+    if (entry.path && entry.signedUrl) pairs.push([entry.path, entry.signedUrl]);
+  }
+  return new Map(pairs);
+
 
 }
 
