@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { COLLECTIONS } from "@/lib/shopify";
+
 
 const itemClass =
   "flex min-h-12 items-center justify-between border-b border-bone/5 py-3 font-mono text-[12px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold focus-visible:text-accent-gold";
@@ -126,33 +126,14 @@ export function MobileNav({
 
           <p className={groupLabel}>Shop</p>
           <Link
-            to="/shop"
-            onClick={onClose}
-            className={itemClass}
-            activeProps={{ className: "text-accent-gold" }}
-          >
-            Shop all
-          </Link>
-          {COLLECTIONS.map((c) => (
-            <Link
-              key={c.handle}
-              to="/collections/$handle"
-              params={{ handle: c.handle }}
-              onClick={onClose}
-              className={itemClass}
-              activeProps={{ className: "text-accent-gold" }}
-            >
-              {c.name}
-            </Link>
-          ))}
-          <Link
             to="/signature"
             onClick={onClose}
             className={itemClass}
             activeProps={{ className: "text-accent-gold" }}
           >
-            Signature
+            The Collection
           </Link>
+
 
           <p className={groupLabel}>Help</p>
           {HELP_LINKS.map((l) => (

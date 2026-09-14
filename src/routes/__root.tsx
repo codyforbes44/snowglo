@@ -34,11 +34,12 @@ function NotFoundComponent() {
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
-            to="/shop"
+            to="/signature"
             className="min-h-12 bg-bone px-6 py-3.5 font-mono text-[12px] uppercase tracking-[0.2em] text-ink"
           >
-            Shop all
+            The Collection
           </Link>
+
           <Link
             to="/"
             className="min-h-12 border border-bone/25 px-6 py-3.5 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"

@@ -124,11 +124,12 @@ function AboutPage() {
           <Section title="Where to next">
             <p className="flex flex-wrap gap-4">
               <Link
-                to="/shop"
+                to="/signature"
                 className="inline-flex min-h-12 items-center bg-bone px-6 font-mono pride-glow text-[12px] uppercase tracking-[0.2em] text-ink"
               >
-                Shop all
+                See the collection
               </Link>
+
               <Link
                 to="/community"
                 className="inline-flex min-h-12 items-center border border-bone/25 px-6 font-mono text-[12px] uppercase tracking-[0.2em] text-bone hover:border-accent-gold hover:text-accent-gold"
