@@ -6,7 +6,7 @@ import { CommunityStrip } from "@/components/CommunityStrip";
 import { Container } from "@/components/Container";
 import { ProductGrid } from "@/components/ProductGrid";
 import { productsQuery } from "@/lib/queries";
-import { COLLECTIONS } from "@/lib/shopify";
+import { COLLECTIONS, SIGNATURE_COLLECTION } from "@/lib/shopify";
 
 import heroImg from "@/assets/hero.jpg";
 import colBodysuits from "@/assets/col-bodysuits.jpg";
@@ -50,6 +50,12 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { data, isLoading, isError } = useQuery(productsQuery("all"));
   const featured = useMemo(() => (data ?? []).slice(0, 4), [data]);
+
+  const {
+    data: signature,
+    isLoading: sigLoading,
+    isError: sigError,
+  } = useQuery(productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query));
 
 
 
