@@ -3,6 +3,8 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { useMember } from "@/lib/member";
+
 
 
 const itemClass =
