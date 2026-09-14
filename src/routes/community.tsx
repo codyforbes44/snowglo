@@ -361,7 +361,7 @@ function CommunityPage() {
 
   const submit = useMutation({
     mutationFn: async () => {
-      const author = name.trim();
+      const author = (memberName ?? name).trim();
       const message = body.trim();
       if (!author || !message) throw new Error("Add your name and a message.");
       if (author.length > 60) throw new Error("Name must be 60 characters or fewer.");
