@@ -27,6 +27,7 @@ export function MobileNav({
   onClose: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const { userId } = useMember();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
