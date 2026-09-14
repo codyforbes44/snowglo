@@ -80,6 +80,39 @@ function AboutPage() {
 
           </Section>
 
+          <Section title="How the Signature line is designed">
+            <p>
+              Every piece starts as a sketch on Jessica's kitchen table, usually
+              after a conversation — something a customer said didn't fit, a
+              strap that dug in, a colour nobody makes in her size. She works the
+              idea into a single silhouette rather than a family of them, because
+              a piece only earns its place if it does one thing beautifully.
+            </p>
+            <p>
+              From there it becomes a toile: a plain cotton first draft, fitted
+              on real bodies rather than a mannequin, then re-cut until the
+              underband sits flat, the lace doesn't itch and nothing needs
+              adjusting when you move. That stage is slow on purpose, and most
+              ideas die there.
+            </p>
+            <p>
+              Only then does the fabric get chosen — stretch lace, silk trim and
+              hardware picked for how they wear after a dozen washes, not how
+              they photograph once. Each finished design goes into a small
+              numbered run, is shot honestly with no retouching of the body, and
+              gets a written fit note before it goes live.
+            </p>
+            <Bullets
+              items={[
+                "One silhouette at a time — three pieces exist today: Snowfall, Nightfall and Afterglow.",
+                "Fitted on real bodies across the full S–XL range, not graded up from a single sample.",
+                "Fabric chosen for wear, not for the photograph.",
+                "Small numbered runs, so nothing becomes mass-market.",
+                "No piece ships without a plain-English note on cut, stretch and coverage.",
+              ]}
+            />
+          </Section>
+
           <Section title="Our mission">
             <p>
               To make buying lingerie feel confident, private and unhurried —
@@ -88,6 +121,7 @@ function AboutPage() {
               place to be seen on their own terms.
             </p>
           </Section>
+
 
           <Section title="The community wall">
             <p>
