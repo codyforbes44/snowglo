@@ -206,18 +206,26 @@ function Replies({ postId, memberName }: { postId: string; memberName: string | 
           }}
           className="mt-4 space-y-3"
         >
-          <label className="sr-only" htmlFor={`reply-name-${postId}`}>
-            Your name
-          </label>
-          <input
-            id={`reply-name-${postId}`}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
-            maxLength={60}
-            required
-            className="min-h-11 w-full border border-bone/20 bg-ink px-3 text-sm text-bone outline-none focus:border-accent-gold"
-          />
+          {memberName ? (
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-silver/50">
+              Replying as {memberName}
+            </p>
+          ) : (
+            <>
+              <label className="sr-only" htmlFor={`reply-name-${postId}`}>
+                Your name
+              </label>
+              <input
+                id={`reply-name-${postId}`}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                maxLength={60}
+                required
+                className="min-h-11 w-full border border-bone/20 bg-ink px-3 text-sm text-bone outline-none focus:border-accent-gold"
+              />
+            </>
+          )}
           <label className="sr-only" htmlFor={`reply-body-${postId}`}>
             Your reply
           </label>
