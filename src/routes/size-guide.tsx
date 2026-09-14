@@ -86,16 +86,17 @@ function SizeGuidePage() {
           />
         </Section>
 
-        <Section title="How our styles are cut">
+        <Section title="How the signature pieces are cut">
           <Bullets
             items={[
-              "Bodysuits — stretch fabric, close to the body. Long torsos should size up.",
-              "Clubwear — cut close through the waist and hip. Between sizes, size up for comfort.",
-              "Lingerie sets — true to size with generous stretch in the band.",
-              "Costumes — fitted through the bust and waist; check the torso measurement for one-piece styles.",
+              "Snowfall — guipure lace with a structured band; true to size, little stretch. Between sizes, size up.",
+              "Nightfall — stretch lace and sheer mesh, close to the body. Long torsos should size up.",
+              "Afterglow — silk with scalloped lace edging; true to size with a generous band.",
+              "All three run S–XL and use the same measurements above.",
             ]}
           />
         </Section>
+
 
         <Section title="Still unsure?">
           <p>
