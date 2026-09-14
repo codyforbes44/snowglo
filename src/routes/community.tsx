@@ -295,6 +295,8 @@ function SharePost({ postId, author }: { postId: string; author: string }) {
 
 function CommunityPage() {
   const queryClient = useQueryClient();
+  const { profile, userId } = useMember();
+  const memberName = profile?.display_name ?? null;
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
   const [file, setFile] = useState<File | null>(null);
