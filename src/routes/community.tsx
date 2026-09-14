@@ -510,6 +510,24 @@ function CommunityPage() {
         </section>
 
         <div className="mt-16">
+        {!userId && (
+          <div className="pride-edge mb-6 max-w-2xl border border-bone/10 p-5 sm:p-7">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
+              Become a member
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-silver/75">
+              Create a free account to get your own name and photo on the wall, share
+              photos and videos, and have your posts go up straight away.
+            </p>
+            <Link
+              to="/auth"
+              className="pride-glow mt-5 inline-flex min-h-12 items-center bg-bone px-8 font-mono text-[12px] uppercase tracking-[0.2em] text-ink"
+            >
+              Join the house
+            </Link>
+          </div>
+        )}
+
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -521,22 +539,49 @@ function CommunityPage() {
             Post to the house
           </h2>
 
-          <div>
-            <label
-              htmlFor="cw-name"
-              className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60"
-            >
-              Your name
-            </label>
-            <input
-              id="cw-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={60}
-              required
-              className="mt-2 min-h-12 w-full border border-bone/20 bg-ink px-4 text-sm text-bone outline-none focus:border-accent-gold"
-            />
-          </div>
+          {memberName ? (
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border border-bone/20 bg-bone/5">
+                {profile?.avatarUrl ? (
+                  <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="pride-dot h-2 w-2" aria-hidden="true" />
+                )}
+              </span>
+              <p className="min-w-0 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+                Posting as {memberName} ·{" "}
+                <Link to="/member" className="text-accent-gold">
+                  Edit profile
+                </Link>
+              </p>
+            </div>
+          ) : userId ? (
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60">
+              <Link to="/member" className="text-accent-gold">
+                Finish your profile
+              </Link>{" "}
+              to post as a member.
+            </p>
+          ) : null}
+
+          {!memberName && (
+            <div>
+              <label
+                htmlFor="cw-name"
+                className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/60"
+              >
+                Your name
+              </label>
+              <input
+                id="cw-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={60}
+                required
+                className="mt-2 min-h-12 w-full border border-bone/20 bg-ink px-4 text-sm text-bone outline-none focus:border-accent-gold"
+              />
+            </div>
+          )}
 
           <div>
             <label
