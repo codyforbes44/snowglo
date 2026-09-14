@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
+import { SignatureStrip } from "@/components/SignatureStrip";
 import { HouseIntro } from "@/components/community/HouseIntro";
 import { PostCard } from "@/components/community/PostCard";
 import { PostForm } from "@/components/community/PostForm";
@@ -188,6 +189,8 @@ function CommunityPage() {
             )}
           </section>
         </div>
+
+        <SignatureStrip className="mt-20 border-t border-bone/10 pt-14" />
       </Container>
     </>
   );
