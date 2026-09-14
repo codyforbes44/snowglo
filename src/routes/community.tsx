@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Link2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import { PageHero } from "@/components/PageHero";
 import heroImage from "@/assets/hero-help.jpg";
 import badge from "@/assets/cuddle-house-badge.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
+import { signPaths, useMember } from "@/lib/member";
 
 const DESCRIPTION =
   "Cuddle House — a safe, friendly ladies-only group and hangout. Make friends, share a photo or a video, and post to the house wall.";
