@@ -60,6 +60,8 @@ export type AdminVariant = {
   inventoryQuantity: number | null;
 };
 
+export type AdminImage = { id: number; src: string; position: number };
+
 export type AdminProduct = {
   id: number;
   title: string;
@@ -67,6 +69,7 @@ export type AdminProduct = {
   status: string;
   productType: string;
   image: string | null;
+  images: AdminImage[];
   variants: AdminVariant[];
 };
 
@@ -77,6 +80,7 @@ type RawProduct = {
   status: string;
   product_type: string;
   image?: { src: string } | null;
+  images?: Array<{ id: number; src: string; position: number }>;
   variants: Array<{
     id: number;
     title: string;
