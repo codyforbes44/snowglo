@@ -240,3 +240,28 @@ export const updateProductPhoto = createServerFn({ method: "POST" })
     );
     return { src: created.image.src };
   });
+
+/** Promotes an existing photo to the main (first) image. */
+export const setMainProductImage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { productId: number; imageId: number }) => input)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    await shopifyAdmin(`products/${data.productId}/images/${data.imageId}.json`, {
+      method: "PUT",
+      body: { image: { id: data.imageId, position: 1 } },
+    });
+    return { ok: true };
+  });
+
+/** Removes a photo from a product. */
+export const deleteProductImage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { productId: number; imageId: number }) => input)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    await shopifyAdmin(`products/${data.productId}/images/${data.imageId}.json`, {
+      method: "DELETE",
+    });
+    return { ok: true };
+  });
