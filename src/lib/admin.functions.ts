@@ -134,6 +134,11 @@ export const listAdminProducts = createServerFn({ method: "POST" })
       status: p.status,
       productType: p.product_type,
       image: p.image?.src ?? null,
+      images: (p.images ?? []).map((i) => ({
+        id: i.id,
+        src: i.src,
+        position: i.position,
+      })),
       variants: p.variants.map((v) => ({
         id: v.id,
         title: v.title,
