@@ -197,7 +197,7 @@ export const updateVariantPrice = createServerFn({ method: "POST" })
 export const updateProductCollection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: { productId: number; collection: string }) => {
-    const allowed = ["Bodysuits", "Clubwear", "Lingerie", "Costumes"];
+    const allowed = ["Signature", "Archive"];
     if (!allowed.includes(input.collection)) throw new Error("Unknown collection.");
     return input;
   })
