@@ -40,9 +40,15 @@ async function shopifyAdmin<T>(
   );
 
   if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      throw new Error(
+        "The store connection has expired. Reconnect the store, then try again.",
+      );
+    }
     const detail = await res.text();
     throw new Error(`Store request failed (${res.status}): ${detail.slice(0, 300)}`);
   }
+  if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
 
@@ -54,6 +60,8 @@ export type AdminVariant = {
   inventoryQuantity: number | null;
 };
 
+export type AdminImage = { id: number; src: string; position: number };
+
 export type AdminProduct = {
   id: number;
   title: string;
@@ -61,6 +69,7 @@ export type AdminProduct = {
   status: string;
   productType: string;
   image: string | null;
+  images: AdminImage[];
   variants: AdminVariant[];
 };
 
@@ -71,6 +80,7 @@ type RawProduct = {
   status: string;
   product_type: string;
   image?: { src: string } | null;
+  images?: Array<{ id: number; src: string; position: number }>;
   variants: Array<{
     id: number;
     title: string;
@@ -124,6 +134,11 @@ export const listAdminProducts = createServerFn({ method: "POST" })
       status: p.status,
       productType: p.product_type,
       image: p.image?.src ?? null,
+      images: (p.images ?? []).map((i) => ({
+        id: i.id,
+        src: i.src,
+        position: i.position,
+      })),
       variants: p.variants.map((v) => ({
         id: v.id,
         title: v.title,
@@ -182,7 +197,7 @@ export const updateVariantPrice = createServerFn({ method: "POST" })
 export const updateProductCollection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((input: { productId: number; collection: string }) => {
-    const allowed = ["Bodysuits", "Clubwear", "Lingerie", "Costumes"];
+    const allowed = ["Signature", "Archive"];
     if (!allowed.includes(input.collection)) throw new Error("Unknown collection.");
     return input;
   })
@@ -224,4 +239,29 @@ export const updateProductPhoto = createServerFn({ method: "POST" })
       { method: "POST", body: { image } },
     );
     return { src: created.image.src };
+  });
+
+/** Promotes an existing photo to the main (first) image. */
+export const setMainProductImage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { productId: number; imageId: number }) => input)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    await shopifyAdmin(`products/${data.productId}/images/${data.imageId}.json`, {
+      method: "PUT",
+      body: { image: { id: data.imageId, position: 1 } },
+    });
+    return { ok: true };
+  });
+
+/** Removes a photo from a product. */
+export const deleteProductImage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator((input: { productId: number; imageId: number }) => input)
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    await shopifyAdmin(`products/${data.productId}/images/${data.imageId}.json`, {
+      method: "DELETE",
+    });
+    return { ok: true };
   });
