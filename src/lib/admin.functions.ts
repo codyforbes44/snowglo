@@ -40,9 +40,15 @@ async function shopifyAdmin<T>(
   );
 
   if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      throw new Error(
+        "The store connection has expired. Reconnect the store, then try again.",
+      );
+    }
     const detail = await res.text();
     throw new Error(`Store request failed (${res.status}): ${detail.slice(0, 300)}`);
   }
+  if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
 
