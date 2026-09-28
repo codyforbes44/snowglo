@@ -10,7 +10,7 @@ import { SIGNATURE_COLLECTION } from "@/lib/shopify";
 import heroImage from "@/assets/sig-hero.jpg";
 
 const DESCRIPTION =
-  "Jessica's signature line of intimate apparel — three numbered lingerie sets in ivory lace, black mesh and garnet silk, made in small runs.";
+  "Jessica's signature collection of intimate apparel — lace sets, bodysuits, swim and costumes, picked piece by piece from the SnowGlo catalogue.";
 
 export const Route = createFileRoute("/signature")({
   head: () => ({
@@ -48,8 +48,8 @@ function SignaturePage() {
 
         <blockquote className="max-w-2xl">
           <p className="font-display text-xl italic leading-snug sm:text-2xl lg:text-3xl">
-            "I stopped waiting to find the pieces I wanted and started drawing them.
-            These three are the first."
+            "I only put my name on pieces I would wear myself — that is the whole
+            rule."
           </p>
           <footer className="mt-6 font-mono text-[11px] uppercase tracking-[0.25em] text-silver/55">
             Jessica Snow
@@ -62,7 +62,7 @@ function SignaturePage() {
             className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
           >
             <span className="pride-rule h-px w-8 shrink-0" aria-hidden="true" />
-            The first three
+            The collection
           </h2>
 
           {isLoading && (
@@ -94,7 +94,7 @@ function SignaturePage() {
                 Nothing here yet
               </p>
               <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-silver/60">
-                The signature pieces are being finished. Check back shortly.
+                New pieces are added all the time. Check back shortly.
               </p>
             </div>
           )}
@@ -102,12 +102,7 @@ function SignaturePage() {
           {!isLoading && !isError && products.length > 0 && (
             <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((p, i) => (
-                <div key={p.node.id}>
-                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.35em] text-silver/40">
-                    No. {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <ProductCard product={p} priority={i < 3} />
-                </div>
+                <ProductCard key={p.node.id} product={p} priority={i < 3} />
               ))}
             </div>
           )}
@@ -115,8 +110,7 @@ function SignaturePage() {
 
         <section className="pride-top mt-20 border-t border-bone/10 pt-10">
           <p className="max-w-xl text-sm leading-relaxed text-silver/65">
-            SnowGlo is this collection and nothing else. Each piece is cut in small runs,
-            so sizes sell through and return slowly, and everything ships in plain,
+            Every piece in the collection is chosen by Jessica and ships in plain,
             unmarked packaging.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">

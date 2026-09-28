@@ -113,13 +113,14 @@ export async function fetchProductByHandle(
   return product ? { node: product } : null;
 }
 
-/** Jessica's private signature line — the entire SnowGlo catalogue. */
+/** Jessica's curated intimate-apparel collection — the entire SnowGlo catalogue. */
 export const SIGNATURE_COLLECTION = {
   handle: "signature",
-  name: "The Signature Line",
+  name: "The Signature Collection",
   blurb:
-    "Three pieces designed by Jessica herself, made in small runs and numbered in the order she finished them.",
-  query: "product_type:Signature OR tag:signature",
+    "Jessica's curated line of intimate apparel — lace, mesh, swim and more, picked piece by piece from the SnowGlo catalogue.",
+  query:
+    'product_type:Lingerie OR product_type:Bras OR product_type:Panties OR product_type:"Swimwear & Beachwear" OR product_type:"Costumes & Uniforms"',
 } as const;
 
 
