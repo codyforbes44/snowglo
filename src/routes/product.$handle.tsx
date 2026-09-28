@@ -138,9 +138,10 @@ function ProductPage() {
 
   // Arriving from a stylist pick (?add=1) drops the piece straight into the bag.
   useEffect(() => {
+    ((window as any).__aa = (window as any).__aa || []).push(`enter add=${String(add)} p=${Boolean(p)} avail=${String(selected?.availableForSale)} done=${autoAdded.current}`);
     if (add !== "1" || !p || !selected?.availableForSale || autoAdded.current) return;
     autoAdded.current = true;
-    (window as any).__aa = "fired";
+    (window as any).__aa.push("fired");
     const variant = selected;
     const product = data!;
     addItem({
@@ -152,13 +153,13 @@ function ProductPage() {
       selectedOptions: variant.selectedOptions,
     })
       .then(() => {
-        (window as any).__aa = "success";
+        (window as any).__aa.push("success");
         setAdded(true);
         openBag();
         toast.success("Added to your bag from your stylist picks.");
       })
       .catch((e) => {
-        (window as any).__aa = "failed:" + String(e);
+        (window as any).__aa.push("failed:" + String(e));
         toast.error("Couldn't add that to your bag. Please try again.");
       })
       .finally(() => {
