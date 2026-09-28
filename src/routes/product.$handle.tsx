@@ -143,6 +143,7 @@ function ProductPage() {
     autoAdded.current = true;
     void (async () => {
       try {
+        console.log("[autoadd] calling addItem", selected.id);
         await addItem({
           product: data!,
           variantId: selected.id,
