@@ -3,22 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { Container } from "@/components/Container";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { CATEGORIES } from "@/lib/categories";
-import botifyLogo from "@/assets/botify-logo.png.asset.json";
 
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-bone/10 bg-ink">
-      <div className="border-b border-bone/10">
-        <Container className="flex justify-center py-6">
-          <img
-            src={botifyLogo.url}
-            alt="Botify"
-            className="h-8 w-auto sm:h-10"
-            loading="lazy"
-          />
-        </Container>
-      </div>
+      <div className="pride-rule h-px w-full" aria-hidden="true" />
       <Container className="py-16 sm:py-20">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="max-w-md">
