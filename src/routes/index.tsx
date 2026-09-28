@@ -54,11 +54,12 @@ function Index() {
               Private collection
             </p>
             <h1 className="mt-4 text-balance font-display text-[2.75rem] italic leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-              Three pieces. <span className="text-accent-gold">Nothing else.</span>
+              Curated by Jessica.{" "}
+              <span className="text-accent-gold">Nothing else.</span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-relaxed text-silver/80">
-              Jessica's signature line of intimate apparel — drawn by hand, cut in small
-              runs, numbered in the order she finished them.
+              Jessica's signature collection of intimate apparel — lace, mesh and swim,
+              picked piece by piece from the SnowGlo catalogue.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -120,7 +121,7 @@ function Index() {
                 Nothing here yet
               </p>
               <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-silver/60">
-                The signature pieces are being finished. Check back shortly.
+                New pieces are added all the time. Check back shortly.
               </p>
             </div>
           )}
@@ -128,12 +129,7 @@ function Index() {
           {!isLoading && !isError && products.length > 0 && (
             <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((p, i) => (
-                <div key={p.node.id}>
-                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.35em] text-silver/40">
-                    No. {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <ProductCard product={p} priority={i < 3} />
-                </div>
+                <ProductCard key={p.node.id} product={p} priority={i < 3} />
               ))}
             </div>
           )}
@@ -150,12 +146,11 @@ function Index() {
       <section className="pride-top pride-veil border-y border-bone/10 bg-ink py-16 text-center sm:py-24">
         <Container>
           <h2 className="font-display text-3xl italic sm:text-4xl">
-            Why only three
+            Chosen, not stocked
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-silver/70">
-            SnowGlo no longer carries a broad catalogue. Jessica designs a small number of
-            pieces, makes them in limited runs, and ships each one in plain, unmarked
-            packaging.
+            SnowGlo carries a tightly edited collection. Jessica picks every piece, and
+            each one ships in plain, unmarked packaging.
           </p>
         </Container>
       </section>
