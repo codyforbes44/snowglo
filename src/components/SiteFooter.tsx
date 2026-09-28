@@ -13,16 +13,7 @@ export function SiteFooter() {
     <footer className="border-t border-bone/10 bg-ink">
       <div className="pride-rule h-px w-full" aria-hidden="true" />
       <Container className="py-16 sm:py-20">
-        <div className="mb-14 flex justify-center">
-          <img
-            src={botifyLogo.url}
-            alt="Botify"
-            className="h-7 w-auto opacity-70"
-            loading="lazy"
-          />
-        </div>
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_auto]">
-
           <div className="max-w-md">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
               Newsletter
@@ -77,7 +68,14 @@ export function SiteFooter() {
           </p>
         </div>
 
-
+        <div className="mt-6 flex items-center">
+          <img
+            src={botifyLogo.url}
+            alt="Botify"
+            className="h-7 w-auto opacity-70"
+            loading="lazy"
+          />
+        </div>
 
       </Container>
     </footer>
