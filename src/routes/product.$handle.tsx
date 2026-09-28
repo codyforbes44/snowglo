@@ -143,7 +143,7 @@ function ProductPage() {
     autoAdded.current = true;
     void (async () => {
       try {
-        console.log("[autoadd] calling addItem", selected.id);
+        (window as any).__aa = "calling";
         await addItem({
           product: data!,
           variantId: selected.id,
@@ -155,9 +155,9 @@ function ProductPage() {
         setAdded(true);
         openBag();
         toast.success("Added to your bag from your stylist picks.");
-        console.log("[autoadd] success");
+        (window as any).__aa = "success";
       } catch (e) {
-        console.log("[autoadd] failed", e);
+        (window as any).__aa = "failed:" + String(e);
         toast.error("Couldn't add that to your bag. Please try again.");
       } finally {
         void navigate({ to: ".", search: {}, replace: true });
