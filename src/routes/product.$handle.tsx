@@ -138,31 +138,29 @@ function ProductPage() {
 
   // Arriving from a stylist pick (?add=1) drops the piece straight into the bag.
   useEffect(() => {
-    (window as any).__aa = `enter add=${String(add)} p=${Boolean(p)} avail=${String(selected?.availableForSale)} done=${autoAdded.current}`;
     if (add !== "1" || !p || !selected?.availableForSale || autoAdded.current) return;
     autoAdded.current = true;
-    void (async () => {
-      try {
-        (window as any).__aa = "calling";
-        await addItem({
-          product: data!,
-          variantId: selected.id,
-          variantTitle: selected.title,
-          price: selected.price,
-          quantity: 1,
-          selectedOptions: selected.selectedOptions,
-        });
+    const variant = selected;
+    const product = data!;
+    addItem({
+      product,
+      variantId: variant.id,
+      variantTitle: variant.title,
+      price: variant.price,
+      quantity: 1,
+      selectedOptions: variant.selectedOptions,
+    })
+      .then(() => {
         setAdded(true);
         openBag();
         toast.success("Added to your bag from your stylist picks.");
-        (window as any).__aa = "success";
-      } catch (e) {
-        (window as any).__aa = "failed:" + String(e);
+      })
+      .catch(() => {
         toast.error("Couldn't add that to your bag. Please try again.");
-      } finally {
+      })
+      .finally(() => {
         void navigate({ to: ".", search: {}, replace: true });
-      }
-    })();
+      });
   }, [add, p, selected, data, addItem, openBag, navigate]);
 
   const related = useQuery({
