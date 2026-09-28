@@ -30,7 +30,7 @@ export function SignatureStrip({ className = "" }: { className?: string }) {
           to="/signature"
           className="min-h-11 font-mono text-[11px] uppercase tracking-[0.2em] text-silver underline-offset-4 hover:text-accent-gold hover:underline"
         >
-          See all three
+          See the collection
         </Link>
       </div>
 
