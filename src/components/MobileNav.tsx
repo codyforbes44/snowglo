@@ -3,8 +3,9 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { Button } from "@/components/ui/button";
 import { useMember } from "@/lib/member";
-import { HELP_LINKS, MEMBER_LINKS, PRIMARY_LINKS } from "@/lib/nav";
+import { HELP_LINKS, MEMBER_LINKS, SNOWGLO_LINKS } from "@/lib/nav";
 import { CATEGORIES } from "@/lib/categories";
 
 const itemClass =
@@ -93,14 +94,16 @@ export function MobileNav({
           <span className="font-mono text-[12px] uppercase tracking-[0.35em] text-bone">
             SnowGlo
           </span>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             aria-label="Close menu"
             onClick={onClose}
-            className="-mr-2 grid h-11 w-11 place-items-center text-silver transition-colors hover:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60"
+            className="-mr-2 h-11 w-11 rounded-none text-silver hover:bg-transparent hover:text-accent-gold focus-visible:ring-accent-gold/60"
           >
             <X className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
         <div className="pride-rule h-px w-full" aria-hidden="true" />
 
@@ -108,31 +111,17 @@ export function MobileNav({
           aria-label="Mobile"
           className="flex-1 overflow-y-auto overscroll-contain px-6 pb-8"
         >
+          <p className={`${groupLabel} mt-5`}>Shop</p>
           <Link
-            to="/community"
+            to="/signature"
             onClick={onClose}
-            className="mt-6 flex min-h-12 items-center justify-between border border-accent-gold/60 px-4 font-mono text-[12px] uppercase tracking-[0.25em] text-accent-gold"
+            className="flex min-h-12 items-center justify-between border border-accent-gold/60 px-4 font-mono text-[12px] uppercase tracking-[0.25em] text-accent-gold"
+            activeOptions={{ exact: true }}
             activeProps={{ className: "bg-accent-gold text-ink" }}
           >
-            <span className="flex items-center gap-2">
-              <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
-              Cuddle House
-            </span>
+            Shop all
             <span aria-hidden="true">→</span>
           </Link>
-
-          <p className={groupLabel}>Shop</p>
-          {PRIMARY_LINKS.filter((l) => l.to === "/signature").map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              onClick={onClose}
-              className={itemClass}
-              activeOptions={{ includeSearch: true }}
-            >
-              Shop all
-            </Link>
-          ))}
           {CATEGORIES.map((c) => (
             <Link
               key={c.slug}
@@ -145,7 +134,7 @@ export function MobileNav({
             </Link>
           ))}
 
-          <p className={groupLabel}>Members</p>
+          <p className={groupLabel}>Account</p>
           {mounted && userId ? (
             MEMBER_LINKS.map((l) => (
               <Link
@@ -165,7 +154,7 @@ export function MobileNav({
               className={itemClass}
               activeProps={{ className: "text-accent-gold" }}
             >
-              Join the house
+              Sign in or join
             </Link>
           )}
 
@@ -173,6 +162,19 @@ export function MobileNav({
           {HELP_LINKS.map((l) => (
             <Link
               key={l.label}
+              to={l.to}
+              onClick={onClose}
+              className={itemClass}
+              activeProps={{ className: "text-accent-gold" }}
+            >
+              {l.label}
+            </Link>
+          ))}
+
+          <p className={groupLabel}>SnowGlo</p>
+          {SNOWGLO_LINKS.map((l) => (
+            <Link
+              key={l.to}
               to={l.to}
               onClick={onClose}
               className={itemClass}

@@ -3,6 +3,8 @@ import { Menu, ShoppingBag } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { MobileNav } from "@/components/MobileNav";
+import { Button } from "@/components/ui/button";
+import { CATEGORIES } from "@/lib/categories";
 import { useMember } from "@/lib/member";
 import { PRIMARY_LINKS } from "@/lib/nav";
 
@@ -42,24 +44,19 @@ export function SiteHeader() {
           : "border-bone/10"
       }`}
     >
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:border focus:border-accent-gold focus:bg-ink focus:px-3 focus:py-2 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.25em] focus:text-accent-gold"
-      >
-        Skip to content
-      </a>
-
-      <div className="mx-auto grid max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-8 sm:py-4">
-        <button
+      <div className="mx-auto grid max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-8 sm:py-3">
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           aria-label="Open menu"
           aria-expanded={menuOpen}
           aria-controls="site-menu"
           onClick={() => setMenuOpen(true)}
-          className="-ml-2 grid h-11 w-11 shrink-0 place-items-center text-silver transition-colors hover:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60 lg:hidden"
+          className="-ml-2 h-11 w-11 shrink-0 rounded-none text-silver hover:bg-transparent hover:text-accent-gold focus-visible:ring-accent-gold/60 lg:hidden"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
-        </button>
+        </Button>
 
         <Link
           to="/"
@@ -71,7 +68,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main"
-          className="hidden min-w-0 items-center justify-center gap-6 lg:flex xl:gap-7"
+          className="hidden min-w-0 items-center justify-center gap-5 lg:flex xl:gap-7"
         >
           {PRIMARY_LINKS.map((l) => (
             <Link key={l.label} to={l.to} className={linkBase} activeProps={activeLink}>
@@ -79,35 +76,27 @@ export function SiteHeader() {
             </Link>
           ))}
 
-          <Link
-            to="/community"
-            className="pride-glow flex min-h-11 items-center gap-2 border border-accent-gold/60 px-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-gold transition-colors hover:bg-accent-gold hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
-            activeProps={{ className: "bg-accent-gold text-ink" }}
-          >
-            <span className="pride-dot h-1.5 w-1.5" aria-hidden="true" />
-            Cuddle House
-          </Link>
-
           {mounted && (
             <Link
               to={userId ? "/member" : "/auth"}
               className={linkBase}
               activeProps={activeLink}
             >
-              {userId ? "My profile" : "Join"}
+              {userId ? "Account" : "Sign in"}
             </Link>
           )}
         </nav>
 
-        <button
+        <Button
           type="button"
+          variant="ghost"
           onClick={openBag}
           aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`}
-          className="relative -mr-2 flex h-11 min-w-11 shrink-0 items-center justify-end gap-2 px-2 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60"
+          className="relative -mr-2 h-11 min-w-11 shrink-0 justify-end gap-2 rounded-none px-2 font-mono text-[11px] uppercase tracking-[0.2em] text-silver hover:bg-transparent hover:text-accent-gold focus-visible:ring-accent-gold/60"
         >
           <ShoppingBag className="h-5 w-5" aria-hidden="true" />
           <span aria-hidden="true" className="hidden sm:inline">
-            {String(count).padStart(2, "0")}
+            Bag · {count}
           </span>
           {count > 0 && (
             <span
@@ -117,10 +106,28 @@ export function SiteHeader() {
               {count > 9 ? "9+" : count}
             </span>
           )}
-        </button>
+        </Button>
       </div>
 
       <div className="pride-rule h-px w-full" aria-hidden="true" />
+
+      <nav
+        aria-label="Shop categories"
+        className="mx-auto hidden max-w-6xl items-center justify-center gap-8 px-8 lg:flex"
+      >
+        {CATEGORIES.map((category) => (
+          <Link
+            key={category.slug}
+            to="/signature"
+            search={{ type: category.slug }}
+            className="flex min-h-10 items-center font-mono text-[10px] uppercase tracking-[0.22em] text-silver/60 transition-colors hover:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60"
+            activeOptions={{ includeSearch: true }}
+            activeProps={{ className: "text-accent-gold" }}
+          >
+            {category.label}
+          </Link>
+        ))}
+      </nav>
 
       <MobileNav open={menuOpen} onClose={closeMenu} />
     </header>

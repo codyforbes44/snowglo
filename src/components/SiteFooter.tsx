@@ -23,7 +23,7 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer"
-            className="grid grid-cols-2 gap-x-10 gap-y-10 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/70 sm:grid-cols-4 sm:gap-x-12"
+            className="grid grid-cols-2 gap-x-8 gap-y-10 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/70 sm:grid-cols-4 sm:gap-x-10"
           >
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">Shop</span>
@@ -35,20 +35,21 @@ export function SiteFooter() {
               ))}
             </div>
             <div className="flex flex-col gap-4">
-              <span className="text-silver/40">Help</span>
+              <span className="text-silver/40">Customer care</span>
               <Link to="/size-guide" className="pride-underline hover:text-accent-gold">Size &amp; fit</Link>
               <Link to="/shipping" className="pride-underline hover:text-accent-gold">Discreet delivery</Link>
               <Link to="/returns" className="pride-underline hover:text-accent-gold">Returns</Link>
-              <Link to="/contact" className="pride-underline hover:text-accent-gold">Contact &amp; FAQ</Link>
-              <Link to="/orders" className="pride-underline hover:text-accent-gold">Your orders</Link>
+              <Link to="/contact" className="pride-underline hover:text-accent-gold">Contact</Link>
+            </div>
+            <div className="flex flex-col gap-4">
+              <span className="text-silver/40">Account</span>
+              <Link to="/orders" className="pride-underline hover:text-accent-gold">My orders</Link>
+              <Link to="/member" className="pride-underline hover:text-accent-gold">My account</Link>
             </div>
             <div className="flex flex-col gap-4">
               <span className="text-silver/40">SnowGlo</span>
               <Link to="/about" className="pride-underline hover:text-accent-gold">Our story</Link>
               <Link to="/community" className="pride-underline hover:text-accent-gold">Cuddle House</Link>
-            </div>
-            <div className="flex flex-col gap-4">
-              <span className="text-silver/40">Legal</span>
               <Link to="/privacy" className="pride-underline hover:text-accent-gold">Privacy</Link>
               <Link to="/terms" className="pride-underline hover:text-accent-gold">Terms</Link>
             </div>
