@@ -138,7 +138,7 @@ function ProductPage() {
 
   // Arriving from a stylist pick (?add=1) drops the piece straight into the bag.
   useEffect(() => {
-    ((window as any).__aa = (window as any).__aa || []).push(`enter add=${String(add)} p=${Boolean(p)} avail=${String(selected?.availableForSale)} done=${autoAdded.current}`);
+    ((window as any).__aa = (window as any).__aa || []).push(`enter add=${String(add)} type=${typeof add} eq=${add === "1"} p=${Boolean(p)} avail=${String(selected?.availableForSale)} done=${autoAdded.current}`);
     if (add !== "1" || !p || !selected?.availableForSale || autoAdded.current) return;
     autoAdded.current = true;
     (window as any).__aa.push("fired");
