@@ -24,9 +24,8 @@ import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
 export const Route = createFileRoute("/product/$handle")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    add: s.add === "1" ? ("1" as const) : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>) =>
+    s["add"] === "1" ? { add: "1" as const } : {},
   loader: async ({ context, params }) => {
     try {
       return await context.queryClient.ensureQueryData(productQuery(params.handle));
