@@ -93,12 +93,6 @@ function Index() {
               >
                 Shop the collection
               </Link>
-              <Link
-                to="/community"
-                className="min-h-12 border border-bone/30 px-8 py-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-bone transition-colors hover:border-accent-gold hover:text-accent-gold"
-              >
-                Visit Cuddle House
-              </Link>
             </div>
           </div>
         </Container>
