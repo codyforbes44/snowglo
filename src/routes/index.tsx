@@ -57,7 +57,7 @@ function Index() {
     const buckets = CATEGORIES.map((c) => all.filter((p) => p.node.productType === c.productType));
     const out: typeof all = [];
     for (let i = 0; out.length < 8 && buckets.some((b) => b[i]); i++)
-      for (const b of buckets) if (b[i] && out.length < 8) out.push(b[i]);
+      for (const b of buckets) { const item = b[i]; if (item && out.length < 8) out.push(item); }
     return out;
   })();
   const coverFor = (type: string) =>
