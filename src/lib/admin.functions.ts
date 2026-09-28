@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const SHOP_DOMAIN = "snowglo-style-app-8ziyw-ipye8ifw.myshopify.com";
+const SHOP_DOMAIN = "remix-of-jewelry-store-website-template-lq9p3-qgbdrzew.myshopify.com";
 const ADMIN_API_VERSION = "2025-07";
 
 type MinimalClient = {

@@ -2,9 +2,9 @@ import { toast } from "sonner";
 
 export const SHOPIFY_API_VERSION = "2025-07";
 export const SHOPIFY_STORE_PERMANENT_DOMAIN =
-  "snowglo-style-app-8ziyw-ipye8ifw.myshopify.com";
+  "remix-of-jewelry-store-website-template-lq9p3-qgbdrzew.myshopify.com";
 export const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
-export const SHOPIFY_STOREFRONT_TOKEN = "4e2848c515862ac498a86838013eefd1";
+export const SHOPIFY_STOREFRONT_TOKEN = "6ef8b26ae3537d55959739c0c9a4ecfa";
 
 export interface ShopifyProduct {
   node: {
