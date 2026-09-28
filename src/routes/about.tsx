@@ -71,44 +71,30 @@ function AboutPage() {
               as anything on the rails.
             </p>
             <p>
-              SnowGlo has since narrowed to one thing: Jessica's signature
-              line. Rather than reselling an endless catalogue, she designs the
-              pieces herself and makes them in small numbered runs. Three are
-              finished today, and the collection grows slowly, one well-made
-              thing at a time.
+              Today the shop carries a curated edit of lingerie, bras, panties,
+              swimwear and costumes. Jessica doesn't stock everything — she
+              chooses the pieces she'd wear herself and leaves the rest.
             </p>
-
           </Section>
 
-          <Section title="How the Signature line is designed">
+          <Section title="How Jessica chooses each piece">
             <p>
-              Every piece starts as a sketch on Jessica's kitchen table, usually
-              after a conversation — something a customer said didn't fit, a
-              strap that dug in, a colour nobody makes in her size. She works the
-              idea into a single silhouette rather than a family of them, because
-              a piece only earns its place if it does one thing beautifully.
+              Every piece starts with a question: would she wear it? Jessica
+              looks at how a style is cut, what it's made from and who it's
+              actually for — not just how it photographs.
             </p>
             <p>
-              From there it becomes a toile: a plain cotton first draft, fitted
-              on real bodies rather than a mannequin, then re-cut until the
-              underband sits flat, the lace doesn't itch and nothing needs
-              adjusting when you move. That stage is slow on purpose, and most
-              ideas die there.
-            </p>
-            <p>
-              Only then does the fabric get chosen — stretch lace, silk trim and
-              hardware picked for how they wear after a dozen washes, not how
-              they photograph once. Each finished design goes into a small
-              numbered run, is shot honestly with no retouching of the body, and
-              gets a written fit note before it goes live.
+              Pieces that make the edit get honest descriptions, clear sizing and
+              fit notes by category, so you can order with confidence. Anything
+              that feels scratchy, cheap or impossible to size doesn't go live.
             </p>
             <Bullets
               items={[
-                "One silhouette at a time — three pieces exist today: Snowfall, Nightfall and Afterglow.",
-                "Fitted on real bodies across the full S–XL range, not graded up from a single sample.",
-                "Fabric chosen for wear, not for the photograph.",
-                "Small numbered runs, so nothing becomes mass-market.",
-                "No piece ships without a plain-English note on cut, stretch and coverage.",
+                "Chosen, not stocked — every piece is picked by Jessica.",
+                "Five focused categories: lingerie, bras, panties, swimwear and costumes.",
+                "Honest photography and plain-English fit guidance.",
+                "Plain, unmarked packaging on every order.",
+                "A real person answers every message within one business day.",
               ]}
             />
           </Section>
