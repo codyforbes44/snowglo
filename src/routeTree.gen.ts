@@ -25,6 +25,7 @@ import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as SignatureRouteImport } from './routes/signature'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SizeGuideRouteImport } from './routes/size-guide'
+import { Route as StylistRouteImport } from './routes/stylist'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
@@ -110,6 +111,11 @@ const SizeGuideRoute = SizeGuideRouteImport.update({
   path: '/size-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StylistRoute = StylistRouteImport.update({
+  id: '/stylist',
+  path: '/stylist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/signature': typeof SignatureRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/size-guide': typeof SizeGuideRoute
+  '/stylist': typeof StylistRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/product/$handle': typeof ProductHandleRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/signature': typeof SignatureRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/size-guide': typeof SizeGuideRoute
+  '/stylist': typeof StylistRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/product/$handle': typeof ProductHandleRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/signature': typeof SignatureRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/size-guide': typeof SizeGuideRoute
+  '/stylist': typeof StylistRoute
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/product/$handle': typeof ProductHandleRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/signature'
     | '/sitemap.xml'
     | '/size-guide'
+    | '/stylist'
     | '/terms'
     | '/admin'
     | '/product/$handle'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/signature'
     | '/sitemap.xml'
     | '/size-guide'
+    | '/stylist'
     | '/terms'
     | '/admin'
     | '/product/$handle'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/signature'
     | '/sitemap.xml'
     | '/size-guide'
+    | '/stylist'
     | '/terms'
     | '/_authenticated/admin'
     | '/product/$handle'
@@ -293,6 +305,7 @@ export interface RootRouteChildren {
   SignatureRoute: typeof SignatureRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SizeGuideRoute: typeof SizeGuideRoute
+  StylistRoute: typeof StylistRoute
   TermsRoute: typeof TermsRoute
   ProductHandleRoute: typeof ProductHandleRoute
   ApiPublicWebhooksShopifyOrdersRoute: typeof ApiPublicWebhooksShopifyOrdersRoute
@@ -413,6 +426,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SizeGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stylist': {
+      id: '/stylist'
+      path: '/stylist'
+      fullPath: '/stylist'
+      preLoaderRoute: typeof StylistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -479,6 +499,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignatureRoute: SignatureRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SizeGuideRoute: SizeGuideRoute,
+  StylistRoute: StylistRoute,
   TermsRoute: TermsRoute,
   ProductHandleRoute: ProductHandleRoute,
   ApiPublicWebhooksShopifyOrdersRoute: ApiPublicWebhooksShopifyOrdersRoute,
