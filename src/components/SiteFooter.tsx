@@ -1,8 +1,5 @@
 import { Link } from "@tanstack/react-router";
 
-import botifyLogo from "@/assets/botify-logo.png.asset.json";
-
-
 import { Container } from "@/components/Container";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { CATEGORIES } from "@/lib/categories";
@@ -61,13 +58,19 @@ export function SiteFooter() {
 
         <div className="mt-16 flex flex-col gap-3 border-t border-bone/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-silver">
-             SNOWGLO - LOS ANGELES, CA
+             SNOWGLO - DALLAS, TX
           </span>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50">
             © {new Date().getFullYear()} SnowGlo. All rights reserved.
           </p>
         </div>
 
+        <div className="mt-6 flex items-center gap-3">
+          <span className="pride-rule h-px w-10 shrink-0" aria-hidden="true" />
+          <p className="text-[0.8rem] leading-relaxed text-silver/55">
+            SnowGlo stands with the LGBTQ+ community. Everyone is welcome here.
+          </p>
+        </div>
       </Container>
     </footer>
   );
