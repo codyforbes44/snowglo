@@ -140,6 +140,7 @@ function ProductPage() {
   useEffect(() => {
     if (add !== "1" || !p || !selected?.availableForSale || autoAdded.current) return;
     autoAdded.current = true;
+    (window as any).__aa = "fired";
     const variant = selected;
     const product = data!;
     addItem({
@@ -151,11 +152,13 @@ function ProductPage() {
       selectedOptions: variant.selectedOptions,
     })
       .then(() => {
+        (window as any).__aa = "success";
         setAdded(true);
         openBag();
         toast.success("Added to your bag from your stylist picks.");
       })
-      .catch(() => {
+      .catch((e) => {
+        (window as any).__aa = "failed:" + String(e);
         toast.error("Couldn't add that to your bag. Please try again.");
       })
       .finally(() => {
