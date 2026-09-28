@@ -213,7 +213,7 @@ function Index() {
       <section className="pride-top pride-veil border-y border-bone/10 bg-ink py-16 text-center sm:py-24">
         <Container>
           <h2 className="font-display text-3xl italic sm:text-4xl">
-            Chosen, not stocked
+            Chosen, by Design.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-silver/70">
             SnowGlo carries a tightly edited collection. Jessica picks every piece, and
