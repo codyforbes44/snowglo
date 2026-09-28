@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep storefront navigation purchase-first: Shop and product categories precede account, support, brand, and community links, because product discovery is the primary customer journey.
