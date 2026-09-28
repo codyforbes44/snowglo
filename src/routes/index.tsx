@@ -9,7 +9,6 @@ import { SIGNATURE_COLLECTION, imageUrl } from "@/lib/shopify";
 import { CATEGORIES, SITE_URL } from "@/lib/categories";
 
 import heroImg from "@/assets/hero.jpg";
-import founder from "@/assets/jessica-snow.jpg.asset.json";
 
 const DESCRIPTION =
   "Shop Jessica Snow's curated intimate apparel — lingerie, bras, panties, swimwear and costumes — shipped in plain, unmarked packaging from Dallas, TX.";
@@ -225,34 +224,6 @@ function Index() {
       </section>
 
       <CommunityStrip />
-
-
-      <section className="bg-ink py-16 sm:py-24">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="animate-reveal aspect-[4/5] w-full overflow-hidden border border-bone/5 bg-bone/5">
-              <img
-                src={founder.url}
-                alt="Jessica Snow, founder of SnowGlo"
-                loading="lazy"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-            <div className="animate-reveal">
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">
-                The vision
-              </h2>
-              <p className="mt-6 font-display text-xl italic leading-snug sm:text-2xl lg:text-3xl">
-                "I only put my name on pieces I would wear myself. If it's in the shop, I've
-                chosen it — for the fit, the feel and how it makes you feel."
-              </p>
-              <p className="mt-8 font-mono text-sm tracking-tight text-silver/60">
-                Jessica Snow — Founder &amp; Curator
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
 
       <section className="pride-top border-t border-bone/10 py-12">
         <Container>
