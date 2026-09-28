@@ -68,7 +68,7 @@ export function SiteFooter() {
         <div className="mt-6 flex items-center gap-3">
           <span className="pride-rule h-px w-10 shrink-0" aria-hidden="true" />
           <p className="text-[0.8rem] leading-relaxed text-silver/55">
-            SnowGlo
+            SNOWGLO
           </p>
         </div>
       </Container>
