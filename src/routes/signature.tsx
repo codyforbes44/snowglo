@@ -57,7 +57,7 @@ function SignaturePage() {
     <>
       <PageHero
         image={heroImage}
-        eyebrow="Private collection"
+        eyebrow="Curated by Jessica Snow"
         title={SIGNATURE_COLLECTION.name}
         intro={SIGNATURE_COLLECTION.blurb}
       />
@@ -121,7 +121,7 @@ function SignaturePage() {
           </div>
 
           {isLoading && (
-            <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
                 <div key={i} className="flex flex-col gap-3">
                   <div className="aspect-[3/4] w-full animate-pulse bg-bone/5" />
@@ -155,7 +155,7 @@ function SignaturePage() {
           )}
 
           {!isLoading && !isError && products.length > 0 && (
-            <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
               {products.map((p, i) => (
                 <ProductCard key={p.node.id} product={p} priority={i < 3} />
               ))}
