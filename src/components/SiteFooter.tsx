@@ -68,15 +68,6 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-6 flex items-center">
-          <img
-            src={botifyLogo.url}
-            alt="Botify"
-            className="h-7 w-auto opacity-70"
-            loading="lazy"
-          />
-        </div>
-
       </Container>
     </footer>
   );
