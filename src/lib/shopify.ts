@@ -116,7 +116,7 @@ export async function fetchProductByHandle(
 /** Jessica's curated intimate-apparel collection — the entire SnowGlo catalogue. */
 export const SIGNATURE_COLLECTION = {
   handle: "signature",
-  name: "The Signature Collection",
+  name: "Shop the Collection",
   blurb:
     "Jessica's curated line of intimate apparel — lace, mesh, swim and more, picked piece by piece from the SnowGlo catalogue.",
   query:

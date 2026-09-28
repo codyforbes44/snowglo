@@ -19,7 +19,9 @@ export const Route = createFileRoute("/shipping")({
       { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://snowglo.me/shipping" },
     ],
+    links: [{ rel: "canonical", href: "https://snowglo.me/shipping" }],
   }),
   component: ShippingPage,
 });

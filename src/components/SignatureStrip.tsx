@@ -6,7 +6,7 @@ import { productsQuery } from "@/lib/queries";
 import { SIGNATURE_COLLECTION } from "@/lib/shopify";
 
 /**
- * Live Signature pieces — prices, sizes and photos come straight from the
+ * Live collection pieces — prices, sizes and photos come straight from the
  * store, so edits there appear here without a code change.
  */
 export function SignatureStrip({ className = "" }: { className?: string }) {
@@ -24,7 +24,7 @@ export function SignatureStrip({ className = "" }: { className?: string }) {
           className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
         >
           <span className="pride-rule h-px w-8 shrink-0" aria-hidden="true" />
-          From the Signature line
+          From the collection
         </h2>
         <Link
           to="/signature"

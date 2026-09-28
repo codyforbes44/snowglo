@@ -100,13 +100,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "SnowGlo is Jessica Snow's private collection of intimate apparel — three numbered pieces, made in small runs.",
+          "SnowGlo is Jessica Snow's curated collection of lingerie, bras, panties, swimwear and costumes, shipped discreetly.",
       },
       { name: "author", content: "SnowGlo" },
       { property: "og:title", content: "SnowGlo | Jessica Snow's Private Collection" },
       {
         property: "og:description",
-        content: "A private collection of intimate apparel by Jessica Snow.",
+        content: "Curated intimate apparel by Jessica Snow, shipped discreetly.",
       },
 
 

@@ -26,7 +26,9 @@ export const Route = createFileRoute("/size-guide")({
       { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://snowglo.me/size-guide" },
     ],
+    links: [{ rel: "canonical", href: "https://snowglo.me/size-guide" }],
   }),
   component: SizeGuidePage,
 });
@@ -86,13 +88,15 @@ function SizeGuidePage() {
           />
         </Section>
 
-        <Section title="How the signature pieces are cut">
+        <Section title="Fit by category">
           <Bullets
             items={[
-              "Snowfall — guipure lace with a structured band; true to size, little stretch. Between sizes, size up.",
-              "Nightfall — stretch lace and sheer mesh, close to the body. Long torsos should size up.",
-              "Afterglow — silk with scalloped lace edging; true to size with a generous band.",
-              "All three run S–XL and use the same measurements above.",
+              "Lingerie & bodysuits — close to the body with stretch lace or mesh. Between sizes, size up if you have a long torso.",
+              "Bras — go by underband first, then cup. The band should sit level and snug on the loosest hook.",
+              "Panties — match your hip measurement. Between sizes, size up in lace, down in high-stretch fabrics.",
+              "Swimwear — cut to stay put in water; if you're between sizes, choose the larger for full coverage.",
+              "Costumes — often a closer, one-size-style fit. Check the product's own size chart before ordering.",
+              "Sizes vary by maker, so always check the size details on each product page too.",
             ]}
           />
         </Section>

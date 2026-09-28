@@ -18,15 +18,35 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { productQuery, productsQuery } from "@/lib/queries";
-import { SIGNATURE_COLLECTION, money } from "@/lib/shopify";
+import { SIGNATURE_COLLECTION, imageUrl, money } from "@/lib/shopify";
+import { SITE_URL, categoryForType } from "@/lib/categories";
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
 export const Route = createFileRoute("/product/$handle")({
-  head: ({ params }) => {
-    const readable = params.handle.replace(/-/g, " ");
-    const title = `${readable} | SnowGlo`;
-    const description = `${readable} — a curated SnowGlo piece with fit guidance, discreet delivery and secure checkout.`;
+  loader: async ({ context, params }) => {
+    try {
+      return await context.queryClient.ensureQueryData(productQuery(params.handle));
+    } catch {
+      return null;
+    }
+  },
+  head: ({ params, loaderData }) => {
+    const url = `${SITE_URL}/product/${params.handle}`;
+    const p = loaderData?.node;
+    if (!p) {
+      return {
+        meta: [{ title: "Piece unavailable | SnowGlo" }, { name: "robots", content: "noindex" }],
+      };
+    }
+    const title = `${p.title} | SnowGlo`;
+    const plain = p.description.replace(/\s+/g, " ").trim();
+    const description =
+      (plain ? plain.slice(0, 150) : `${p.title} from Jessica Snow's curated collection.`) +
+      " Discreet delivery, secure checkout.";
+    const img = p.images.edges[0]?.node.url;
+    const cat = categoryForType(p.productType);
+    const price = p.priceRange.minVariantPrice;
     return {
       meta: [
         { title },
@@ -34,7 +54,52 @@ export const Route = createFileRoute("/product/$handle")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(img
+          ? [
+              { property: "og:image", content: imageUrl(img, 1200) },
+              { name: "twitter:image", content: imageUrl(img, 1200) },
+            ]
+          : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.title,
+            description: plain || undefined,
+            image: p.images.edges.map((e) => e.node.url),
+            category: cat?.label,
+            brand: { "@type": "Brand", name: "SnowGlo" },
+            offers: {
+              "@type": "Offer",
+              url,
+              price: price.amount,
+              priceCurrency: price.currencyCode,
+              availability: p.variants.edges.some((v) => v.node.availableForSale)
+                ? "https://schema.org/InStock"
+                : "https://schema.org/OutOfStock",
+            },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Shop", item: `${SITE_URL}/signature` },
+              ...(cat
+                ? [{ "@type": "ListItem", position: 2, name: cat.label, item: `${SITE_URL}/signature?type=${cat.slug}` }]
+                : []),
+              { "@type": "ListItem", position: cat ? 3 : 2, name: p.title, item: url },
+            ],
+          }),
+        },
       ],
     };
   },
@@ -126,16 +191,33 @@ function ProductPage() {
     }
   }
 
-  const relatedProducts = (related.data ?? [])
-    .filter((r) => r.node.handle !== p.handle)
-    .slice(0, 4);
+  const category = categoryForType(p.productType);
+  const others = (related.data ?? []).filter((r) => r.node.handle !== p.handle);
+  const relatedProducts = [
+    ...others.filter((r) => r.node.productType === p.productType),
+    ...others.filter((r) => r.node.productType !== p.productType),
+  ].slice(0, 4);
 
   return (
     <Container className="py-8 pb-28 sm:py-12 md:pb-16">
       <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.2em] text-silver/50">
-        <Link to="/signature" className="hover:text-accent-gold">
-          The Collection
-        </Link>
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link to="/signature" className="hover:text-accent-gold">Shop</Link>
+          </li>
+          {category && (
+            <>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link to="/signature" search={{ type: category.slug }} className="hover:text-accent-gold">
+                  {category.label}
+                </Link>
+              </li>
+            </>
+          )}
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="truncate text-silver/70">{p.title}</li>
+        </ol>
       </nav>
 
 
@@ -235,8 +317,12 @@ function ProductPage() {
                 Fit &amp; care
               </AccordionTrigger>
               <AccordionContent className="text-sm leading-relaxed text-silver/70">
-                Between sizes? Size down in stretch styles, up in structured pieces. Hand
-                wash cool with a gentle detergent and lay flat to dry.
+                {category?.slug === "swimwear"
+                  ? "Rinse in cool fresh water after chlorine or salt, then dry flat in the shade. Between sizes? Choose the larger for full coverage."
+                  : category?.slug === "costumes"
+                    ? "Costumes are cut close to the body; check the measurements in our size guide. Spot clean or hand wash cool and dry flat."
+                    : "Between sizes? Size down in stretch styles, up in structured pieces. Hand wash cool with a gentle detergent and lay flat to dry."}{" "}
+                <Link to="/size-guide" className="underline hover:text-accent-gold">Size guide</Link>
               </AccordionContent>
             </AccordionItem>
           </Accordion>
