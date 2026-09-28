@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 
 import { useMember } from "@/lib/member";
 import { HELP_LINKS, MEMBER_LINKS, PRIMARY_LINKS } from "@/lib/nav";
+import { CATEGORIES } from "@/lib/categories";
 
 const itemClass =
   "flex min-h-12 items-center justify-between border-b border-bone/5 py-3 font-mono text-[12px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold focus-visible:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60";
@@ -127,9 +128,20 @@ export function MobileNav({
               to={l.to}
               onClick={onClose}
               className={itemClass}
-              activeProps={{ className: "text-accent-gold" }}
+              activeOptions={{ includeSearch: true }}
             >
-              {l.label}
+              Shop all
+            </Link>
+          ))}
+          {CATEGORIES.map((c) => (
+            <Link
+              key={c.slug}
+              to="/signature"
+              search={{ type: c.slug }}
+              onClick={onClose}
+              className={itemClass}
+            >
+              {c.label}
             </Link>
           ))}
 

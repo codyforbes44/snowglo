@@ -2,8 +2,8 @@
 
 /** Primary links, in priority order. `tablet` ones survive the condensed md layout. */
 export const PRIMARY_LINKS = [
-  { to: "/signature", label: "The Collection", tablet: true },
-  { to: "/about", label: "About", tablet: false },
+  { to: "/signature", label: "Shop", tablet: true },
+  { to: "/about", label: "Our Story", tablet: false },
   { to: "/contact", label: "Contact", tablet: false },
 ] as const;
 
