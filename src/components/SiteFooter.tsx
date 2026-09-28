@@ -1,4 +1,7 @@
+import { Link } from "@tanstack/react-router";
+
 import botifyLogo from "@/assets/botify-logo.png.asset.json";
+
 
 import { Container } from "@/components/Container";
 import { NewsletterForm } from "@/components/NewsletterForm";
