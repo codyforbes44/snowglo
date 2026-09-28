@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { CommunityStrip } from "@/components/CommunityStrip";
 import { Container } from "@/components/Container";
 import { ProductCard } from "@/components/ProductCard";
 import { productsQuery } from "@/lib/queries";
