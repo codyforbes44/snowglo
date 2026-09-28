@@ -121,7 +121,7 @@ function Index() {
                 Nothing here yet
               </p>
               <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-silver/60">
-                The signature pieces are being finished. Check back shortly.
+                New pieces are added all the time. Check back shortly.
               </p>
             </div>
           )}
@@ -129,12 +129,7 @@ function Index() {
           {!isLoading && !isError && products.length > 0 && (
             <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((p, i) => (
-                <div key={p.node.id}>
-                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.35em] text-silver/40">
-                    No. {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <ProductCard product={p} priority={i < 3} />
-                </div>
+                <ProductCard key={p.node.id} product={p} priority={i < 3} />
               ))}
             </div>
           )}
