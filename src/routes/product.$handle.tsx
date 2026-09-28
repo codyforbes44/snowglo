@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Container } from "@/components/Container";
@@ -24,6 +24,8 @@ import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
 export const Route = createFileRoute("/product/$handle")({
+  validateSearch: (s: Record<string, unknown>) =>
+    String(s["add"]) === "1" ? { add: "1" as const } : {},
   loader: async ({ context, params }) => {
     try {
       return await context.queryClient.ensureQueryData(productQuery(params.handle));
@@ -122,6 +124,9 @@ function ProductPage() {
   const addItem = useCartStore((s) => s.addItem);
   const busy = useCartStore((s) => s.isLoading);
   const openBag = useUiStore((s) => s.openBag);
+  const { add } = Route.useSearch();
+  const navigate = useNavigate();
+  const autoAdded = useRef(false);
 
   const p = data?.node;
   const variants = useMemo(
@@ -130,6 +135,33 @@ function ProductPage() {
   );
   const activeSelection = selection ?? defaultSelection(variants);
   const selected = findVariant(variants, activeSelection) ?? variants[0];
+
+  // Arriving from a stylist pick (?add=1) drops the piece straight into the bag.
+  useEffect(() => {
+    if (String(add) !== "1" || !p || !selected?.availableForSale || autoAdded.current) return;
+    autoAdded.current = true;
+    const variant = selected;
+    const product = data!;
+    addItem({
+      product,
+      variantId: variant.id,
+      variantTitle: variant.title,
+      price: variant.price,
+      quantity: 1,
+      selectedOptions: variant.selectedOptions,
+    })
+      .then(() => {
+        setAdded(true);
+        openBag();
+        toast.success("Added to your bag from your stylist picks.");
+      })
+      .catch(() => {
+        toast.error("Couldn't add that to your bag. Please try again.");
+      })
+      .finally(() => {
+        void navigate({ to: ".", search: {}, replace: true });
+      });
+  }, [add, p, selected, data, addItem, openBag, navigate]);
 
   const related = useQuery({
     ...productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query),

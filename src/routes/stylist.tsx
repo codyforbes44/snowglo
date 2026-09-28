@@ -97,7 +97,7 @@ function StylistPage() {
             <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {result.picks.map((p) => (
                 <li key={p.handle}>
-                  <Link to="/product/$handle" params={{ handle: p.handle }} className="group block">
+                  <Link to="/product/$handle" params={{ handle: p.handle }} search={{ add: "1" }} className="group block">
                     <div className="aspect-[3/4] overflow-hidden bg-muted">
                       {p.image && (
                         <img src={imageUrl(p.image, 640)} alt={p.title} loading="lazy"
