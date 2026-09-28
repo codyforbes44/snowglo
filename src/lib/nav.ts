@@ -3,6 +3,7 @@
 /** Primary desktop links, in purchase order. */
 export const PRIMARY_LINKS = [
   { to: "/signature", label: "Shop", tablet: true },
+  { to: "/stylist", label: "Stylist", tablet: true },
   { to: "/size-guide", label: "Size & fit", tablet: true },
   { to: "/about", label: "Our story", tablet: false },
 ] as const;
