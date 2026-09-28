@@ -223,8 +223,6 @@ function Index() {
         </Container>
       </section>
 
-      <CommunityStrip />
-
       <section className="pride-top border-t border-bone/10 py-12">
         <Container>
           <div className="grid gap-8 sm:grid-cols-3">
