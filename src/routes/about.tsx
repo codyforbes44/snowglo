@@ -20,7 +20,9 @@ export const Route = createFileRoute("/about")({
       { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://snowglo.me/about" },
     ],
+    links: [{ rel: "canonical", href: "https://snowglo.me/about" }],
   }),
   component: AboutPage,
 });

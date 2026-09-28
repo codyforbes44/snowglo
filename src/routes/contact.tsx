@@ -64,7 +64,9 @@ export const Route = createFileRoute("/contact")({
           })),
         }),
       },
+      { property: "og:url", content: "https://snowglo.me/contact" },
     ],
+    links: [{ rel: "canonical", href: "https://snowglo.me/contact" }],
   }),
   component: ContactPage,
 });

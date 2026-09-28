@@ -19,7 +19,9 @@ export const Route = createFileRoute("/returns")({
       { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://snowglo.me/returns" },
     ],
+    links: [{ rel: "canonical", href: "https://snowglo.me/returns" }],
   }),
   component: ReturnsPage,
 });
@@ -58,6 +60,7 @@ function ReturnsPage() {
           <Bullets
             items={[
               "Anything with the hygiene seal removed or broken.",
+              "Panties and swimwear bottoms without the protective liner in place.",
               "Worn, washed, scented or visibly used items.",
               "Sale or clearance pieces marked final sale.",
               "Items returned without a return request.",

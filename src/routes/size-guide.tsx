@@ -26,7 +26,9 @@ export const Route = createFileRoute("/size-guide")({
       { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://snowglo.me/size-guide" },
     ],
+    links: [{ rel: "canonical", href: "https://snowglo.me/size-guide" }],
   }),
   component: SizeGuidePage,
 });
