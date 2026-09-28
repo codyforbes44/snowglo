@@ -154,7 +154,9 @@ function ProductPage() {
         setAdded(true);
         openBag();
         toast.success("Added to your bag from your stylist picks.");
-      } catch {
+        console.log("[autoadd] success");
+      } catch (e) {
+        console.log("[autoadd] failed", e);
         toast.error("Couldn't add that to your bag. Please try again.");
       } finally {
         void navigate({ to: ".", search: {}, replace: true });
