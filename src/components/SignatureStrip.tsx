@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { ProductGrid } from "@/components/ProductGrid";
-import { productsQuery } from "@/lib/queries";
+import { productsQuery, sortProducts } from "@/lib/queries";
 import { SIGNATURE_COLLECTION } from "@/lib/shopify";
 
 /**
@@ -36,7 +36,8 @@ export function SignatureStrip({ className = "" }: { className?: string }) {
 
       <div className="mt-8">
         <ProductGrid
-          products={data?.slice(0, 3)}
+          products={data && sortProducts(data).slice(0, 3)}
+          columns={3}
           isLoading={isLoading}
           skeletonCount={3}
         />

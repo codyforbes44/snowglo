@@ -7,17 +7,19 @@ export function ProductGrid({
   isError,
   emptyMessage,
   skeletonCount = 8,
+  columns = 4,
 }: {
   products?: ShopifyProduct[] | undefined;
   isLoading?: boolean | undefined;
   isError?: boolean | undefined;
   emptyMessage?: string | undefined;
   skeletonCount?: number | undefined;
+  columns?: 3 | 4;
 }) {
-
+  const lg = columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+      <div className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 ${lg}`}>
         {Array.from({ length: skeletonCount }).map((_, i) => (
           <div key={i} className="flex flex-col gap-3">
             <div className="aspect-[3/4] w-full animate-pulse bg-bone/5" />
@@ -52,9 +54,9 @@ export function ProductGrid({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
+    <div className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-14 ${lg}`}>
       {products.map((p, i) => (
-        <ProductCard key={p.node.id} product={p} priority={i < 4} />
+        <ProductCard key={p.node.id} product={p} priority={i < columns} />
       ))}
     </div>
   );

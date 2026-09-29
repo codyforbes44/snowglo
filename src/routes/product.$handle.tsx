@@ -17,7 +17,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { productQuery, productsQuery } from "@/lib/queries";
+import { productQuery, productsQuery, sortProducts } from "@/lib/queries";
 import { SIGNATURE_COLLECTION, imageUrl, money } from "@/lib/shopify";
 import { SITE_URL, categoryForType } from "@/lib/categories";
 import { useCartStore } from "@/stores/cartStore";
@@ -225,10 +225,10 @@ function ProductPage() {
 
   const category = categoryForType(p.productType);
   const others = (related.data ?? []).filter((r) => r.node.handle !== p.handle);
-  const relatedProducts = [
+  const relatedProducts = sortProducts([
     ...others.filter((r) => r.node.productType === p.productType),
     ...others.filter((r) => r.node.productType !== p.productType),
-  ].slice(0, 4);
+  ]).slice(0, 4);
 
   return (
     <Container className="py-8 pb-28 sm:py-12 md:pb-16">
