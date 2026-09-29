@@ -2,8 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Container } from "@/components/Container";
-import { ProductCard } from "@/components/ProductCard";
-import { productsQuery } from "@/lib/queries";
+import { ProductGrid } from "@/components/ProductGrid";
+import { SortSelect } from "@/components/SortSelect";
+import { productsQuery, sortProducts, toSortKey } from "@/lib/queries";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { z } from "zod";
 import { SIGNATURE_COLLECTION, imageUrl } from "@/lib/shopify";
 import { CATEGORIES, SITE_URL } from "@/lib/categories";
 
@@ -13,6 +16,7 @@ const DESCRIPTION =
   "Shop Jessica Snow's curated intimate apparel — lingerie, bras, panties, swimwear and costumes — shipped in plain, unmarked packaging from Dallas, TX.";
 
 export const Route = createFileRoute("/")({
+  validateSearch: zodValidator(z.object({ sort: fallback(z.string().optional(), undefined) })),
   head: () => ({
     meta: [
       { title: "SnowGlo | Curated Lingerie & Intimate Apparel by Jessica Snow" },
@@ -49,14 +53,16 @@ function Index() {
     isLoading,
     isError,
   } = useQuery(productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query));
-  const all = signature ?? [];
+  const sort = toSortKey(Route.useSearch().sort);
+  const navigate = Route.useNavigate();
+  const all = sortProducts(signature ?? []);
   // A mix across categories: take products round-robin so the row isn't all one type.
   const products = (() => {
     const buckets = CATEGORIES.map((c) => all.filter((p) => p.node.productType === c.productType));
     const out: typeof all = [];
     for (let i = 0; out.length < 8 && buckets.some((b) => b[i]); i++)
       for (const b of buckets) { const item = b[i]; if (item && out.length < 8) out.push(item); }
-    return out;
+    return sortProducts(out, sort);
   })();
   const coverFor = (type: string) =>
     all.find((p) => p.node.productType === type)?.node.images.edges[0]?.node.url;
@@ -145,6 +151,7 @@ function Index() {
         className="pride-top border-t border-bone/10 bg-ink py-16 sm:py-24"
       >
         <Container>
+          <div className="flex flex-wrap items-center justify-between gap-4">
           <h2
             id="home-signature"
             className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold"
@@ -152,48 +159,21 @@ function Index() {
             <span className="pride-rule h-px w-8 shrink-0" aria-hidden="true" />
             New &amp; loved
           </h2>
+            <SortSelect
+              value={sort}
+              onChange={(v) =>
+                navigate({
+                  search: { sort: v === "featured" ? undefined : v },
+                  replace: true,
+                  resetScroll: false,
+                })
+              }
+            />
+          </div>
 
-          {isLoading && (
-            <div className="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 lg:grid-cols-4">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="flex flex-col gap-3">
-                  <div className="aspect-[3/4] w-full animate-pulse bg-bone/5" />
-                  <div className="h-3 w-3/4 animate-pulse bg-bone/5" />
-                  <div className="h-3 w-1/3 animate-pulse bg-bone/5" />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {isError && (
-            <div className="mt-10 border border-bone/10 px-6 py-16 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
-                The collection is unavailable
-              </p>
-              <p className="mx-auto mt-4 max-w-sm text-sm text-silver/60">
-                We couldn't load these pieces just now. Please refresh in a moment.
-              </p>
-            </div>
-          )}
-
-          {!isLoading && !isError && products.length === 0 && (
-            <div className="mt-10 border border-bone/10 px-6 py-16 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
-                Nothing here yet
-              </p>
-              <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-silver/60">
-                New pieces are added all the time. Check back shortly.
-              </p>
-            </div>
-          )}
-
-          {!isLoading && !isError && products.length > 0 && (
-            <div className="mt-10 grid gap-x-6 gap-y-14 grid-cols-2 lg:grid-cols-4">
-              {products.map((p, i) => (
-                <ProductCard key={p.node.id} product={p} priority={i < 2} />
-              ))}
-            </div>
-          )}
+          <div className="mt-10" aria-live="polite">
+            <ProductGrid products={products} isLoading={isLoading} isError={isError} skeletonCount={4} />
+          </div>
 
           <Link
             to="/signature"

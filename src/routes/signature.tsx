@@ -3,11 +3,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductGrid } from "@/components/ProductGrid";
+import { SortSelect } from "@/components/SortSelect";
 import { productsQuery } from "@/lib/queries";
 import { SIGNATURE_COLLECTION } from "@/lib/shopify";
-import { sortProducts, SORT_OPTIONS, type SortKey } from "@/lib/queries";
-import { CATEGORIES, CATEGORY_SLUGS, SITE_URL, categoryBySlug } from "@/lib/categories";
+import { sortProducts, toSortKey } from "@/lib/queries";
+import { CATEGORIES, SITE_URL, categoryBySlug } from "@/lib/categories";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 
 import heroImage from "@/assets/sig-hero.jpg";
@@ -16,12 +18,12 @@ const DESCRIPTION =
   "Shop Jessica Snow's curated intimate apparel — lingerie, bras, panties, swimwear and costumes, shipped in plain, unmarked packaging.";
 
 const searchSchema = z.object({
-  type: z.enum(CATEGORY_SLUGS).optional().catch(undefined),
-  sort: z.enum(["featured", "price-asc", "price-desc", "title"]).optional().catch(undefined),
+  type: fallback(z.string().optional(), undefined),
+  sort: fallback(z.string().optional(), undefined),
 });
 
 export const Route = createFileRoute("/signature")({
-  validateSearch: searchSchema,
+  validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
       { title: "Shop Lingerie, Bras, Swim & Costumes | SnowGlo" },
@@ -41,12 +43,15 @@ function SignaturePage() {
   const { data, isLoading, isError } = useQuery(
     productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query),
   );
-  const { type, sort } = Route.useSearch();
+  const { type, sort: rawSort } = Route.useSearch();
+  const sort = toSortKey(rawSort);
+  // Keep the default out of the URL so shared links stay clean.
+  const sortParam = sort === "featured" ? undefined : sort;
   const navigate = Route.useNavigate();
   const active = categoryBySlug(type);
   const products = sortProducts(
     (data ?? []).filter((p) => !active || p.node.productType === active.productType),
-    (sort ?? "featured") as SortKey,
+    sort,
   );
   const chip = (on: boolean) =>
     `inline-flex min-h-11 items-center border px-4 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors ${
@@ -89,14 +94,14 @@ function SignaturePage() {
 
           <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter by category">
-              <Link to="/signature" search={{ sort }} className={chip(!active)} aria-pressed={!active}>
+              <Link to="/signature" search={{ sort: sortParam }} className={chip(!active)} aria-pressed={!active}>
                 All
               </Link>
               {CATEGORIES.map((c) => (
                 <Link
                   key={c.slug}
                   to="/signature"
-                  search={{ type: c.slug, sort }}
+                  search={{ type: c.slug, sort: sortParam }}
                   className={`${chip(active?.slug === c.slug)} shrink-0`}
                   aria-pressed={active?.slug === c.slug}
                 >
@@ -104,63 +109,28 @@ function SignaturePage() {
                 </Link>
               ))}
             </div>
-            <label className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-silver/70">
-              Sort
-              <select
-                value={sort ?? "featured"}
-                onChange={(e) =>
-                  navigate({ search: (prev) => ({ ...prev, sort: e.target.value as SortKey }) })
-                }
-                className="min-h-11 border border-bone/20 bg-ink px-3 text-silver focus-visible:outline focus-visible:outline-accent-gold"
-              >
-                {SORT_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-            </label>
+            <SortSelect
+              value={sort}
+              onChange={(v) =>
+                navigate({
+                  search: (prev) => ({ ...prev, sort: v === "featured" ? undefined : v }),
+                  replace: true,
+                  resetScroll: false,
+                })
+              }
+            />
           </div>
 
-          {isLoading && (
-            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="flex flex-col gap-3">
-                  <div className="aspect-[3/4] w-full animate-pulse bg-bone/5" />
-                  <div className="h-3 w-3/4 animate-pulse bg-bone/5" />
-                  <div className="h-3 w-1/3 animate-pulse bg-bone/5" />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {isError && (
-            <div className="mt-10 border border-bone/10 px-6 py-16 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
-                The collection is unavailable
-              </p>
-              <p className="mx-auto mt-4 max-w-sm text-sm text-silver/60">
-                We couldn't load these pieces just now. Please refresh in a moment.
-              </p>
-            </div>
-          )}
-
-          {!isLoading && !isError && products.length === 0 && (
-            <div className="mt-10 border border-bone/10 px-6 py-16 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-silver">
-                Nothing here yet
-              </p>
-              <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-silver/60">
-                New pieces are added all the time. Check back shortly.
-              </p>
-            </div>
-          )}
-
-          {!isLoading && !isError && products.length > 0 && (
-            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
-              {products.map((p, i) => (
-                <ProductCard key={p.node.id} product={p} priority={i < 3} />
-              ))}
-            </div>
-          )}
+          <div className="mt-10" aria-live="polite">
+            <ProductGrid
+              products={products}
+              isLoading={isLoading}
+              isError={isError}
+              skeletonCount={6}
+              columns={3}
+              emptyMessage="Nothing in this category right now. New pieces are added all the time."
+            />
+          </div>
         </section>
 
         <section className="pride-top mt-20 border-t border-bone/10 pt-10">

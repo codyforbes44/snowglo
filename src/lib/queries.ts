@@ -26,7 +26,8 @@ export function productQuery(handle: string) {
   });
 }
 
-export type SortKey = "featured" | "price-asc" | "price-desc" | "title";
+export const SORT_KEYS = ["featured", "price-asc", "price-desc", "title"] as const;
+export type SortKey = (typeof SORT_KEYS)[number];
 
 export const SORT_OPTIONS: Array<{ value: SortKey; label: string }> = [
   { value: "featured", label: "Featured" },
@@ -35,19 +36,30 @@ export const SORT_OPTIONS: Array<{ value: SortKey; label: string }> = [
   { value: "title", label: "A – Z" },
 ];
 
-const price = (p: ShopifyProduct) =>
-  parseFloat(p.node.priceRange.minVariantPrice.amount);
+/** Normalise any URL value to a known sort key (unknown → featured). */
+export function toSortKey(v: unknown): SortKey {
+  return (SORT_KEYS as readonly string[]).includes(String(v)) ? (v as SortKey) : "featured";
+}
 
-export function sortProducts(products: ShopifyProduct[], sort: SortKey) {
-  const list = [...products];
-  switch (sort) {
-    case "price-asc":
-      return list.sort((a, b) => price(a) - price(b));
-    case "price-desc":
-      return list.sort((a, b) => price(b) - price(a));
-    case "title":
-      return list.sort((a, b) => a.node.title.localeCompare(b.node.title));
-    default:
-      return list;
-  }
+const price = (p: ShopifyProduct) =>
+  parseFloat(p.node.priceRange.minVariantPrice.amount) || 0;
+
+const inStock = (p: ShopifyProduct) =>
+  p.node.variants.edges.some((v) => v.node.availableForSale);
+
+/**
+ * Stable sort. Sold-out pieces always sink to the end so shoppers see
+ * buyable items first; ties keep the store's featured order.
+ */
+export function sortProducts(products: ShopifyProduct[], sort: SortKey = "featured") {
+  const cmp: Record<SortKey, (a: ShopifyProduct, b: ShopifyProduct) => number> = {
+    featured: () => 0,
+    "price-asc": (a, b) => price(a) - price(b),
+    "price-desc": (a, b) => price(b) - price(a),
+    title: (a, b) => a.node.title.localeCompare(b.node.title, "en", { sensitivity: "base" }),
+  };
+  return products
+    .map((p, i) => ({ p, i, s: inStock(p) ? 0 : 1 }))
+    .sort((a, b) => a.s - b.s || cmp[sort](a.p, b.p) || a.i - b.i)
+    .map((x) => x.p);
 }
