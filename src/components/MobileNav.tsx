@@ -133,6 +133,14 @@ export function MobileNav({
               {c.label}
             </Link>
           ))}
+          <Link
+            to="/stylist"
+            onClick={onClose}
+            className={itemClass}
+            activeProps={{ className: "text-accent-gold" }}
+          >
+            Personal stylist
+          </Link>
 
           <p className={groupLabel}>Account</p>
           {mounted && userId ? (
@@ -187,7 +195,7 @@ export function MobileNav({
 
         <div className="border-t border-bone/10 px-6 py-5">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver/40">
-            SNOWGLO — Dallas, TX
+            SNOWGLO — Los Angeles, CA
           </p>
           <p className="mt-2 text-[11px] leading-relaxed text-silver/40">
             Everyone is welcome here.
