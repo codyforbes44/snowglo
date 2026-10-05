@@ -55,6 +55,7 @@ const inStock = (p: ShopifyProduct) =>
 export function sortProducts(products: ShopifyProduct[], sort: SortKey = "featured") {
   const cmp: Record<SortKey, (a: ShopifyProduct, b: ShopifyProduct) => number> = {
     featured: () => 0,
+    newest: (a, b) => Date.parse(b.node.createdAt) - Date.parse(a.node.createdAt),
     "price-asc": (a, b) => price(a) - price(b),
     "price-desc": (a, b) => price(b) - price(a),
     title: (a, b) => a.node.title.localeCompare(b.node.title, "en", { sensitivity: "base" }),
