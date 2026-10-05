@@ -26,11 +26,12 @@ export function productQuery(handle: string) {
   });
 }
 
-export const SORT_KEYS = ["featured", "price-asc", "price-desc", "title"] as const;
+export const SORT_KEYS = ["featured", "newest", "price-asc", "price-desc", "title"] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
 export const SORT_OPTIONS: Array<{ value: SortKey; label: string }> = [
   { value: "featured", label: "Featured" },
+  { value: "newest", label: "Newest" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
   { value: "title", label: "A – Z" },
