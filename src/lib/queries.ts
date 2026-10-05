@@ -26,11 +26,12 @@ export function productQuery(handle: string) {
   });
 }
 
-export const SORT_KEYS = ["featured", "price-asc", "price-desc", "title"] as const;
+export const SORT_KEYS = ["featured", "newest", "price-asc", "price-desc", "title"] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
 export const SORT_OPTIONS: Array<{ value: SortKey; label: string }> = [
   { value: "featured", label: "Featured" },
+  { value: "newest", label: "Newest" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
   { value: "title", label: "A – Z" },
@@ -54,6 +55,7 @@ const inStock = (p: ShopifyProduct) =>
 export function sortProducts(products: ShopifyProduct[], sort: SortKey = "featured") {
   const cmp: Record<SortKey, (a: ShopifyProduct, b: ShopifyProduct) => number> = {
     featured: () => 0,
+    newest: (a, b) => Date.parse(b.node.createdAt) - Date.parse(a.node.createdAt),
     "price-asc": (a, b) => price(a) - price(b),
     "price-desc": (a, b) => price(b) - price(a),
     title: (a, b) => a.node.title.localeCompare(b.node.title, "en", { sensitivity: "base" }),

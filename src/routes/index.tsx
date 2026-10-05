@@ -53,9 +53,11 @@ function Index() {
     isLoading,
     isError,
   } = useQuery(productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query));
-  const sort = toSortKey(Route.useSearch().sort);
+  const rawSort = Route.useSearch().sort;
+  // "New & loved" defaults to newest inventory first; shoppers can switch.
+  const sort = rawSort ? toSortKey(rawSort) : "newest";
   const navigate = Route.useNavigate();
-  const all = sortProducts(signature ?? []);
+  const all = sortProducts(signature ?? [], "newest");
   // A mix across categories: take products round-robin so the row isn't all one type.
   const products = (() => {
     const buckets = CATEGORIES.map((c) => all.filter((p) => p.node.productType === c.productType));
@@ -163,7 +165,7 @@ function Index() {
               value={sort}
               onChange={(v) =>
                 navigate({
-                  search: { sort: v === "featured" ? undefined : v },
+                  search: { sort: v === "newest" ? undefined : v },
                   replace: true,
                   resetScroll: false,
                 })

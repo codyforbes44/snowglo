@@ -12,6 +12,7 @@ export interface ShopifyProduct {
     title: string;
     description: string;
     handle: string;
+    createdAt: string;
     productType: string;
     tags: string[];
     priceRange: { minVariantPrice: { amount: string; currencyCode: string } };
@@ -36,6 +37,7 @@ const PRODUCT_FIELDS = `
   title
   description
   handle
+  createdAt
   productType
   tags
   priceRange { minVariantPrice { amount currencyCode } }
