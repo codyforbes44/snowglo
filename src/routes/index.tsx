@@ -165,7 +165,7 @@ function Index() {
               value={sort}
               onChange={(v) =>
                 navigate({
-                  search: { sort: v === "featured" ? undefined : v },
+                  search: { sort: v === "newest" ? undefined : v },
                   replace: true,
                   resetScroll: false,
                 })
