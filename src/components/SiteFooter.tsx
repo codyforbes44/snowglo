@@ -50,6 +50,7 @@ export function SiteFooter() {
               <span className="text-silver/40">SnowGlo</span>
               <Link to="/about" className="pride-underline hover:text-accent-gold">Our story</Link>
               <Link to="/community" className="pride-underline hover:text-accent-gold">Cuddle House</Link>
+              <Link to="/careers" className="pride-underline hover:text-accent-gold">Careers</Link>
               <Link to="/privacy" className="pride-underline hover:text-accent-gold">Privacy</Link>
               <Link to="/terms" className="pride-underline hover:text-accent-gold">Terms</Link>
             </div>
