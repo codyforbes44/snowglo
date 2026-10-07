@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SITE_URL } from "@/lib/categories";
 import { SIGNATURE_COLLECTION, fetchProducts } from "@/lib/shopify";
 
-const STATIC = ["", "/signature", "/stylist", "/about", "/community", "/contact", "/careers", "/size-guide", "/shipping", "/returns", "/privacy", "/terms"];
+const STATIC = ["", "/signature", "/stylist", "/about", "/community", "/contact", "/careers", "/donate", "/size-guide", "/shipping", "/returns", "/privacy", "/terms"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

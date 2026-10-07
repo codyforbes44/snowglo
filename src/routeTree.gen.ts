@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DonateRouteImport } from './routes/donate'
 import { Route as MemberRouteImport } from './routes/member'
 import { Route as MyPostsRouteImport } from './routes/my-posts'
 import { Route as OrderReceivedRouteImport } from './routes/order-received'
@@ -65,6 +66,11 @@ const CommunityRoute = CommunityRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MemberRoute = MemberRouteImport.update({
@@ -157,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/careers': typeof CareersRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/member': typeof MemberRoute
   '/my-posts': typeof MyPostsRoute
   '/order-received': typeof OrderReceivedRoute
@@ -181,6 +188,7 @@ export interface FileRoutesByTo {
   '/careers': typeof CareersRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/member': typeof MemberRoute
   '/my-posts': typeof MyPostsRoute
   '/order-received': typeof OrderReceivedRoute
@@ -207,6 +215,7 @@ export interface FileRoutesById {
   '/careers': typeof CareersRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
   '/member': typeof MemberRoute
   '/my-posts': typeof MyPostsRoute
   '/order-received': typeof OrderReceivedRoute
@@ -233,6 +242,7 @@ export interface FileRouteTypes {
     | '/careers'
     | '/community'
     | '/contact'
+    | '/donate'
     | '/member'
     | '/my-posts'
     | '/order-received'
@@ -257,6 +267,7 @@ export interface FileRouteTypes {
     | '/careers'
     | '/community'
     | '/contact'
+    | '/donate'
     | '/member'
     | '/my-posts'
     | '/order-received'
@@ -282,6 +293,7 @@ export interface FileRouteTypes {
     | '/careers'
     | '/community'
     | '/contact'
+    | '/donate'
     | '/member'
     | '/my-posts'
     | '/order-received'
@@ -308,6 +320,7 @@ export interface RootRouteChildren {
   CareersRoute: typeof CareersRoute
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
+  DonateRoute: typeof DonateRoute
   MemberRoute: typeof MemberRoute
   MyPostsRoute: typeof MyPostsRoute
   OrderReceivedRoute: typeof OrderReceivedRoute
@@ -374,6 +387,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/member': {
@@ -510,6 +530,7 @@ const rootRouteChildren: RootRouteChildren = {
   CareersRoute: CareersRoute,
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
+  DonateRoute: DonateRoute,
   MemberRoute: MemberRoute,
   MyPostsRoute: MyPostsRoute,
   OrderReceivedRoute: OrderReceivedRoute,

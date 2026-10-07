@@ -51,6 +51,7 @@ export function SiteFooter() {
               <Link to="/about" className="pride-underline hover:text-accent-gold">Our story</Link>
               <Link to="/community" className="pride-underline hover:text-accent-gold">Cuddle House</Link>
               <Link to="/careers" className="pride-underline hover:text-accent-gold">Careers</Link>
+              <Link to="/donate" className="pride-underline hover:text-accent-gold">Donate</Link>
               <Link to="/privacy" className="pride-underline hover:text-accent-gold">Privacy</Link>
               <Link to="/terms" className="pride-underline hover:text-accent-gold">Terms</Link>
             </div>
