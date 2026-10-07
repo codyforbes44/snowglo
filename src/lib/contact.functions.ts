@@ -71,6 +71,68 @@ export const submitContactMessage = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
+const applicationSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(255),
+  handle: z.string().trim().min(1).max(120),
+  link: z.string().trim().url().max(500).optional().or(z.literal("")),
+  message: z.string().trim().min(1).max(2000),
+});
+
+export const submitJobApplication = createServerFn({ method: "POST" })
+  .validator((input: unknown) => applicationSchema.parse(input))
+  .handler(async ({ data }) => {
+    const supabase = serverClient();
+
+    const body = [
+      `Handle: ${data.handle}`,
+      data.link ? `Profile link: ${data.link}` : null,
+      "",
+      data.message,
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+
+    const { error } = await supabase.from("contact_messages").insert({
+      name: data.name,
+      email: data.email,
+      subject: "DM Setter application",
+      message: body,
+    });
+
+    if (error) throw new Error("Could not save your application");
+
+    const id = crypto.randomUUID();
+    const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+
+    // Notify Jessica and acknowledge the applicant. The application is already
+    // saved, so a slow or failing send must never block the confirmation.
+    await withTimeout(
+      Promise.allSettled([
+        sendTemplateEmail("contact-notification", "jessica@snowglo.me", {
+          templateData: {
+            name: data.name,
+            subject: "DM Setter application",
+            message: body,
+          },
+          idempotencyKey: `dm-setter-notification-${id}`,
+          replyTo: data.email,
+        }),
+        sendTemplateEmail("contact-confirmation", data.email, {
+          templateData: {
+            name: data.name,
+            subject: "Your DM Setter application",
+            message:
+              "Thanks for applying for the DM Setter role at SnowGlo. The team reads every application and will reply within a few business days.",
+          },
+          idempotencyKey: `dm-setter-confirmation-${id}`,
+        }),
+      ]),
+    );
+
+    return { ok: true as const };
+  });
+
 export const subscribeToNewsletter = createServerFn({ method: "POST" })
   .validator((input: unknown) => emailSchema.parse(input))
   .handler(async ({ data }) => {
