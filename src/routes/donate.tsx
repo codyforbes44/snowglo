@@ -51,6 +51,11 @@ function DonatePage() {
   const handleDonate = () => {
     if (donating) return;
     setDonating(true);
+    try {
+      localStorage.setItem("snowglo-last-donation", selected.label.replace("$", ""));
+    } catch {
+      /* storage unavailable */
+    }
     // Fallback: redirect even if the iframe load event never fires.
     timerRef.current = setTimeout(goToCheckout, 2500);
     if (iframeRef.current) {
