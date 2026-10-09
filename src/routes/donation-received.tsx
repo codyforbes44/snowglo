@@ -10,7 +10,7 @@ const VALID = ["5", "10", "25", "50", "100"];
 
 export const Route = createFileRoute("/donation-received")({
   validateSearch: (s: Record<string, unknown>) => {
-    const a = s.amount == null ? undefined : String(s.amount);
+    const a = s["amount"] == null ? undefined : String(s["amount"]);
     return { amount: a && VALID.includes(a) ? a : undefined };
   },
   head: () => ({
