@@ -69,6 +69,10 @@ function DonatePage() {
       /* storage unavailable */
     }
 
+    // Open the tab synchronously so popup blockers treat it as a user gesture;
+    // we navigate it to checkout once the cart is created.
+    const checkoutTab = window.open("", "_blank");
+
     try {
       const data = await storefrontApiRequest(DONATION_CART_CREATE, {
         input: {
@@ -87,6 +91,7 @@ function DonatePage() {
 
       if (userErrors.length > 0 || !checkoutUrl) {
         console.error("Donation cart creation failed:", userErrors);
+        checkoutTab?.close();
         toast.error("We couldn't start checkout", {
           description: "Please try again in a moment.",
         });
@@ -94,10 +99,15 @@ function DonatePage() {
         return;
       }
 
-      window.open(formatCheckoutUrl(checkoutUrl), "_blank");
+      if (checkoutTab) {
+        checkoutTab.location.href = formatCheckoutUrl(checkoutUrl);
+      } else {
+        window.open(formatCheckoutUrl(checkoutUrl), "_blank");
+      }
       setDonating(false);
     } catch (error) {
       console.error("Donation failed:", error);
+      checkoutTab?.close();
       toast.error("We couldn't start checkout", {
         description: "Please try again in a moment.",
       });
