@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
-import { Heart } from "lucide-react";
+import { useState } from "react";
+import { Heart, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Container, PageHeading } from "@/components/Container";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const SHOP = "https://shopbotify.myshopify.com";
+import { storefrontApiRequest } from "@/lib/shopify";
 
 const AMOUNTS = [
   { label: "$5", variantId: "60167662240030" },
@@ -15,6 +15,25 @@ const AMOUNTS = [
   { label: "$50", variantId: "60167662338334" },
   { label: "$100", variantId: "60167662371102" },
 ] as const;
+
+const DONATION_CART_CREATE = `
+  mutation cartCreate($input: CartInput!) {
+    cartCreate(input: $input) {
+      cart { id checkoutUrl }
+      userErrors { field message }
+    }
+  }
+`;
+
+function formatCheckoutUrl(checkoutUrl: string): string {
+  try {
+    const url = new URL(checkoutUrl);
+    url.searchParams.set("channel", "online_store");
+    return url.toString();
+  } catch {
+    return checkoutUrl;
+  }
+}
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
@@ -40,15 +59,8 @@ export const Route = createFileRoute("/donate")({
 function DonatePage() {
   const [selected, setSelected] = useState<(typeof AMOUNTS)[number]>(AMOUNTS[2]); // $25
   const [donating, setDonating] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const goToCheckout = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    window.top!.location.href = `${SHOP}/checkout`;
-  };
-
-  const handleDonate = () => {
+  const handleDonate = async () => {
     if (donating) return;
     setDonating(true);
     try {
@@ -56,10 +68,50 @@ function DonatePage() {
     } catch {
       /* storage unavailable */
     }
-    // Fallback: redirect even if the iframe load event never fires.
-    timerRef.current = setTimeout(goToCheckout, 2500);
-    if (iframeRef.current) {
-      iframeRef.current.src = `${SHOP}/cart/add?id=${selected.variantId}&quantity=1`;
+
+    // Open the tab synchronously so popup blockers treat it as a user gesture;
+    // we navigate it to checkout once the cart is created.
+    const checkoutTab = window.open("", "_blank");
+
+    try {
+      const data = await storefrontApiRequest(DONATION_CART_CREATE, {
+        input: {
+          lines: [
+            {
+              quantity: 1,
+              merchandiseId: `gid://shopify/ProductVariant/${selected.variantId}`,
+            },
+          ],
+        },
+      });
+
+      const userErrors: Array<{ message: string }> =
+        data?.data?.cartCreate?.userErrors ?? [];
+      const checkoutUrl: string | undefined = data?.data?.cartCreate?.cart?.checkoutUrl;
+
+      if (userErrors.length > 0 || !checkoutUrl) {
+        console.error("Donation cart creation failed:", userErrors);
+        checkoutTab?.close();
+        toast.error("We couldn't start checkout", {
+          description: "Please try again in a moment.",
+        });
+        setDonating(false);
+        return;
+      }
+
+      if (checkoutTab) {
+        checkoutTab.location.href = formatCheckoutUrl(checkoutUrl);
+      } else {
+        window.open(formatCheckoutUrl(checkoutUrl), "_blank");
+      }
+      setDonating(false);
+    } catch (error) {
+      console.error("Donation failed:", error);
+      checkoutTab?.close();
+      toast.error("We couldn't start checkout", {
+        description: "Please try again in a moment.",
+      });
+      setDonating(false);
     }
   };
 
@@ -100,23 +152,23 @@ function DonatePage() {
           size="lg"
           className="mt-8 w-full min-h-12 bg-bone font-mono text-[12px] uppercase tracking-[0.2em] text-ink hover:bg-bone/90 sm:w-auto sm:px-12"
         >
-          <Heart className="mr-2 h-4 w-4" aria-hidden="true" />
-          {donating ? "Taking you to checkout…" : `Donate ${selected.label}`}
+          {donating ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+              Taking you to checkout…
+            </>
+          ) : (
+            <>
+              <Heart className="mr-2 h-4 w-4" aria-hidden="true" />
+              Donate {selected.label}
+            </>
+          )}
         </Button>
 
         <p className="mt-4 text-xs leading-relaxed text-silver/60">
           You'll be taken to our secure Shopify checkout to complete your donation.
         </p>
       </div>
-
-      <iframe
-        ref={iframeRef}
-        title="Donation cart"
-        onLoad={donating ? goToCheckout : undefined}
-        className="hidden"
-        aria-hidden="true"
-        tabIndex={-1}
-      />
     </Container>
   );
 }
