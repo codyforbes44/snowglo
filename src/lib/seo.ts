@@ -16,6 +16,30 @@ const BOILERPLATE_MARKERS = [
   "Contact customer service",
 ];
 
+const LEADING_SECTION_LABEL =
+  /^(?:overview|product\s+information|product\s+details|description|details|features?|specifications?|highlights(?:\s+undefined)?)\s*:?[ \t]*/i;
+const LEADING_SHIP_TO =
+  /^ship\s*to\s*:\s*.*?(?=(?:overview|product\s+information|product\s+details|description|details|features?|specifications?|highlights)\b)/i;
+
+function stripLeadingSupplierLabels(text: string): string {
+  let cleaned = text.trim();
+  let previous = "";
+  while (cleaned !== previous) {
+    previous = cleaned;
+    cleaned = cleaned
+      .replace(LEADING_SECTION_LABEL, "")
+      .replace(/^available[ \t]*/i, "")
+      .replace(LEADING_SHIP_TO, "")
+      .trimStart();
+  }
+  return cleaned;
+}
+
+function looksLikeSpecSheet(text: string): boolean {
+  const lead = text.slice(0, 155);
+  return (lead.match(/(?:^|\s)[A-Za-z][A-Za-z /&-]{0,30}:\s*\S+/g)?.length ?? 0) >= 2;
+}
+
 function decodeEntities(text: string): string {
   const named: Record<string, string> = {
     amp: "&",
@@ -45,7 +69,8 @@ export function cleanProductDescription(description: string): string {
   const withLineBreaks = description
     .replace(/<\s*br\s*\/?\s*>/gi, "\n")
     .replace(/<\s*\/\s*(?:p|div|li|h[1-6]|tr)\s*>/gi, "\n");
-  let text = decodeEntities(withLineBreaks.replace(/<[^>]*>/g, " "));
+  let text = decodeEntities(withLineBreaks.replace(/<[^>]*>/g, " "))
+    .replace(/\s*\d+\.(?=[A-Z])/g, "\n");
 
   // Suppliers often place several fragments on one line. Give each marker a
   // fresh line so the line filter below removes only the boilerplate fragment.
@@ -53,17 +78,19 @@ export function cleanProductDescription(description: string): string {
     text = text.replace(new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), `\n${marker}`);
   }
 
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.replace(/\s+/g, " ").trim())
-    .filter((line) => {
-      if (!line) return false;
-      return !/^(?:fabric type|closure type|product image|packing list|asian size|please allow\s*1\s*[-–]\s*3\s*cm error|size\s*-?\s*chart|contact\s+(?:customer\s+service|us)|customer\s+service)\b/i.test(line);
-    })
-    .map((line) => line.replace(/^\d+[.)]\s+/, ""))
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return stripLeadingSupplierLabels(
+    text
+      .split(/\r?\n/)
+      .map((line) => line.replace(/\s+/g, " ").trim())
+      .filter((line) => {
+        if (!line) return false;
+        return !/^(?:fabric type|closure type|product image|packing list|asian size|please allow\s*1\s*[-–]\s*3\s*cm error|size\s*-?\s*chart|contact\s+(?:customer\s+service|us)|customer\s+service)\b/i.test(line);
+      })
+      .map((line) => line.replace(/^\d+[.)]\s*/, ""))
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
 }
 
 function truncateAtWord(text: string, maxLength: number): string {
@@ -94,6 +121,12 @@ const DELIVERY_NOTE = " Discreet delivery, secure checkout.";
 export function productMetaDescription(product: ProductSeoFields): string {
   const suppliedSeo = product.seo?.description?.replace(/\s+/g, " ").trim();
   const fallback = `${product.title} from Jessica Snow's curated collection.`;
-  const base = suppliedSeo || summarizeProductText(cleanProductDescription(product.description)) || fallback;
-  return base.length + DELIVERY_NOTE.length <= 160 ? `${base}${DELIVERY_NOTE}` : base;
+  const cleaned = cleanProductDescription(product.description);
+  const base = suppliedSeo ||
+    (looksLikeSpecSheet(cleaned) ? "" : summarizeProductText(cleaned)) ||
+    fallback;
+  const punctuatedBase = /[.!?…]$/.test(base) ? base : `${base}.`;
+  return punctuatedBase.length + DELIVERY_NOTE.length <= 160
+    ? `${punctuatedBase}${DELIVERY_NOTE}`
+    : base;
 }

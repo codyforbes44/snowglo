@@ -1,10 +1,16 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Container } from "@/components/Container";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SortSelect } from "@/components/SortSelect";
-import { productsQuery, sortProducts, toSortKey } from "@/lib/queries";
+import {
+  categoryDirectoryQuery,
+  collectionProductsQuery,
+  productsQuery,
+  sortProducts,
+  toSortKey,
+} from "@/lib/queries";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { imageUrl } from "@/lib/shopify";
@@ -53,6 +59,21 @@ function Index() {
     isLoading,
     isError,
   } = useQuery(productsQuery());
+  const directory = useQuery({
+    ...categoryDirectoryQuery(signature ?? []),
+    enabled: signature !== undefined,
+  });
+  const categoryCollections = useQueries({
+    queries: NAV_CATEGORIES.map((category) => {
+      const handle = directory.data?.find(
+        (entry) => entry.category.slug === category.slug,
+      )?.collectionHandle ?? null;
+      return {
+        ...collectionProductsQuery(handle ?? ""),
+        enabled: handle !== null,
+      };
+    }),
+  });
   const rawSort = Route.useSearch().sort;
   // "New & loved" defaults to newest inventory first; shoppers can switch.
   const sort = rawSort ? toSortKey(rawSort) : "newest";
@@ -112,9 +133,14 @@ function Index() {
             Shop by category
           </h2>
           <ul className="-mx-4 mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-            {NAV_CATEGORIES.map((c) => {
-              const categoryProducts = productsForCategoryType(all, c);
-              const cover = categoryProducts[0]?.node.images.edges[0]?.node.url;
+            {NAV_CATEGORIES.map((c, index) => {
+              const resolved = directory.data?.find((entry) => entry.category.slug === c.slug);
+              if (!resolved) return null;
+              const categoryProducts = resolved.collectionHandle
+                ? categoryCollections[index]?.data
+                : resolved.products;
+              if (!categoryProducts || categoryProducts.length === 0) return null;
+              const cover = sortProducts(categoryProducts, "newest")[0]?.node.images.edges[0]?.node.url;
               const n = categoryProducts.length;
               return (
                 <li key={c.slug} className="w-40 shrink-0 snap-start sm:w-auto">

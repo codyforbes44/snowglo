@@ -23,6 +23,44 @@ describe("productMetaDescription", () => {
     expect(cleaned).toBe("Soft floral lace with adjustable straps. Designed for an easy, close fit.");
   });
 
+  it("strips chained supplier headings, availability and shipping fragments", () => {
+    expect(productMetaDescription({
+      title: "Home Accent",
+      description: "Highlights undefined Specification Available Ship to:United States Details Elevate your home with timeless style.",
+      seo: { title: null, description: null },
+    })).toBe("Elevate your home with timeless style. Discreet delivery, secure checkout.");
+  });
+
+  it("uses the curated fallback when the lead is a spec sheet", () => {
+    expect(productMetaDescription({
+      title: "Geometric Necklace",
+      description: "Product information: Material: alloy Style: Women's Modeling: geometric",
+      seo: { title: null, description: null },
+    })).toBe("Geometric Necklace from Jessica Snow's curated collection. Discreet delivery, secure checkout.");
+  });
+
+  it("removes an Overview label and punctuates the delivery note", () => {
+    expect(productMetaDescription({
+      title: "Everyday Set",
+      description: "Overview: Unique design",
+      seo: { title: null, description: null },
+    })).toBe("Unique design. Discreet delivery, secure checkout.");
+  });
+
+  it("adds a period before the delivery note when product copy has none", () => {
+    expect(productMetaDescription({
+      title: "Football Heart Baseball Cap",
+      description: "Football Gifts For Women Men Football Heart Baseball Cap",
+      seo: { title: null, description: null },
+    })).toBe("Football Gifts For Women Men Football Heart Baseball Cap. Discreet delivery, secure checkout.");
+  });
+
+  it("splits inline numbered items before removing marker lines", () => {
+    expect(cleanProductDescription(
+      "Loving 1.Size chart: see below 2.Proud Football Dad Design: soft cotton for game day.",
+    )).toBe("Loving Proud Football Dad Design: soft cotton for game day.");
+  });
+
   it("never cuts the first long sentence mid-word", () => {
     const description = productMetaDescription({
       title: "Silk Robe",
