@@ -13,8 +13,10 @@ export interface ShopifyProduct {
     description: string;
     handle: string;
     createdAt: string;
+    updatedAt: string;
     productType: string;
     tags: string[];
+    seo: { title: string | null; description: string | null };
     priceRange: { minVariantPrice: { amount: string; currencyCode: string } };
     images: { edges: Array<{ node: { url: string; altText: string | null } }> };
     variants: {
@@ -38,8 +40,10 @@ const PRODUCT_FIELDS = `
   description
   handle
   createdAt
+  updatedAt
   productType
   tags
+  seo { title description }
   priceRange { minVariantPrice { amount currencyCode } }
   images(first: 5) { edges { node { url altText } } }
   variants(first: 20) {
@@ -56,17 +60,29 @@ const PRODUCT_FIELDS = `
   options { name values }
 `;
 
-export const STOREFRONT_QUERY = `
-  query GetProducts($first: Int!, $query: String) {
-    products(first: $first, query: $query) {
+export const PRODUCT_BY_HANDLE_QUERY = `
+  query GetProduct($handle: String!) {
+    product(handle: $handle) { ${PRODUCT_FIELDS} }
+  }
+`;
+
+const ALL_PRODUCTS_QUERY = `
+  query GetAllProducts($cursor: String) {
+    products(first: 100, after: $cursor) {
+      pageInfo { hasNextPage endCursor }
       edges { node { ${PRODUCT_FIELDS} } }
     }
   }
 `;
 
-export const PRODUCT_BY_HANDLE_QUERY = `
-  query GetProduct($handle: String!) {
-    product(handle: $handle) { ${PRODUCT_FIELDS} }
+const COLLECTION_PRODUCTS_QUERY = `
+  query GetCollectionProducts($handle: String!, $cursor: String) {
+    collection(handle: $handle) {
+      products(first: 100, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        edges { node { ${PRODUCT_FIELDS} } }
+      }
+    }
   }
 `;
 
@@ -99,32 +115,113 @@ export async function storefrontApiRequest(query: string, variables: unknown = {
   return data;
 }
 
-export async function fetchProducts(query?: string): Promise<ShopifyProduct[]> {
-  const data = await storefrontApiRequest(STOREFRONT_QUERY, {
-    first: 50,
-    query: query ?? null,
+type ProductPage = {
+  pageInfo: { hasNextPage: boolean; endCursor: string | null };
+  edges: ShopifyProduct[];
+};
+
+async function collectProductPages(
+  getPage: (cursor: string | null) => Promise<ProductPage | undefined>,
+): Promise<ShopifyProduct[]> {
+  const products: ShopifyProduct[] = [];
+  const seenCursors = new Set<string>();
+  let cursor: string | null = null;
+
+  do {
+    const page = await getPage(cursor);
+    if (!page) throw new Error("Shopify returned an incomplete product page.");
+    products.push(...page.edges);
+
+    const nextCursor = page.pageInfo.endCursor;
+    if (page.pageInfo.hasNextPage) {
+      if (!nextCursor || seenCursors.has(nextCursor)) {
+        throw new Error("Shopify returned an invalid product pagination cursor.");
+      }
+      seenCursors.add(nextCursor);
+    }
+    cursor = page.pageInfo.hasNextPage ? nextCursor : null;
+  } while (cursor);
+
+  return products;
+}
+
+/** Fetch the complete live catalog, 100 products per Storefront API request. */
+export async function fetchAllProducts(): Promise<ShopifyProduct[]> {
+  return collectProductPages(async (cursor) => {
+    const data = await storefrontApiRequest(ALL_PRODUCTS_QUERY, { cursor });
+    return data?.data?.products as ProductPage | undefined;
   });
-  return data?.data?.products?.edges ?? [];
+}
+
+/** Fetch every product in one Shopify collection, or an empty list if it does not exist. */
+export async function fetchCollectionProducts(handle: string): Promise<ShopifyProduct[]> {
+  let collectionMissing = false;
+  const products = await collectProductPages(async (cursor) => {
+    const data = await storefrontApiRequest(COLLECTION_PRODUCTS_QUERY, { handle, cursor });
+    const collection = data?.data?.collection;
+    if (!collection) {
+      collectionMissing = true;
+      return {
+        pageInfo: { hasNextPage: false, endCursor: null },
+        edges: [],
+      } satisfies ProductPage;
+    }
+    return collection.products as ProductPage | undefined;
+  });
+  return collectionMissing ? [] : products;
+}
+
+/**
+ * Lightweight collection lookup used to choose category chips without downloading
+ * every collection just to discover whether it is empty.
+ */
+export async function fetchCollectionAvailability(
+  handles: readonly string[],
+): Promise<Record<string, boolean>> {
+  const uniqueHandles = [...new Set(handles)];
+  if (uniqueHandles.length === 0) return {};
+
+  const declarations = uniqueHandles.map((_, i) => `$handle${i}: String!`).join(", ");
+  const aliases = uniqueHandles
+    .map(
+      (_, i) =>
+        `collection${i}: collection(handle: $handle${i}) { products(first: 1) { edges { node { id } } } }`,
+    )
+    .join("\n");
+  const variables = Object.fromEntries(uniqueHandles.map((handle, i) => [`handle${i}`, handle]));
+  const data = await storefrontApiRequest(
+    `query GetCollectionAvailability(${declarations}) { ${aliases} }`,
+    variables,
+  );
+  if (!data?.data) throw new Error("Shopify returned an incomplete collection response.");
+
+  return Object.fromEntries(
+    uniqueHandles.map((handle, i) => {
+      const collection = data.data[`collection${i}`] as
+        | { products: { edges: Array<{ node: { id: string } }> } }
+        | null
+        | undefined;
+      return [handle, Boolean(collection && collection.products.edges.length > 0)];
+    }),
+  );
 }
 
 export async function fetchProductByHandle(
   handle: string,
 ): Promise<ShopifyProduct | null> {
   const data = await storefrontApiRequest(PRODUCT_BY_HANDLE_QUERY, { handle });
-  const product = data?.data?.product;
+  if (!data?.data) throw new Error("Shopify returned an incomplete product response.");
+  const product = data.data.product;
   return product ? { node: product } : null;
 }
 
-/** Jessica's curated intimate-apparel collection — the entire SnowGlo catalogue. */
+/** Jessica's curated collection — the entire SnowGlo catalogue. */
 export const SIGNATURE_COLLECTION = {
   handle: "signature",
   name: "Shop the Collection",
   blurb:
-    "Jessica's curated line of intimate apparel — lace, mesh, swim and more, picked piece by piece from the SnowGlo catalogue.",
-  query:
-    'product_type:Lingerie OR product_type:Bras OR product_type:Panties OR product_type:"Swimwear & Beachwear" OR product_type:"Costumes & Uniforms"',
+    "Jessica's curated collection — lingerie, swim, dresses, jewelry and more, picked piece by piece from the SnowGlo catalogue.",
 } as const;
-
 
 export function money(amount: string | number, currency = "USD") {
   const n = typeof amount === "string" ? parseFloat(amount) : amount;
@@ -149,4 +246,3 @@ export function imageUrl(url: string, width: number) {
 export function imageSrcSet(url: string, widths = [320, 480, 640, 960, 1280]) {
   return widths.map((w) => `${imageUrl(url, w)} ${w}w`).join(", ");
 }
-

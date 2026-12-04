@@ -7,6 +7,7 @@ import { Container, PageHeading } from "@/components/Container";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { storefrontApiRequest } from "@/lib/shopify";
+import { SITE_URL } from "@/lib/categories";
 
 const AMOUNTS = [
   { label: "$5", variantId: "60167662240030" },
@@ -50,8 +51,10 @@ export const Route = createFileRoute("/donate")({
         content: "Your voluntary donation helps keep SnowGlo going. Every bit helps.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/donate` },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/donate` }],
   }),
   component: DonatePage,
 });

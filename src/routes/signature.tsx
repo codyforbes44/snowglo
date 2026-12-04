@@ -1,21 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SortSelect } from "@/components/SortSelect";
-import { productsQuery } from "@/lib/queries";
+import {
+  categoryDirectoryQuery,
+  collectionProductsQuery,
+  productsQuery,
+  sortProducts,
+  toSortKey,
+} from "@/lib/queries";
 import { SIGNATURE_COLLECTION } from "@/lib/shopify";
-import { sortProducts, toSortKey } from "@/lib/queries";
-import { CATEGORIES, SITE_URL, categoryBySlug } from "@/lib/categories";
+import { SITE_URL, categoryBySlug } from "@/lib/categories";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 
 import heroImage from "@/assets/sig-hero.jpg";
 
 const DESCRIPTION =
-  "Shop Jessica Snow's curated intimate apparel — lingerie, bras, panties, swimwear and costumes, shipped in plain, unmarked packaging.";
+  "Shop Jessica Snow's curated collection — lingerie, swimwear, dresses, jewelry, beauty and more, shipped in plain, unmarked packaging.";
+const PAGE_SIZE = 48;
 
 const searchSchema = z.object({
   type: fallback(z.string().optional(), undefined),
@@ -26,7 +33,7 @@ export const Route = createFileRoute("/signature")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
-      { title: "Shop Lingerie, Bras, Swim & Costumes | SnowGlo" },
+      { title: "Shop the Full Collection | SnowGlo" },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: "Shop the SnowGlo Collection" },
       { property: "og:description", content: DESCRIPTION },
@@ -40,19 +47,42 @@ export const Route = createFileRoute("/signature")({
 });
 
 function SignaturePage() {
-  const { data, isLoading, isError } = useQuery(
-    productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query),
-  );
+  const allProducts = useQuery(productsQuery());
+  const directory = useQuery({
+    ...categoryDirectoryQuery(allProducts.data ?? []),
+    enabled: allProducts.data !== undefined,
+  });
   const { type, sort: rawSort } = Route.useSearch();
   const sort = toSortKey(rawSort);
   // Keep the default out of the URL so shared links stay clean.
   const sortParam = sort === "featured" ? undefined : sort;
   const navigate = Route.useNavigate();
   const active = categoryBySlug(type);
-  const products = sortProducts(
-    (data ?? []).filter((p) => !active || p.node.productType === active.productType),
-    sort,
+  const resolvedActive = directory.data?.find((entry) => entry.category.slug === active?.slug);
+  const collectionHandle = resolvedActive?.collectionHandle ?? null;
+  const collection = useQuery({
+    ...collectionProductsQuery(collectionHandle ?? ""),
+    enabled: collectionHandle !== null,
+  });
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => setVisibleCount(PAGE_SIZE), [active?.slug, sort]);
+
+  const source = !active
+    ? (allProducts.data ?? [])
+    : collectionHandle
+      ? (collection.data ?? [])
+      : (resolvedActive?.products ?? []);
+  const products = sortProducts(source, sort);
+  const isLoading =
+    allProducts.isLoading ||
+    Boolean(active && (directory.isLoading || (collectionHandle && collection.isLoading)));
+  const isError =
+    allProducts.isError || Boolean(active && (directory.isError || collection.isError));
+  const availableCategories = (directory.data ?? []).filter(
+    (entry) => entry.collectionHandle !== null || entry.products.length > 0,
   );
+  const visibleProducts = products.slice(0, visibleCount);
   const chip = (on: boolean) =>
     `inline-flex min-h-11 items-center border px-4 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors ${
       on ? "border-accent-gold bg-accent-gold text-ink" : "border-bone/20 text-silver hover:border-accent-gold hover:text-accent-gold"
@@ -68,8 +98,6 @@ function SignaturePage() {
       />
 
       <Container className="py-14 sm:py-20">
-
-
         <blockquote className="max-w-2xl">
           <p className="font-display text-xl italic leading-snug sm:text-2xl lg:text-3xl">
             "I only put my name on pieces I would wear myself — that is the whole
@@ -93,43 +121,56 @@ function SignaturePage() {
           </h2>
 
           <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter by category">
-              <Link to="/signature" search={{ sort: sortParam }} className={chip(!active)} aria-pressed={!active}>
+            <div className="-mx-4 flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter by category">
+              <Link to="/signature" search={{ sort: sortParam }} className={`${chip(!active)} shrink-0`} aria-pressed={!active}>
                 All
               </Link>
-              {CATEGORIES.map((c) => (
+              {availableCategories.map(({ category }) => (
                 <Link
-                  key={c.slug}
+                  key={category.slug}
                   to="/signature"
-                  search={{ type: c.slug, sort: sortParam }}
-                  className={`${chip(active?.slug === c.slug)} shrink-0`}
-                  aria-pressed={active?.slug === c.slug}
+                  search={{ type: category.slug, sort: sortParam }}
+                  className={`${chip(active?.slug === category.slug)} shrink-0`}
+                  aria-pressed={active?.slug === category.slug}
                 >
-                  {c.label}
+                  {category.label}
                 </Link>
               ))}
             </div>
-            <SortSelect
-              value={sort}
-              onChange={(v) =>
-                navigate({
-                  search: (prev) => ({ ...prev, sort: v === "featured" ? undefined : v }),
-                  replace: true,
-                  resetScroll: false,
-                })
-              }
-            />
+            <div className="shrink-0 self-end lg:self-auto">
+              <SortSelect
+                value={sort}
+                onChange={(v) =>
+                  navigate({
+                    search: (prev) => ({ ...prev, sort: v === "featured" ? undefined : v }),
+                    replace: true,
+                    resetScroll: false,
+                  })
+                }
+              />
+            </div>
           </div>
 
           <div className="mt-10" aria-live="polite">
             <ProductGrid
-              products={products}
+              products={visibleProducts}
               isLoading={isLoading}
               isError={isError}
               skeletonCount={6}
               columns={3}
               emptyMessage="Nothing in this category right now. New pieces are added all the time."
             />
+            {visibleCount < products.length && (
+              <div className="mt-12 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  className="min-h-12 border border-bone/20 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-silver transition-colors hover:border-accent-gold hover:text-accent-gold"
+                >
+                  Load more · {products.length - visibleCount} remaining
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
@@ -153,7 +194,6 @@ function SignaturePage() {
             </Link>
           </div>
         </section>
-
       </Container>
     </>
   );

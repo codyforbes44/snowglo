@@ -1,11 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-import {
-  SHOPIFY_STOREFRONT_TOKEN,
-  SHOPIFY_STOREFRONT_URL,
-  SIGNATURE_COLLECTION,
-} from "./shopify";
+import { fetchAllProducts, type ShopifyProduct } from "./shopify";
 
 const Input = z.object({
   style: z.string().trim().min(3).max(600),
@@ -27,20 +23,6 @@ export type StylistPick = {
 export type StylistResult =
   | { ok: true; intro: string; picks: StylistPick[] }
   | { ok: false; error: string };
-
-const QUERY = `query($q: String) { products(first: 60, query: $q) { edges { node {
-  handle title description productType tags
-  priceRange { minVariantPrice { amount currencyCode } }
-  images(first: 1) { edges { node { url } } }
-  variants(first: 10) { edges { node { title availableForSale } } }
-} } } }`;
-
-type Node = {
-  handle: string; title: string; description: string; productType: string; tags: string[];
-  priceRange: { minVariantPrice: { amount: string; currencyCode: string } };
-  images: { edges: Array<{ node: { url: string } }> };
-  variants: { edges: Array<{ node: { title: string; availableForSale: boolean } }> };
-};
 
 const SCHEMA = {
   type: "object",
@@ -66,17 +48,12 @@ export const recommendProducts = createServerFn({ method: "POST" })
     const apiKey = process.env["LOVABLE_API_KEY"];
     if (!apiKey) return { ok: false, error: "The stylist isn't configured yet." };
 
-    const shopRes = await fetch(SHOPIFY_STOREFRONT_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Shopify-Storefront-Access-Token": SHOPIFY_STOREFRONT_TOKEN,
-      },
-      body: JSON.stringify({ query: QUERY, variables: { q: SIGNATURE_COLLECTION.query } }),
-    });
-    if (!shopRes.ok) return { ok: false, error: "We couldn't load the collection. Please try again." };
-    const shopJson = await shopRes.json();
-    const nodes: Node[] = (shopJson?.data?.products?.edges ?? []).map((e: { node: Node }) => e.node);
+    let nodes: ShopifyProduct["node"][];
+    try {
+      nodes = (await fetchAllProducts()).map((product) => product.node);
+    } catch {
+      return { ok: false, error: "We couldn't load the collection. Please try again." };
+    }
     if (!nodes.length) return { ok: false, error: "The collection is empty right now." };
 
     const catalog = nodes
@@ -99,7 +76,7 @@ export const recommendProducts = createServerFn({ method: "POST" })
         store: false,
         reasoning: { effort: "low" },
         instructions:
-          "You are Jessica Snow's personal stylist for SnowGlo, a curated intimate-apparel boutique. Recommend 3 to 5 products ONLY from the catalog, using exact handles. Each reason: one warm, tasteful sentence (max 25 words) linking the piece to the shopper's style, fit and occasion. Intro: one sentence. Never invent products.",
+          "You are Jessica Snow's personal stylist for SnowGlo, a curated fashion and lifestyle boutique. Recommend 3 to 5 products ONLY from the catalog, using exact handles. Each reason: one warm, tasteful sentence (max 25 words) linking the piece to the shopper's style, fit and occasion. Intro: one sentence. Never invent products.",
         input: `Shopper:\nStyle: ${data.style}\nFit: ${data.fit || "not specified"}\nOccasion: ${data.occasion || "not specified"}\nBudget: ${data.budget || "any"}\n\nCatalog (handle | title | type | price | sizes | notes):\n${catalog}`,
         text: { format: { type: "json_schema", name: "picks", strict: true, schema: SCHEMA } },
       }),

@@ -25,7 +25,7 @@ const Email = () => (
           You&rsquo;re on the list. Expect first look at new pieces, restocks and
           the occasional note from Jessica — nothing more.
         </Text>
-        <Button style={button} href="https://snowglo.me/shop">
+        <Button style={button} href="https://www.snowglo.me/signature">
           Browse the shop
         </Button>
         <Hr style={rule} />

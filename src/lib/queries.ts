@@ -1,15 +1,44 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { fetchProductByHandle, fetchProducts, type ShopifyProduct } from "./shopify";
+import { fetchCategoryDirectory } from "./categories";
+import {
+  fetchAllProducts,
+  fetchCollectionProducts,
+  fetchProductByHandle,
+  type ShopifyProduct,
+} from "./shopify";
 
 // Short window so price, variant and image edits made in Shopify show up
 // on the next visit or tab focus without a deploy.
 const STALE = 60 * 1000;
 
-export function productsQuery(key: string, query?: string) {
+export function productsQuery() {
   return queryOptions({
-    queryKey: ["products", key],
-    queryFn: () => fetchProducts(query),
+    queryKey: ["products", "all"],
+    queryFn: fetchAllProducts,
+    staleTime: STALE,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+  });
+}
+
+export function collectionProductsQuery(handle: string) {
+  return queryOptions({
+    queryKey: ["collection-products", handle],
+    queryFn: () => fetchCollectionProducts(handle),
+    staleTime: STALE,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+  });
+}
+
+export function categoryDirectoryQuery(products: ShopifyProduct[]) {
+  return queryOptions({
+    queryKey: [
+      "category-directory",
+      products.map((product) => `${product.node.handle}:${product.node.updatedAt}`),
+    ],
+    queryFn: () => fetchCategoryDirectory(products),
     staleTime: STALE,
     refetchOnWindowFocus: true,
     refetchOnReconnect: true,

@@ -6,9 +6,10 @@ import { Container } from "@/components/Container";
 import { Button } from "@/components/ui/button";
 import { recommendProducts, type StylistResult } from "@/lib/stylist.functions";
 import { imageUrl, money } from "@/lib/shopify";
+import { SITE_URL } from "@/lib/categories";
 
 const DESCRIPTION =
-  "Tell SnowGlo's personal stylist your style, fit and occasion and get curated intimate-apparel picks from Jessica's collection.";
+  "Tell SnowGlo's personal stylist your style, fit and occasion and get curated picks from Jessica's full collection.";
 
 export const Route = createFileRoute("/stylist")({
   head: () => ({
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/stylist")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://snowglo.me/stylist" },
+      { property: "og:url", content: `${SITE_URL}/stylist` },
     ],
-    links: [{ rel: "canonical", href: "https://snowglo.me/stylist" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/stylist` }],
   }),
   component: StylistPage,
 });

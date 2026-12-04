@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 
 import { Container } from "@/components/Container";
+import { SITE_URL } from "@/lib/categories";
 
 const TITLE = "Thank you for your donation | SnowGlo";
 const DESCRIPTION = "Your donation to SnowGlo has been received. Thank you for supporting our work.";
@@ -20,9 +21,11 @@ export const Route = createFileRoute("/donation-received")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/donation-received` },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/donation-received` }],
   }),
   component: DonationReceivedPage,
 });

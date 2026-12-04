@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/categories";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Container } from "@/components/Container";
@@ -17,12 +18,12 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "Our Story | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
-      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://snowglo.me/about" },
+      { property: "og:url", content: `${SITE_URL}/about` },
     ],
-    links: [{ rel: "canonical", href: "https://snowglo.me/about" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
   }),
   component: AboutPage,
 });

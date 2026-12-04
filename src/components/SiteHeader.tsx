@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { MobileNav } from "@/components/MobileNav";
 import { Button } from "@/components/ui/button";
-import { CATEGORIES } from "@/lib/categories";
+import { NAV_CATEGORIES } from "@/lib/categories";
 import { useMember } from "@/lib/member";
 import { PRIMARY_LINKS } from "@/lib/nav";
 
@@ -115,7 +115,15 @@ export function SiteHeader() {
         aria-label="Shop categories"
         className="mx-auto hidden max-w-6xl items-center justify-center gap-8 px-8 lg:flex"
       >
-        {CATEGORIES.map((category) => (
+        <Link
+          to="/signature"
+          className="flex min-h-10 items-center font-mono text-[10px] uppercase tracking-[0.22em] text-silver/60 transition-colors hover:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60"
+          activeOptions={{ exact: true }}
+          activeProps={{ className: "text-accent-gold" }}
+        >
+          Shop all
+        </Link>
+        {NAV_CATEGORIES.map((category) => (
           <Link
             key={category.slug}
             to="/signature"

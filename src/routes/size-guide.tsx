@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/categories";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Container } from "@/components/Container";
@@ -23,12 +24,12 @@ export const Route = createFileRoute("/size-guide")({
       { property: "og:title", content: "Size & Fit Guide | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
-      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://snowglo.me/size-guide" },
+      { property: "og:url", content: `${SITE_URL}/size-guide` },
     ],
-    links: [{ rel: "canonical", href: "https://snowglo.me/size-guide" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/size-guide` }],
   }),
   component: SizeGuidePage,
 });

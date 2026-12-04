@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -18,8 +18,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { productQuery, productsQuery, sortProducts } from "@/lib/queries";
-import { SIGNATURE_COLLECTION, imageUrl, money } from "@/lib/shopify";
+import { imageUrl, money } from "@/lib/shopify";
 import { SITE_URL, categoryForType } from "@/lib/categories";
+import { cleanProductDescription, productMetaDescription } from "@/lib/seo";
 import { useCartStore } from "@/stores/cartStore";
 import { useUiStore } from "@/stores/uiStore";
 
@@ -27,11 +28,9 @@ export const Route = createFileRoute("/product/$handle")({
   validateSearch: (s: Record<string, unknown>) =>
     String(s["add"]) === "1" ? { add: "1" as const } : {},
   loader: async ({ context, params }) => {
-    try {
-      return await context.queryClient.ensureQueryData(productQuery(params.handle));
-    } catch {
-      return null;
-    }
+    const product = await context.queryClient.ensureQueryData(productQuery(params.handle));
+    if (!product) throw notFound();
+    return product;
   },
   head: ({ params, loaderData }) => {
     const url = `${SITE_URL}/product/${params.handle}`;
@@ -42,10 +41,8 @@ export const Route = createFileRoute("/product/$handle")({
       };
     }
     const title = `${p.title} | SnowGlo`;
-    const plain = p.description.replace(/\s+/g, " ").trim();
-    const description =
-      (plain ? plain.slice(0, 150) : `${p.title} from Jessica Snow's curated collection.`) +
-      " Discreet delivery, secure checkout.";
+    const cleanedDescription = cleanProductDescription(p.description);
+    const description = productMetaDescription(p);
     const img = p.images.edges[0]?.node.url;
     const cat = categoryForType(p.productType);
     const price = p.priceRange.minVariantPrice;
@@ -73,7 +70,7 @@ export const Route = createFileRoute("/product/$handle")({
             "@context": "https://schema.org",
             "@type": "Product",
             name: p.title,
-            description: plain || undefined,
+            description: cleanedDescription || `${p.title} from Jessica Snow's curated collection.`,
             image: p.images.edges.map((e) => e.node.url),
             category: cat?.label,
             brand: { "@type": "Brand", name: "SnowGlo" },
@@ -110,6 +107,27 @@ export const Route = createFileRoute("/product/$handle")({
     <Container className="py-28 text-center">
       <h1 className="font-display text-4xl italic">This page didn't load</h1>
       <p className="mt-4 text-sm text-silver/60">Please refresh and try again.</p>
+      <Link
+        to="/signature"
+        className="mt-8 inline-block min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-gold"
+      >
+        See the collection
+      </Link>
+    </Container>
+  ),
+  notFoundComponent: () => (
+    <Container className="py-28 text-center">
+      <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent-gold">404</p>
+      <h1 className="mt-4 font-display text-4xl italic">Piece not found</h1>
+      <p className="mt-4 text-sm text-silver/60">
+        This piece may have sold out or moved. The full collection is still here.
+      </p>
+      <Link
+        to="/signature"
+        className="mt-8 inline-block min-h-11 border border-bone/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent-gold"
+      >
+        See the collection
+      </Link>
     </Container>
   ),
 });
@@ -164,7 +182,7 @@ function ProductPage() {
   }, [add, p, selected, data, addItem, openBag, navigate]);
 
   const related = useQuery({
-    ...productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query),
+    ...productsQuery(),
     enabled: Boolean(p),
   });
 
@@ -226,8 +244,8 @@ function ProductPage() {
   const category = categoryForType(p.productType);
   const others = (related.data ?? []).filter((r) => r.node.handle !== p.handle);
   const relatedProducts = sortProducts([
-    ...others.filter((r) => r.node.productType === p.productType),
-    ...others.filter((r) => r.node.productType !== p.productType),
+    ...others.filter((r) => categoryForType(r.node.productType)?.slug === category?.slug),
+    ...others.filter((r) => categoryForType(r.node.productType)?.slug !== category?.slug),
   ]).slice(0, 4);
 
   return (

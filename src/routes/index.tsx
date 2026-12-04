@@ -7,8 +7,8 @@ import { SortSelect } from "@/components/SortSelect";
 import { productsQuery, sortProducts, toSortKey } from "@/lib/queries";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { SIGNATURE_COLLECTION, imageUrl } from "@/lib/shopify";
-import { CATEGORIES, SITE_URL } from "@/lib/categories";
+import { imageUrl } from "@/lib/shopify";
+import { CATEGORIES, NAV_CATEGORIES, SITE_URL, productsForCategoryType } from "@/lib/categories";
 
 import heroImg from "@/assets/hero.jpg";
 
@@ -24,8 +24,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "SnowGlo | Curated Lingerie & Intimate Apparel by Jessica Snow" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
-      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: SITE_URL },
     ],
@@ -52,7 +52,7 @@ function Index() {
     data: signature,
     isLoading,
     isError,
-  } = useQuery(productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query));
+  } = useQuery(productsQuery());
   const rawSort = Route.useSearch().sort;
   // "New & loved" defaults to newest inventory first; shoppers can switch.
   const sort = rawSort ? toSortKey(rawSort) : "newest";
@@ -60,16 +60,12 @@ function Index() {
   const all = sortProducts(signature ?? [], "newest");
   // A mix across categories: take products round-robin so the row isn't all one type.
   const products = (() => {
-    const buckets = CATEGORIES.map((c) => all.filter((p) => p.node.productType === c.productType));
+    const buckets = CATEGORIES.map((c) => productsForCategoryType(all, c));
     const out: typeof all = [];
     for (let i = 0; out.length < 8 && buckets.some((b) => b[i]); i++)
       for (const b of buckets) { const item = b[i]; if (item && out.length < 8) out.push(item); }
     return sortProducts(out, sort);
   })();
-  const coverFor = (type: string) =>
-    all.find((p) => p.node.productType === type)?.node.images.edges[0]?.node.url;
-  const countFor = (type: string) => all.filter((p) => p.node.productType === type).length;
-
   return (
     <div>
       <section className="relative flex min-h-[78svh] items-end overflow-hidden lg:min-h-[86svh]">
@@ -116,9 +112,10 @@ function Index() {
             Shop by category
           </h2>
           <ul className="-mx-4 mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-            {CATEGORIES.map((c) => {
-              const cover = coverFor(c.productType);
-              const n = countFor(c.productType);
+            {NAV_CATEGORIES.map((c) => {
+              const categoryProducts = productsForCategoryType(all, c);
+              const cover = categoryProducts[0]?.node.images.edges[0]?.node.url;
+              const n = categoryProducts.length;
               return (
                 <li key={c.slug} className="w-40 shrink-0 snap-start sm:w-auto">
                   <Link

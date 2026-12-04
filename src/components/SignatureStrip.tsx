@@ -3,16 +3,12 @@ import { Link } from "@tanstack/react-router";
 
 import { ProductGrid } from "@/components/ProductGrid";
 import { productsQuery, sortProducts } from "@/lib/queries";
-import { SIGNATURE_COLLECTION } from "@/lib/shopify";
-
 /**
  * Live collection pieces — prices, sizes and photos come straight from the
  * store, so edits there appear here without a code change.
  */
 export function SignatureStrip({ className = "" }: { className?: string }) {
-  const { data, isLoading, isError } = useQuery(
-    productsQuery(SIGNATURE_COLLECTION.handle, SIGNATURE_COLLECTION.query),
-  );
+  const { data, isLoading, isError } = useQuery(productsQuery());
 
   if (isError) return null;
 

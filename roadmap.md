@@ -1,9 +1,10 @@
 # Roadmap
 
-- [x] Refactor desktop navigation around shopping and product categories.
-- [x] Reorganize phone and tablet navigation for faster product discovery.
-- [x] Keep bag and account actions clear across device sizes.
-- [x] Reorganize footer links around shopping and customer care.
-- [x] Verify navigation and shopping access at phone, tablet, and desktop sizes.
-- [x] Add the Stylist page to the phone menu and the sitemap.
-- [x] Publish so the Stylist page reaches snowglo.me.
+- [x] Paginate the complete Shopify catalog and update every product section.
+- [x] Resolve categories from Shopify collections with product-type fallbacks.
+- [x] Move public canonical, sharing, structured-data, and robots URLs to www.
+- [x] Generate the complete product sitemap with safe failure behavior.
+- [x] Add legacy shop redirects and a real noindex bag page at /cart.
+- [x] Return true SSR 404s for unknown products and clean product metadata.
+- [x] Add focused SEO tests and verify catalog, redirects, sitemap, and SSR statuses.
+- [x] Review and commit the draft without publishing or changing Shopify data.

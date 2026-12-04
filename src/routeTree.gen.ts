@@ -14,6 +14,8 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
@@ -25,13 +27,17 @@ import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingRouteImport } from './routes/shipping'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SignatureRouteImport } from './routes/signature'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SizeGuideRouteImport } from './routes/size-guide'
 import { Route as StylistRouteImport } from './routes/stylist'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as CollectionsHandleRouteImport } from './routes/collections.$handle'
+import { Route as CollectionsAllRouteImport } from './routes/collections.all'
 import { Route as ProductHandleRouteImport } from './routes/product.$handle'
+import { Route as ProductsHandleRouteImport } from './routes/products.$handle'
 import { Route as ApiPublicWebhooksShopifyOrdersRouteImport } from './routes/api/public/webhooks/shopify-orders'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -57,6 +63,16 @@ const AuthRoute = AuthRouteImport.update({
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -114,6 +130,11 @@ const ShippingRoute = ShippingRouteImport.update({
   path: '/shipping',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignatureRoute = SignatureRouteImport.update({
   id: '/signature',
   path: '/signature',
@@ -144,9 +165,24 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const CollectionsHandleRoute = CollectionsHandleRouteImport.update({
+  id: '/$handle',
+  path: '/$handle',
+  getParentRoute: () => CollectionsRoute,
+} as any)
+const CollectionsAllRoute = CollectionsAllRouteImport.update({
+  id: '/all',
+  path: '/all',
+  getParentRoute: () => CollectionsRoute,
+} as any)
 const ProductHandleRoute = ProductHandleRouteImport.update({
   id: '/product/$handle',
   path: '/product/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsHandleRoute = ProductsHandleRouteImport.update({
+  id: '/products/$handle',
+  path: '/products/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicWebhooksShopifyOrdersRoute =
@@ -167,6 +203,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/cart': typeof CartRoute
+  '/collections': typeof CollectionsRouteWithChildren
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -178,13 +216,17 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shop': typeof ShopRoute
   '/signature': typeof SignatureRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/size-guide': typeof SizeGuideRoute
   '/stylist': typeof StylistRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/collections/$handle': typeof CollectionsHandleRoute
+  '/collections/all': typeof CollectionsAllRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/products/$handle': typeof ProductsHandleRoute
   '/api/public/webhooks/shopify-orders': typeof ApiPublicWebhooksShopifyOrdersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -193,6 +235,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/cart': typeof CartRoute
+  '/collections': typeof CollectionsRouteWithChildren
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -204,13 +248,17 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shop': typeof ShopRoute
   '/signature': typeof SignatureRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/size-guide': typeof SizeGuideRoute
   '/stylist': typeof StylistRoute
   '/terms': typeof TermsRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/collections/$handle': typeof CollectionsHandleRoute
+  '/collections/all': typeof CollectionsAllRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/products/$handle': typeof ProductsHandleRoute
   '/api/public/webhooks/shopify-orders': typeof ApiPublicWebhooksShopifyOrdersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -221,6 +269,8 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/cart': typeof CartRoute
+  '/collections': typeof CollectionsRouteWithChildren
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
@@ -232,13 +282,17 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
+  '/shop': typeof ShopRoute
   '/signature': typeof SignatureRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/size-guide': typeof SizeGuideRoute
   '/stylist': typeof StylistRoute
   '/terms': typeof TermsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/collections/$handle': typeof CollectionsHandleRoute
+  '/collections/all': typeof CollectionsAllRoute
   '/product/$handle': typeof ProductHandleRoute
+  '/products/$handle': typeof ProductsHandleRoute
   '/api/public/webhooks/shopify-orders': typeof ApiPublicWebhooksShopifyOrdersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -249,6 +303,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/careers'
+    | '/cart'
+    | '/collections'
     | '/community'
     | '/contact'
     | '/donate'
@@ -260,13 +316,17 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/returns'
     | '/shipping'
+    | '/shop'
     | '/signature'
     | '/sitemap.xml'
     | '/size-guide'
     | '/stylist'
     | '/terms'
     | '/admin'
+    | '/collections/$handle'
+    | '/collections/all'
     | '/product/$handle'
+    | '/products/$handle'
     | '/api/public/webhooks/shopify-orders'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -275,6 +335,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/careers'
+    | '/cart'
+    | '/collections'
     | '/community'
     | '/contact'
     | '/donate'
@@ -286,13 +348,17 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/returns'
     | '/shipping'
+    | '/shop'
     | '/signature'
     | '/sitemap.xml'
     | '/size-guide'
     | '/stylist'
     | '/terms'
     | '/admin'
+    | '/collections/$handle'
+    | '/collections/all'
     | '/product/$handle'
+    | '/products/$handle'
     | '/api/public/webhooks/shopify-orders'
     | '/lovable/email/transactional/preview'
   id:
@@ -302,6 +368,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/careers'
+    | '/cart'
+    | '/collections'
     | '/community'
     | '/contact'
     | '/donate'
@@ -313,13 +381,17 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/returns'
     | '/shipping'
+    | '/shop'
     | '/signature'
     | '/sitemap.xml'
     | '/size-guide'
     | '/stylist'
     | '/terms'
     | '/_authenticated/admin'
+    | '/collections/$handle'
+    | '/collections/all'
     | '/product/$handle'
+    | '/products/$handle'
     | '/api/public/webhooks/shopify-orders'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -330,6 +402,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
+  CartRoute: typeof CartRoute
+  CollectionsRoute: typeof CollectionsRouteWithChildren
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
   DonateRoute: typeof DonateRoute
@@ -341,12 +415,14 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
+  ShopRoute: typeof ShopRoute
   SignatureRoute: typeof SignatureRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SizeGuideRoute: typeof SizeGuideRoute
   StylistRoute: typeof StylistRoute
   TermsRoute: typeof TermsRoute
   ProductHandleRoute: typeof ProductHandleRoute
+  ProductsHandleRoute: typeof ProductsHandleRoute
   ApiPublicWebhooksShopifyOrdersRoute: typeof ApiPublicWebhooksShopifyOrdersRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -386,6 +462,20 @@ declare module '@tanstack/react-router' {
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -465,6 +555,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShippingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signature': {
       id: '/signature'
       path: '/signature'
@@ -507,11 +604,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/collections/$handle': {
+      id: '/collections/$handle'
+      path: '/$handle'
+      fullPath: '/collections/$handle'
+      preLoaderRoute: typeof CollectionsHandleRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
+    '/collections/all': {
+      id: '/collections/all'
+      path: '/all'
+      fullPath: '/collections/all'
+      preLoaderRoute: typeof CollectionsAllRouteImport
+      parentRoute: typeof CollectionsRoute
+    }
     '/product/$handle': {
       id: '/product/$handle'
       path: '/product/$handle'
       fullPath: '/product/$handle'
       preLoaderRoute: typeof ProductHandleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/$handle': {
+      id: '/products/$handle'
+      path: '/products/$handle'
+      fullPath: '/products/$handle'
+      preLoaderRoute: typeof ProductsHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/webhooks/shopify-orders': {
@@ -542,12 +660,28 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface CollectionsRouteChildren {
+  CollectionsHandleRoute: typeof CollectionsHandleRoute
+  CollectionsAllRoute: typeof CollectionsAllRoute
+}
+
+const CollectionsRouteChildren: CollectionsRouteChildren = {
+  CollectionsHandleRoute: CollectionsHandleRoute,
+  CollectionsAllRoute: CollectionsAllRoute,
+}
+
+const CollectionsRouteWithChildren = CollectionsRoute._addFileChildren(
+  CollectionsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
+  CartRoute: CartRoute,
+  CollectionsRoute: CollectionsRouteWithChildren,
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
   DonateRoute: DonateRoute,
@@ -559,12 +693,14 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
+  ShopRoute: ShopRoute,
   SignatureRoute: SignatureRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SizeGuideRoute: SizeGuideRoute,
   StylistRoute: StylistRoute,
   TermsRoute: TermsRoute,
   ProductHandleRoute: ProductHandleRoute,
+  ProductsHandleRoute: ProductsHandleRoute,
   ApiPublicWebhooksShopifyOrdersRoute: ApiPublicWebhooksShopifyOrdersRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

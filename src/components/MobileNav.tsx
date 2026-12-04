@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { useMember } from "@/lib/member";
 import { HELP_LINKS, MEMBER_LINKS, SNOWGLO_LINKS } from "@/lib/nav";
-import { CATEGORIES } from "@/lib/categories";
+import { NAV_CATEGORIES } from "@/lib/categories";
 
 const itemClass =
   "flex min-h-12 items-center justify-between border-b border-bone/5 py-3 font-mono text-[12px] uppercase tracking-[0.25em] text-silver transition-colors hover:text-accent-gold focus-visible:text-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold/60";
@@ -122,7 +122,7 @@ export function MobileNav({
             Shop all
             <span aria-hidden="true">→</span>
           </Link>
-          {CATEGORIES.map((c) => (
+          {NAV_CATEGORIES.map((c) => (
             <Link
               key={c.slug}
               to="/signature"

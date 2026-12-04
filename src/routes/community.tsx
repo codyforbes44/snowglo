@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/categories";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -24,12 +25,12 @@ export const Route = createFileRoute("/community")({
       { property: "og:title", content: "Cuddle House | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
-      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://snowglo.me/community" },
+      { property: "og:url", content: `${SITE_URL}/community` },
     ],
-    links: [{ rel: "canonical", href: "https://snowglo.me/community" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/community` }],
   }),
   component: CommunityPage,
 });

@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/categories";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Container, PageHeading } from "@/components/Container";
@@ -32,8 +33,8 @@ export const Route = createFileRoute("/careers")({
       { property: "og:title", content: "Now Hiring: DM Setter | SnowGlo" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://snowglo.me/og-image.jpg" },
-      { name: "twitter:image", content: "https://snowglo.me/og-image.jpg" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/careers")({
           hiringOrganization: {
             "@type": "Organization",
             name: "SnowGlo",
-            sameAs: "https://snowglo.me",
+            sameAs: `${SITE_URL}`,
           },
           jobLocationType: "TELECOMMUTE",
           applicantLocationRequirements: { "@type": "Country", name: "USA" },
@@ -57,7 +58,7 @@ export const Route = createFileRoute("/careers")({
         }),
       },
     ],
-    links: [{ rel: "canonical", href: "https://snowglo.me/careers" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/careers` }],
   }),
   component: CareersPage,
 });
